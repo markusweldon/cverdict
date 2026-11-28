@@ -3,6 +3,7 @@
  * Check page, the CLI and the MCP server, which each fetch the files their own way. Only the
  * releases the user's packages name are fetched, so a check without distro packages fetches nothing.
  */
+import { OS_RELEASE_RE, osFile } from './os';
 import { isOsEcosystem, rowsFromTable, type OsEcosystem, type OsIndexFile, type OsReleaseFile, type PackageAffect, type PackagesFile } from './contract';
 
 export interface OsNeed {
@@ -41,8 +42,10 @@ export function osPlan(index: OsIndexFile | null, needs: readonly OsNeed[]): OsP
     }
     const entry = index.releases.find((r) => r.ecosystem === n.eco && r.release === n.release);
     if (!entry) continue; // Never named by the tracker: "os-unknown".
-    if (!entry.followed || !entry.file) plan.notFollowed.add(tag);
-    else plan.files.set(tag, entry.file);
+    // The path is made here from a checked release name, never taken from the (remote) index.
+    const file = OS_RELEASE_RE.test(n.release) ? osFile(n.eco, n.release) : null;
+    if (!entry.followed || entry.file !== file || file === null) plan.notFollowed.add(tag);
+    else plan.files.set(tag, file);
   }
   return plan;
 }

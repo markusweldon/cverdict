@@ -8,8 +8,9 @@
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { KNOB_DEFAULT } from '../../shared/contract';
-import { checkFiles, failing, type FailOn, type Report } from './check';
-import { loadPackages } from './data';
+import { osNeeds } from '../../shared/os-load';
+import { checkFiles, failing, readFiles, type FailOn, type Report } from './check';
+import { loadOs, loadPackages } from './data';
 import { discover } from './discover';
 import { toAnnotations, toJson, toMarkdown, toSarif, toText } from './report';
 import { VERSION } from './version';
@@ -70,7 +71,12 @@ export async function run(o: Options, io: Io): Promise<RunResult> {
     io.err(`${(e as Error).message}\n`);
     return { code: 2, report: null };
   }
-  const report = checkFiles(found.files, o.cwd, loaded.file, o.knob, loaded);
+  // Distro packages: only the v1/os/ files of the releases the files name (none when they name none).
+  const read = readFiles(found.files, o.cwd);
+  const os = await loadOs(loaded, osNeeds(read.flatMap((f) => f.parsed?.components ?? [])), io.fetch);
+  const older = { olderIds: new Set([...loaded.olderIds, ...os.noPage]), olderError: loaded.olderError };
+  const report = checkFiles(read, o.cwd, os.file, o.knob, older, os.coverage);
+  for (const e of os.errors) report.notes.push({ file: 'data', text: `Distro data: ${e}` });
   for (const f of found.skipped) report.notes.push({ file: f, text: 'Left out: go.mod in the same folder lists the versions the build selects.' });
   const main = o.format === 'json' ? toJson(report, o.failOn) : o.format === 'sarif' ? toSarif(report, VERSION) : o.format === 'markdown' ? toMarkdown(report, o.failOn) : toText(report, o.failOn);
   if (o.output) write(o.cwd, o.output, main);

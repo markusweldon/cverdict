@@ -158,3 +158,12 @@ describe('checking distro packages', () => {
     expect(r.notChecked.every((g) => g.reason === 'eco-down')).toBe(true);
   });
 });
+
+describe('release file paths', () => {
+  it('never takes a path from the index: a file name that is not the release own is refused', () => {
+    const evil: OsIndexFile = { ...index, releases: [{ ...index.releases[0], file: '../../packages.json' }] };
+    const plan = osPlan(evil, [{ eco: 'Debian', release: '12' }]);
+    expect([...plan.files]).toEqual([]);
+    expect([...plan.notFollowed]).toEqual(['Debian/12']);
+  });
+});

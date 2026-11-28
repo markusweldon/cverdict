@@ -12,12 +12,16 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { ROW_COLS, SCHEMA_VERSION, rowsFromTable, type PackagesFile } from '../../shared/contract';
+import { ROW_COLS, SCHEMA_VERSION, rowsFromTable, type OsIndexFile, type OsReleaseFile, type PackagesFile } from '../../shared/contract';
+import { mergeOsFiles, osPlan, type OsNeed } from '../../shared/os-load';
 import { mergePackageFiles } from '../../shared/packages';
 import { MCP_DATA_BASES } from '../../shared/mcp';
+import { osTag, type OsCoverage } from '../../site/src/check/match';
 
 export const PACKAGES_FILE = 'packages.json';
 export const OLDER_FILE = 'packages-older.json';
+/** v1/os/index.json, beside packages.json: which Debian, Ubuntu and Alpine releases have a file. */
+export const OS_INDEX_FILE = 'os/index.json';
 export const TIMEOUT_MS = 20_000;
 /** packages.json is under 1 MB today; anything past this is not ours. */
 export const MAX_BYTES = 64 * 1024 * 1024;
@@ -162,4 +166,67 @@ export async function loadPackages(data: string | null, fetchImpl: typeof fetch 
     }
   }
   throw new DataError(`Could not load ${PACKAGES_FILE} (${reasons.join('; ')})`, reasons);
+}
+
+/** A JSON document from a URL or a local path, under the same caps as packages.json. */
+async function readJson(where: string, fetchImpl: typeof fetch, timeoutMs: number): Promise<unknown> {
+  const bytes = /^https?:\/\//i.test(where) ? await fetchCapped(where, fetchImpl, timeoutMs) : (() => {
+    if (statSync(where).size > MAX_BYTES) throw new DataError(`${where} is larger than ${MAX_BYTES} bytes`);
+    return readFileSync(where);
+  })();
+  const raw = bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes, { maxOutputLength: MAX_BYTES }) : bytes;
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+
+/** A file under v1/ next to where packages.json came from (a URL or a local path). */
+function besides(from: string, rel: string): string {
+  return /^https?:\/\//i.test(from) ? from.replace(/packages\.json(\?.*)?$/, rel) : join(dirname(from), rel);
+}
+
+export interface OsLoaded {
+  /** packages.json with the release files merged in. */
+  file: PackagesFile;
+  coverage: OsCoverage;
+  /** CVEs the release files added that have no CVE page. */
+  noPage: ReadonlySet<string>;
+  /** Why a release has no data, one line each ("Debian 12: HTTP 404"), and the index's own failure. */
+  errors: string[];
+}
+
+/**
+ * The v1/os/ files of the distro releases `needs` names, read from where packages.json came from,
+ * and merged into `file`. Never throws: a missing index or file makes its releases "not checked".
+ */
+export async function loadOs(loaded: Pick<Loaded, 'file' | 'from'>, needs: readonly OsNeed[], fetchImpl: typeof fetch = fetch, timeoutMs = TIMEOUT_MS): Promise<OsLoaded> {
+  const empty: OsCoverage = { loaded: new Set(), notFollowed: new Set(), failed: new Set() };
+  if (needs.length === 0) return { file: loaded.file, coverage: empty, noPage: new Set(), errors: [] };
+  const errors: string[] = [];
+  let index: OsIndexFile | null = null;
+  try {
+    const doc = (await readJson(besides(loaded.from, OS_INDEX_FILE), fetchImpl, timeoutMs)) as Partial<OsIndexFile>;
+    if (doc?.schema_version !== SCHEMA_VERSION || !Array.isArray(doc.releases) || !Array.isArray(doc.sources)) throw new DataError('not an os/index.json this tool can read');
+    index = doc as OsIndexFile;
+  } catch (e) {
+    errors.push(`${OS_INDEX_FILE}: ${(e as Error).message}`);
+  }
+  const plan = osPlan(index, needs);
+  const coverage = { loaded: new Set<string>(), notFollowed: plan.notFollowed, failed: new Set(plan.failed) };
+  for (const n of needs) if (!index) coverage.failed.add(osTag(n.eco, n.release));
+  const files: OsReleaseFile[] = [];
+  await Promise.all(
+    [...plan.files].map(async ([tag, rel]) => {
+      try {
+        const doc = checkPackagesFile(await readJson(besides(loaded.from, rel), fetchImpl, timeoutMs));
+        if (typeof doc === 'string') throw new DataError(doc);
+        files.push(doc as OsReleaseFile);
+        coverage.loaded.add(tag);
+      } catch (e) {
+        coverage.failed.add(tag);
+        errors.push(`${rel}: ${(e as Error).message}`);
+      }
+    }),
+  );
+  files.sort((a, b) => (a.ecosystem + a.release < b.ecosystem + b.release ? -1 : 1));
+  const merged = mergeOsFiles(loaded.file, files);
+  return { file: merged.file, coverage, noPage: merged.noPage, errors };
 }

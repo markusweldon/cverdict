@@ -805,7 +805,7 @@ export default function Check() {
             Choose a file
           </label>
           <p class="muted">or paste it below</p>
-          <p class="muted check__hint check__dropnote">A lockfile is enough. An SBOM works too: CycloneDX, SPDX or package URLs.</p>
+          <p class="muted check__hint check__dropnote">A lockfile is enough. An SBOM works too: CycloneDX, SPDX or package URLs, and a container image's SBOM from Syft or Trivy checks its Debian, Ubuntu or Alpine packages.</p>
         </div>
         {file && (
           <p class="check__file">
@@ -851,7 +851,8 @@ export default function Check() {
           <IconLock size={13} />
           <span>
             Your file stays on your device. To check it, this page downloads one public file, the package index (the same for everyone), and compares your file with it in your browser. Nothing about your
-            file is uploaded, logged or stored. The results stay in this tab’s memory until you press Clear, reload or close the tab. Opening a CVE, copying it as a ticket or watching its vendor works as
+            file is uploaded, logged or stored. For Debian, Ubuntu or Alpine packages it also downloads the public file of that release (for example os/debian-12.json), so that one request names the
+            release, nothing else. The results stay in this tab’s memory until you press Clear, reload or close the tab. Opening a CVE, copying it as a ticket or watching its vendor works as
             on every other page. {BRAND.name} has no analytics and no cookies.
           </span>
         </p>

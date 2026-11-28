@@ -301,3 +301,48 @@ describe('older CVEs (packages-older.json)', () => {
     expect(c.out.join('')).toMatch(/Run a scanner such as osv-scanner/);
   });
 });
+
+describe('distro packages (v1/os/)', () => {
+  const osIndex = {
+    schema_version: SCHEMA_VERSION,
+    generated_at: GEN,
+    scope: 'test',
+    attribution: [],
+    sources: ['Debian', 'Ubuntu', 'Alpine'].map((ecosystem) => ({ ecosystem, ok: true, stale: false, fetched_at: GEN, modified: GEN, advisories: 1, matched: 1, error: null })),
+    releases: [
+      { ecosystem: 'Debian', release: '12', name: 'Debian 12', followed: true, file: 'os/debian-12.json', packages: 1, cves: 1, recent: 1 },
+      { ecosystem: 'Debian', release: '11', name: 'Debian 11', followed: false, file: null, packages: 1, cves: 1, recent: 0 },
+    ],
+  };
+  const debian12 = {
+    ...packagesFile(),
+    ecosystem: 'Debian',
+    release: '12',
+    tracked: ['CVE-2026-1001'],
+    sources: [{ ecosystem: 'Debian', ok: true, stale: false, fetched_at: GEN, modified: GEN, advisories: 1, matched: 1, error: null }],
+    packages: { Debian: { '12/openssl': [['CVE-2026-1001', 'DEBIAN-CVE-2026-1001', [['>=0', '<3.0.15-1~deb12u1']]]] } },
+  };
+  const sbom = [
+    'pkg:deb/debian/libssl3@3.0.11-1~deb12u2?upstream=openssl&distro=debian-12',
+    'pkg:deb/debian/libc6@2.31-13+deb11u5?upstream=glibc&distro=debian-11',
+  ].join('\n');
+
+  it('loads only the release file the SBOM names, finds the distro CVE, and leaves an end-of-life release unchecked', async () => {
+    const data = tree({ 'v1/packages.json': JSON.stringify(packagesFile()), 'v1/os/index.json': JSON.stringify(osIndex), 'v1/os/debian-12.json': JSON.stringify(debian12) });
+    const root = tree({ 'image.purls': sbom });
+    const a = io();
+    const r = await run(opts(root, { data, paths: ['image.purls'] }), a.io);
+    expect(r.code).toBe(1);
+    expect(r.report!.findings.map((f) => [f.row.id, f.pkg.eco, f.pkg.name, f.pkg.binary, f.pkg.release, f.fixedIn, f.line])).toEqual([['CVE-2026-1001', 'Debian', 'openssl', 'libssl3', '12', '3.0.15-1~deb12u1', 1]]);
+    const groups = r.report!.files[0].result!.notChecked.map((g) => [g.reason, g.release]);
+    expect(groups).toEqual([['os-eol', '11']]);
+  });
+
+  it('says why when there is no v1/os/ data, and checks nothing of the distro', async () => {
+    const root = tree({ 'image.purls': sbom });
+    const r = await run(opts(root, { paths: ['image.purls'], failOn: 'never' }), io().io);
+    expect(r.report!.findings).toEqual([]);
+    expect(r.report!.notes.some((n) => n.text.startsWith('Distro data: os/index.json'))).toBe(true);
+    expect(r.report!.files[0].result!.notChecked.map((g) => g.reason)).toEqual(['eco-down', 'eco-down']);
+  });
+});
