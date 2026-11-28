@@ -1986,7 +1986,7 @@ const MOCK_OLDER: readonly (readonly [PackageEcosystem, string, string[][], Part
   ['RubyGems', 'nokogiri', [['>=0', '<1.16.5']], { s: 12, tier: 'quiet', v: 'sparklemotion', p: 'nokogiri', t: 'Nokogiri updates packaged libxml2 for a use-after-free' }],
 ];
 
-const ADVISORY_PREFIX: Record<PackageEcosystem, string> = { npm: 'GHSA', PyPI: 'PYSEC', Maven: 'GHSA', Go: 'GO', 'crates.io': 'RUSTSEC', RubyGems: 'GHSA', Packagist: 'DRUPAL-CORE', NuGet: 'GHSA' };
+const ADVISORY_PREFIX: Record<PackageEcosystem, string> = { npm: 'GHSA', PyPI: 'PYSEC', Maven: 'GHSA', Go: 'GO', 'crates.io': 'RUSTSEC', RubyGems: 'GHSA', Packagist: 'DRUPAL-CORE', NuGet: 'GHSA', Debian: 'DEBIAN-CVE', Ubuntu: 'UBUNTU-CVE', Alpine: 'ALPINE-CVE' };
 const GHSA_CHARS = '23456789cfghjmpqrvwx';
 
 /** A stable advisory ID from a seed, without touching the PRNG (every other mock value stays put). */

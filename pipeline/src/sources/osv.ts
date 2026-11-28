@@ -1,6 +1,10 @@
 /**
- * OSV.dev advisories for v1/packages.json: a compact mirror of the npm, PyPI, Maven, Go,
- * crates.io, RubyGems, Packagist and NuGet records that name a CVE.
+ * OSV.dev advisories for v1/packages.json and v1/os/: a compact mirror of the npm, PyPI, Maven,
+ * Go, crates.io, RubyGems, Packagist and NuGet records that name a CVE, and of the Debian, Ubuntu
+ * and Alpine CVE tracker records (one per CVE, every release). For a distro, each affected
+ * package is keyed "<release>/<source package>" (shared/os.ts); kernel flavours ("linux-aws" and
+ * the like, which containers do not ship) and listed versions (the ranges are the distro's own
+ * fixed versions) are not kept.
  *
  * Per ecosystem, every run: a full sync from `<eco>/all.zip` when there is no copy or the copy's
  * full sync is 7 days old (conditional on its ETag); otherwise an incremental sync that reads the
@@ -21,15 +25,22 @@ import { mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { PACKAGE_ECOSYSTEMS, type PackageEcosystem, type SourceStatus } from '../../../shared/contract';
-import { ADVISORY_ID_RE, advisoryDatabase, advisoryPrefix } from '../../../shared/packages';
+import { ALL_ECOSYSTEMS, isOsEcosystem, type OsEcosystem, type PackageEcosystem, type SourceStatus } from '../../../shared/contract';
+import { OS_RELEASE_RE, osPackageKey } from '../../../shared/os';
+import { ADVISORY_ID_RE, advisoryDatabase as databaseIn, advisoryPrefix, OSV_ATTRIBUTION } from '../../../shared/packages';
 import { CVE_ID_RE } from '../../../shared/shard';
 import { extraVersions } from '../../../shared/versions';
 import { OSV, type OsvConfig, type SanityLimits } from '../config';
 import type { Logger } from '../types';
 import { describe, FetchRejected, readCapped, type HttpClient } from '../util/http';
 import { formatBytes } from '../util/log';
-import { ZipReader } from '../util/zip';
+import { ZIP_LIMITS, ZipReader } from '../util/zip';
+
+/**
+ * Ubuntu's tracker records inflate to about 8.6 GB (2026-11-28), nearly all of it listed versions
+ * that compactRecord drops; each record is still capped at 8 MB, and records are read one at a time.
+ */
+const OS_ZIP_LIMITS = { ...ZIP_LIMITS, maxTotalBytes: 24 * 1024 * 1024 * 1024 };
 import { SanityError } from './source';
 
 /** One affected package of an advisory: [OSV package name, ranges as event strings, extra versions?]. */
@@ -81,7 +92,7 @@ export interface OsvData {
 /** No copy of anything (tests, and runs that never loaded OSV). */
 export function emptyOsvData(error = 'not loaded'): OsvData {
   const statuses = Object.fromEntries(
-    PACKAGE_ECOSYSTEMS.map((eco) => [eco, { ok: false, stale: true, fetched_at: null, modified: null, advisories: 0, error }]),
+    ALL_ECOSYSTEMS.map((eco) => [eco, { ok: false, stale: true, fetched_at: null, modified: null, advisories: 0, error }]),
   ) as Record<PackageEcosystem, OsvEcosystemStatus>;
   return { mirror: { version: 1, ecosystems: {} }, statuses };
 }
@@ -127,6 +138,38 @@ function asRecord(v: unknown): Record<string, unknown> | null {
   return typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
 }
 
+/** Advisory databases the mirror keeps: the application ones and the distro trackers. */
+const advisoryDatabase = (id: string) => databaseIn(id, OSV_ATTRIBUTION);
+
+/** The one record type kept per distro: the per-CVE tracker records (DSA, USN and the like repeat them). */
+const OS_RECORD_PREFIX: Readonly<Record<OsEcosystem, string>> = { Debian: 'DEBIAN-CVE-', Ubuntu: 'UBUNTU-CVE-', Alpine: 'ALPINE-CVE-' };
+
+/** Whether a record ID belongs in an ecosystem's copy (malware reports never do; a distro keeps its tracker records). */
+export function keepsRecord(eco: PackageEcosystem, id: string): boolean {
+  if (id.startsWith('MAL-')) return false;
+  return isOsEcosystem(eco) ? id.startsWith(OS_RECORD_PREFIX[eco]) : true;
+}
+
+/**
+ * The release key of a distro ecosystem name as OSV writes it: "Debian:12" → "12",
+ * "Ubuntu:22.04:LTS" and "Ubuntu:Pro:22.04:LTS" → "22.04" (an Ubuntu Pro (ESM) fix is still the
+ * fix for that release), "Alpine:v3.20" → "v3.20". Null for what is not kept: FIPS, Realtime and
+ * other special builds of Ubuntu, and anything unexpected.
+ */
+export function osvRelease(eco: OsEcosystem, name: string): string | null {
+  const p = name.split(':');
+  if (p[0] !== eco) return null;
+  let rel: string | undefined;
+  if (eco === 'Ubuntu') {
+    const rest = p[1] === 'Pro' ? p.slice(2) : p.slice(1);
+    if (rest.length === 1 || (rest.length === 2 && rest[1] === 'LTS')) rel = /^\d{2}\.\d{2}$/.test(rest[0]) ? rest[0] : undefined;
+  } else if (p.length === 2) rel = p[1];
+  return rel !== undefined && OS_RELEASE_RE.test(rel) ? rel : null;
+}
+
+/** Linux kernel builds ("linux-aws", "linux-oem-6.8", "linux-lts"): never installed in a container image. */
+const isKernelFlavour = (name: string) => name.startsWith('linux-');
+
 /** One OSV range as event strings; null for range types we do not read (GIT). */
 function compactRange(range: unknown): string[] | null {
   const r = asRecord(range);
@@ -166,9 +209,13 @@ export function compactRecord(json: unknown, eco: PackageEcosystem, counters?: C
     if (counters) counters.prefixes.set(advisoryPrefix(id), (counters.prefixes.get(advisoryPrefix(id)) ?? 0) + 1);
     return null;
   }
+  if (!keepsRecord(eco, id)) return null;
   if (d.withdrawn !== undefined && d.withdrawn !== null) return null;
+  const os = isOsEcosystem(eco) ? eco : null;
   const aliases = Array.isArray(d.aliases) ? d.aliases : [];
-  const cves = [...new Set([id, ...aliases].filter((a): a is string => typeof a === 'string' && CVE_ID_RE.test(a)))];
+  // The distro trackers name their CVE in `upstream`, not `aliases`.
+  const upstream = os && Array.isArray(d.upstream) ? d.upstream : [];
+  const cves = [...new Set([id, ...aliases, ...upstream].filter((a): a is string => typeof a === 'string' && CVE_ID_RE.test(a)))];
   if (cves.length === 0) return null;
 
   const byName = new Map<string, { ranges: string[][]; versions: Set<string> }>();
@@ -176,13 +223,21 @@ export function compactRecord(json: unknown, eco: PackageEcosystem, counters?: C
     const aff = asRecord(a);
     const pkg = asRecord(aff?.package);
     if (!aff || !pkg || typeof pkg.ecosystem !== 'string' || pkg.ecosystem.split(':')[0] !== eco || !isPackageName(pkg.name)) continue;
-    let entry = byName.get(pkg.name);
-    if (!entry) byName.set(pkg.name, (entry = { ranges: [], versions: new Set() }));
+    let name = pkg.name;
+    if (os) {
+      const release = osvRelease(os, pkg.ecosystem);
+      if (release === null || isKernelFlavour(name)) continue;
+      name = osPackageKey(release, name);
+      if (!isPackageName(name)) continue;
+    }
+    let entry = byName.get(name);
+    if (!entry) byName.set(name, (entry = { ranges: [], versions: new Set() }));
     for (const r of Array.isArray(aff.ranges) ? aff.ranges : []) {
       const events = compactRange(r);
       if (events && !entry.ranges.some((x) => x.join('\n') === events.join('\n'))) entry.ranges.push(events);
     }
-    for (const v of Array.isArray(aff.versions) ? aff.versions : []) if (isVersionText(v)) entry.versions.add(v);
+    // A distro's ranges are its own fixed versions; its version lists only repeat them (and are huge).
+    if (!os) for (const v of Array.isArray(aff.versions) ? aff.versions : []) if (isVersionText(v)) entry.versions.add(v);
   }
   const affected: OsvAffected[] = [];
   for (const [name, { ranges: all, versions }] of byName) {
@@ -243,7 +298,7 @@ export async function readMirror(file: string, log: Logger): Promise<OsvMirror> 
   }
   const mirror: OsvMirror = { version: 1, ecosystems: {} };
   const missing = asRecord(o.missing);
-  for (const eco of PACKAGE_ECOSYSTEMS) {
+  for (const eco of ALL_ECOSYSTEMS) {
     const since = missing && Object.hasOwn(missing, eco) ? missing[eco] : null;
     if (isTime(since)) (mirror.missing ??= {})[eco] = since;
     const c = Object.hasOwn(ecosystems, eco) ? asRecord(ecosystems[eco]) : null;
@@ -316,14 +371,14 @@ const hostCheck = (env: Env) => env.cfg.isAllowedHost;
 
 /** Read a dump into a copy; applies the sanity floors. */
 async function readDump(eco: PackageEcosystem, file: string, prev: OsvCopy | undefined, etag: string | null, env: Env): Promise<OsvCopy> {
-  const zip = new ZipReader(file);
+  const zip = new ZipReader(file, isOsEcosystem(eco) ? OS_ZIP_LIMITS : ZIP_LIMITS);
   const records: OsvLite[] = [];
   let newest: string | null = null;
   let newestMs = -Infinity;
   try {
     let n = 0;
     for (const entry of zip.entries) {
-      if (entry.name.startsWith('MAL-') || !entry.name.endsWith('.json')) continue;
+      if (!entry.name.endsWith('.json') || !keepsRecord(eco, entry.name)) continue;
       // Inflating and parsing ~50,000 records shares the process with the CVE List scan.
       if (++n % 2000 === 0) {
         await yieldToLoop();
@@ -469,7 +524,7 @@ async function changedIds(eco: PackageEcosystem, cursor: string, env: Env): Prom
         newest = time;
       }
       const id = line.slice(comma + 1);
-      if (id.startsWith('MAL-')) continue;
+      if (!keepsRecord(eco, id)) continue;
       if (!ADVISORY_ID_RE.test(id)) {
         badIds++;
         if (badIds === 1) env.log.warn(`osv: ${eco}: modified_id.csv lists an invalid ID; skipped`);
@@ -611,12 +666,12 @@ export async function loadOsv(deps: OsvDeps): Promise<{ data: OsvData; status: S
   const file = mirrorPath(deps.cacheDir);
   const t0 = performance.now();
   const prev = await readMirror(file, deps.log);
-  const results = await Promise.all(PACKAGE_ECOSYSTEMS.map((eco) => syncEcosystem(eco, prev.ecosystems[eco], deps, env)));
+  const results = await Promise.all(ALL_ECOSYSTEMS.map((eco) => syncEcosystem(eco, prev.ecosystems[eco], deps, env)));
 
   const mirror: OsvMirror = { version: 1, ecosystems: {} };
   const statuses = {} as Record<PackageEcosystem, OsvEcosystemStatus>;
   let missingChanged = false;
-  PACKAGE_ECOSYSTEMS.forEach((eco, i) => {
+  ALL_ECOSYSTEMS.forEach((eco, i) => {
     const { copy, stale, error } = results[i];
     const since = copy ? null : (prev.missing?.[eco] ?? new Date(clock()).toISOString());
     if (copy) mirror.ecosystems[eco] = copy;
@@ -628,7 +683,7 @@ export async function loadOsv(deps: OsvDeps): Promise<{ data: OsvData; status: S
   if (env.counters.malformed > 0) deps.log.warn(`osv: skipped ${env.counters.malformed} malformed records`);
 
   // Also written when only a failure time changed, so the next run waits instead of downloading again.
-  const failureChanged = PACKAGE_ECOSYSTEMS.some((eco, i) => results[i].copy?.full_failed_at !== prev.ecosystems[eco]?.full_failed_at);
+  const failureChanged = ALL_ECOSYSTEMS.some((eco, i) => results[i].copy?.full_failed_at !== prev.ecosystems[eco]?.full_failed_at);
   if (!deps.offline && (missingChanged || failureChanged || results.some((r) => !r.stale))) {
     try {
       const bytes = await writeMirror(file, mirror);
@@ -648,7 +703,7 @@ export async function loadOsv(deps: OsvDeps): Promise<{ data: OsvData; status: S
  * source.
  */
 export function osvStatus(statuses: Record<PackageEcosystem, OsvEcosystemStatus>, cfg: Pick<Config, 'info' | 'base'> = OSV): SourceStatus {
-  const list = PACKAGE_ECOSYSTEMS.map((eco) => ({ eco, ...statuses[eco] }));
+  const list = ALL_ECOSYSTEMS.map((eco) => ({ eco, ...statuses[eco] }));
   const withCopy = list.filter((s) => s.ok);
   const times = list.map((s) => (s.ok ? s.fetched_at : s.missing_since)).filter((t): t is string => typeof t === 'string');
   const oldest = withCopy.length > 0 ? (times.sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? null) : null;

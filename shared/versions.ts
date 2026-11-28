@@ -5,7 +5,8 @@
  * two can never disagree about what a range means. No Node or DOM APIs.
  *
  * One comparator per ordering: SemVer 2.0 (npm, crates.io, Go), PEP 440 (PyPI), Gem::Version
- * (RubyGems), NuGet, Maven ComparableVersion and Composer (Packagist). `parse()` returns null for
+ * (RubyGems), NuGet, Maven ComparableVersion, Composer (Packagist), dpkg (Debian, Ubuntu) and apk
+ * (Alpine). `parse()` returns null for
  * a string the ordering does not accept; callers treat that as "version not checked", never as
  * "not affected". Every string longer than MAX_VERSION is rejected before any regex or loop runs.
  */
@@ -387,6 +388,121 @@ export const composer: Comparator<ComposerKey> = {
   },
 };
 
+// ── dpkg: Debian and Ubuntu (Debian Policy 5.6.12) ──
+
+interface DpkgKey {
+  epoch: string;
+  upstream: string;
+  revision: string;
+}
+
+const DPKG_UPSTREAM = /^[0-9][0-9A-Za-z.+~:-]*$/;
+const DPKG_REVISION = /^[0-9A-Za-z.+~]+$/;
+
+/** dpkg's character order: "~" before everything (even the end), letters before other symbols. */
+function dpkgOrder(c: string | undefined): number {
+  if (c === undefined || (c >= '0' && c <= '9')) return 0;
+  if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) return c.charCodeAt(0);
+  if (c === '~') return -1;
+  return c.charCodeAt(0) + 256;
+}
+
+const isDigit = (c: string | undefined) => c !== undefined && c >= '0' && c <= '9';
+
+/** dpkg's verrevcmp: alternating non-digit and digit runs, digits compared as numbers. */
+function verrevcmp(a: string, b: string): number {
+  let i = 0;
+  let j = 0;
+  while (i < a.length || j < b.length) {
+    while ((i < a.length && !isDigit(a[i])) || (j < b.length && !isDigit(b[j]))) {
+      const ac = dpkgOrder(a[i]);
+      const bc = dpkgOrder(b[j]);
+      if (ac !== bc) return ac - bc;
+      i++;
+      j++;
+    }
+    let x = '';
+    let y = '';
+    while (isDigit(a[i])) x += a[i++];
+    while (isDigit(b[j])) y += b[j++];
+    const c = cmpDigits(x || '0', y || '0');
+    if (c !== 0) return c;
+  }
+  return 0;
+}
+
+export const dpkg: Comparator<DpkgKey> = {
+  parse: capped((s) => {
+    // As dpkg splits it: the epoch before the first colon, the revision after the last hyphen.
+    const colon = s.indexOf(':');
+    const epoch = colon >= 0 ? s.slice(0, colon) : '0';
+    if (!/^\d{1,9}$/.test(epoch)) return null;
+    const rest = colon >= 0 ? s.slice(colon + 1) : s;
+    const hyphen = rest.lastIndexOf('-');
+    const upstream = hyphen >= 0 ? rest.slice(0, hyphen) : rest;
+    const revision = hyphen >= 0 ? rest.slice(hyphen + 1) : '';
+    if (!DPKG_UPSTREAM.test(upstream) || (hyphen >= 0 && !DPKG_REVISION.test(revision))) return null;
+    return { epoch, upstream, revision };
+  }),
+  cmp(a, b) {
+    return cmpDigits(a.epoch, b.epoch) || verrevcmp(a.upstream, b.upstream) || verrevcmp(a.revision, b.revision);
+  },
+};
+
+// ── apk: Alpine (apk-tools' version ordering) ──
+
+/** Token kinds, in apk-tools' order: when two versions differ in kind, the higher kind sorts first. */
+const enum Apk {
+  Digit = 1,
+  Letter = 2,
+  Suffix = 3,
+  Revision = 5,
+  End = 6,
+}
+
+type ApkToken = { t: Apk.Digit; v: string; first: boolean } | { t: Apk.Letter; v: string } | { t: Apk.Suffix; rank: number; n: string } | { t: Apk.Revision; n: string } | { t: Apk.End };
+
+/** Pre-release suffixes sort before the release, post-release ones after it. */
+const APK_SUFFIX: Readonly<Record<string, number>> = { alpha: 0, beta: 1, pre: 2, rc: 3, cvs: 5, svn: 6, git: 7, hg: 8, p: 9 };
+const APK_PRE = 4;
+const APK_RE = /^(\d+(?:\.\d+)*)([a-z]?)((?:_(?:alpha|beta|pre|rc|cvs|svn|git|hg|p)\d*)*)(?:~[0-9a-f]+)?(?:-r(\d+))?$/;
+
+export const apk: Comparator<ApkToken[]> = {
+  parse: capped((s) => {
+    const m = APK_RE.exec(s);
+    if (!m) return null;
+    const out: ApkToken[] = m[1].split('.').map((v, i) => ({ t: Apk.Digit, v, first: i === 0 }));
+    if (m[2]) out.push({ t: Apk.Letter, v: m[2] });
+    for (const sfx of m[3].split('_').slice(1)) {
+      const name = /^[a-z]+/.exec(sfx)![0];
+      out.push({ t: Apk.Suffix, rank: APK_SUFFIX[name], n: sfx.slice(name.length) || '0' });
+    }
+    if (m[4] !== undefined) out.push({ t: Apk.Revision, n: m[4] });
+    out.push({ t: Apk.End });
+    return out;
+  }),
+  cmp(a, b) {
+    for (let i = 0; ; i++) {
+      const x = a[i];
+      const y = b[i];
+      if (x.t !== y.t) {
+        if (x.t === Apk.Suffix && x.rank < APK_PRE) return -1;
+        if (y.t === Apk.Suffix && y.rank < APK_PRE) return 1;
+        return x.t > y.t ? -1 : 1;
+      }
+      let c = 0;
+      if (x.t === Apk.Digit && y.t === Apk.Digit) {
+        // After the first component a leading zero makes it a decimal fraction (1.01 < 1.1).
+        c = !x.first && (x.v[0] === '0' || y.v[0] === '0') ? cmpText(x.v, y.v) : cmpDigits(x.v, y.v);
+      } else if (x.t === Apk.Letter && y.t === Apk.Letter) c = cmpText(x.v, y.v);
+      else if (x.t === Apk.Suffix && y.t === Apk.Suffix) c = x.rank - y.rank || cmpDigits(x.n, y.n);
+      else if (x.t === Apk.Revision && y.t === Apk.Revision) c = cmpDigits(x.n, y.n);
+      else return 0;
+      if (c !== 0) return c;
+    }
+  },
+};
+
 export const COMPARATORS: Readonly<Record<PackageEcosystem, Comparator>> = {
   npm: semver as Comparator,
   'crates.io': semver as Comparator,
@@ -396,6 +512,9 @@ export const COMPARATORS: Readonly<Record<PackageEcosystem, Comparator>> = {
   NuGet: nuget as Comparator,
   Maven: maven as Comparator,
   Packagist: composer as Comparator,
+  Debian: dpkg as Comparator,
+  Ubuntu: dpkg as Comparator,
+  Alpine: apk as Comparator,
 };
 
 // ── OSV ranges ──

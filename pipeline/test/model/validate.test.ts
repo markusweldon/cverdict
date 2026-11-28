@@ -78,7 +78,7 @@ describe('validateOutput', () => {
     expect(result.warnings).toEqual([]);
     expect(result.ok).toBe(true);
     // 12 JSON files (incl. woke.json, receipts.json, state.json, packages.json, packages-older.json), the shards, 4 feeds.
-    expect(result.files).toBe(13 + SHARD_NAMES.length + 5);
+    expect(result.files).toBe(14 + SHARD_NAMES.length + 5);
     expect(lines[0]).toMatch(/^file\s+bytes\s+gzip\s+budget\s+status$/);
     expect(lines.some((l) => l.startsWith('v1/index.json'))).toBe(true);
     expect(lines.some((l) => l.startsWith('v1/cve/*.json (256'))).toBe(true);
@@ -307,8 +307,8 @@ describe('validateOutput', () => {
   });
 
   it('enforces the file count limit', () => {
-    for (let i = 0; i < 40; i++) write(`v1/extra-${i}.txt`, 'x');
-    expect(validateOutput(dir).errors).toContain(`${274 + 40} files emitted; the limit is 300`);
+    for (let i = 0; i < 70; i++) write(`v1/extra-${i}.txt`, 'x');
+    expect(validateOutput(dir).errors).toContain(`${275 + 70} files emitted; the limit is 340`);
   });
 
   it('builds packages.json from the OSV mirror with the index rows of the CVEs it names', () => {

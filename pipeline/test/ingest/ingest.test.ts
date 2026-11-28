@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PACKAGE_ECOSYSTEMS } from '../../../shared/contract';
+import { ALL_ECOSYSTEMS, PACKAGE_ECOSYSTEMS } from '../../../shared/contract';
 import { CIRCL_KEV, EPSS, EU_KEV, KEV, OSV, SANITY, SIBERKAPAN, type SanityLimits } from '../../src/config';
 import { ingestWith } from '../../src/ingest';
 import type { RunContext } from '../../src/types';
@@ -25,7 +25,7 @@ const LIMITS: SanityLimits = {
   euvdDumpRows: 1,
   circlKevEntries: 1,
   siberkapanEntries: 1,
-  osvRecords: Object.fromEntries(PACKAGE_ECOSYSTEMS.map((e) => [e, 0])) as SanityLimits['osvRecords'],
+  osvRecords: Object.fromEntries(ALL_ECOSYSTEMS.map((e) => [e, 0])) as SanityLimits['osvRecords'],
 };
 
 const fixtureFile = (name: string) => readFileSync(path.join(FIXTURES, name));
@@ -93,7 +93,7 @@ function upstream(kevDelayMs = 0): Record<string, Route> {
     { name: 'GHSA-aaaa-bbbb-cccc.json', data: JSON.stringify({ id: 'GHSA-aaaa-bbbb-cccc', modified: '2026-10-20T00:00:00Z', aliases: ['CVE-2026-110447'], affected: [{ package: { ecosystem: 'npm', name: 'collabora-client' }, ranges: [{ type: 'SEMVER', events: [{ introduced: '0' }, { fixed: '2.0.0' }] }] }] }) },
     { name: 'MAL-2026-1.json', data: '{}' },
   ]);
-  const osv = Object.fromEntries(PACKAGE_ECOSYSTEMS.map((eco) => [`${OSV.base}/${encodeURIComponent(eco)}/all.zip`, ok(osvZip)]));
+  const osv = Object.fromEntries(ALL_ECOSYSTEMS.map((eco) => [`${OSV.base}/${encodeURIComponent(eco)}/all.zip`, ok(osvZip)]));
   return {
     ...osv,
     [KEV.urls[0]]: () => new Response('Forbidden', { status: 403 }),
@@ -215,7 +215,7 @@ describe('ingestWith (end to end on tiny repositories)', () => {
     const zip = buildZip([
       { name: 'GHSA-bbbb-cccc-dddd.json', data: JSON.stringify({ id: 'GHSA-bbbb-cccc-dddd', modified: '2026-10-20T00:00:00Z', aliases: ['CVE-2026-100174'], affected: [{ package: { ecosystem: 'npm', name: 'old-lib' }, ranges: [{ type: 'SEMVER', events: [{ introduced: '0' }, { fixed: '1.0.1' }] }] }] }) },
     ]);
-    for (const eco of PACKAGE_ECOSYSTEMS) routes[`${OSV.base}/${encodeURIComponent(eco)}/all.zip`] = () => new Response(new Uint8Array(zip), { status: 200 });
+    for (const eco of ALL_ECOSYSTEMS) routes[`${OSV.base}/${encodeURIComponent(eco)}/all.zip`] = () => new Response(new Uint8Array(zip), { status: 200 });
     const { ctx, http } = setup({ routes });
     const result = await ingestWith(ctx, { cvelistDir: cvelistRepo().clone, pocDir: pocRepo().clone, nucleiDir: nucleiRepo().clone }, { http, limits: LIMITS });
     const old = result.cves.find((c) => c.id === 'CVE-2026-100174');
