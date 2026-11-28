@@ -76,8 +76,8 @@ const BLIND_SPOTS: readonly [string, ComponentChildren][] = [
   [
     'Check knows advisories, not your code',
     <>
-      The <a href={href('check')}>Check</a> page compares a GitHub repo, lockfile or SBOM with every CVE an OSV.dev advisory ties to a package version, in eight package ecosystems. It cannot see
-      advisories without a CVE ID (malware reports among them), OS packages or containers, and “affected” means the version is in the advisory’s range, not that your code reaches the vulnerable part.
+      The <a href={href('check')}>Check</a> page compares a GitHub repo, lockfile or SBOM with every CVE an OSV.dev advisory ties to a package version, in eight package ecosystems, and the Debian, Ubuntu and Alpine packages of a container image
+      against their distro’s security tracker. It cannot see advisories without a CVE ID (malware reports among them), rpm-based distros or end-of-life distro releases, and “affected” means the version is in the advisory’s range, not that your code reaches the vulnerable part.
     </>,
   ],
 ];

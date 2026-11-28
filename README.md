@@ -78,6 +78,13 @@ you will see public files from cverdict.dev and your files coming from GitHub. N
 | **Every push, pull request and day** | On the Check page's **Watch in CI** tab, press **Add to your repo on GitHub**, or commit the workflow below. Private repos too | Nothing. The Action reads the checkout in the runner and downloads only the public index |
 | **Your project, in a terminal** | `npx -y cverdict check` | Nothing. Only the public index is downloaded |
 | **A lockfile or SBOM** | Drop or paste it on the Check page's **Drop a file** tab | Nothing. It is read in your browser |
+| **A container image** | Its SBOM from [Syft](https://github.com/anchore/syft) or [Trivy](https://trivy.dev) (CycloneDX or SPDX), dropped on the Check page or checked with `npx -y cverdict check` | Nothing from the file. To check its Debian, Ubuntu or Alpine packages, the public file of that release is downloaded (for example `os/debian-12.json`), so that request names the release |
+
+Container images get their operating system packages checked against the distro's own security
+tracker (Debian, Ubuntu and Alpine, through OSV.dev), the distro's way: Debian 12 ships
+`openssl 3.0.15-1~deb12u1` with fixes upstream would call missing, so only the distro's own fixed
+versions are used. A release its tracker no longer follows (past its end of life) is reported as
+not checked, never as clean.
 
 <img alt="Demo of the Check page, Am I affected?, in the dark theme. The Check a repo tab is open, with its diagram: GitHub sends the lockfiles and SBOMs to your browser, on your device, where they are matched and ranked; only the repo name goes out; cverdict.dev sends the public index, and nothing goes back. github.com/OWASP/NodeGoat is typed into the Repository field and Check repo is pressed. The results for OWASP/NodeGoat@master read: Read 1 file from OWASP/NodeGoat (master): 1,479 packages (1,091 distinct). 181 CVEs affect 128 of them, 4 Likely next, 35 Watch and 142 Quiet. The page scrolls to Likely next: CVE-2021-23337 in lodash 4.17.20, 4.17.11, 4.13.1 and 2.4.2, fixed in 4.17.21, score 60; CVE-2026-106445 and CVE-2026-33937 in handlebars 4.0.5, score 56; then CVE-2025-7783 in form-data, score 54." src="docs/assets/check-repo-dark.gif" width="100%">
 
@@ -475,6 +482,8 @@ demo GIF from a running build. See [tools/brand/README.md](tools/brand/README.md
 
 **v2**
 
+- **Red Hat, Rocky and AlmaLinux packages** (rpm), from their security data through OSV.dev
+  (CC-BY-4.0, BSD and MIT).
 - **Browser extension** that puts the verdict next to any CVE ID on the web.
 - **MSRC exploitability index** as a chip for Microsoft CVEs.
 
@@ -499,9 +508,13 @@ demo GIF from a running build. See [tools/brand/README.md](tools/brand/README.md
   published them.
 - **PoC links are unverified third-party code** and may be malware. Never run one outside a lab.
 - **Check is not a full scanner.** It knows the CVEs an OSV.dev advisory ties to a package
-  version, in eight ecosystems: not advisories without a CVE ID (malware reports among them), OS
-  packages or containers. "Affected" means the version is inside the advisory's range, not that your
-  code reaches the vulnerable part.
+  version, in eight ecosystems, and the CVEs the Debian, Ubuntu and Alpine trackers name for their
+  packages: not advisories without a CVE ID (malware reports among them), rpm-based distros (Red Hat,
+  Rocky, AlmaLinux, SUSE) or end-of-life releases. "Affected" means the version is inside the
+  advisory's range, not that your code reaches the vulnerable part.
+- **Debian's tracker data has no stated licence.** It is republished as facts only (package names,
+  version ranges, CVE IDs), as other scanners do, and removed if Debian asks
+  ([ATTRIBUTIONS.md](ATTRIBUTIONS.md)).
 
 ## Contributing
 

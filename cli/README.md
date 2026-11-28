@@ -9,8 +9,9 @@ are read where the check runs; the only download is the public index, `packages.
 
 It checks every CVE that an [OSV.dev](https://osv.dev/) advisory ties to a package version, about 47,000
 advisories, and ranks the hits by exploitation evidence, so the few to fix first come first. Most old CVEs land in
-Quiet; one with a Metasploit module or a Nuclei template is Likely next at any age. Not covered: advisories without
-a CVE ID (malware reports among them), OS packages and containers (deb, rpm, apk) and bugs no advisory names yet.
+Quiet; one with a Metasploit module or a Nuclei template is Likely next at any age. Debian, Ubuntu and Alpine packages in a
+container image's SBOM (Syft, Trivy) are checked against the distro's own security tracker. Not covered: advisories
+without a CVE ID (malware reports among them), rpm-based distros, end-of-life distro releases and bugs no advisory names yet.
 "Affected" means the version is inside an advisory's range, not that your code reaches the vulnerable part.
 
 ## On your machine

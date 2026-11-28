@@ -257,7 +257,7 @@ function Coverage({ index, state, days, older = session.older() }: { index: Pack
         </p>
       )}
       <p>
-        Not checked: {older?.loaded ? '' : 'CVEs outside that set (most older CVEs), '}advisories without a CVE ID, and packages outside those eight ecosystems, such as deb, rpm or apk. For a full audit, also run a scanner such as
+        Not checked: {older?.loaded ? '' : 'CVEs outside that set (most older CVEs), '}advisories without a CVE ID, and packages outside those eight ecosystems, except Debian, Ubuntu and Alpine packages, which are checked against their distro’s security tracker (rpm-based distros are not). For a full audit, also run a scanner such as
         osv-scanner, npm audit or pip-audit.
       </p>
       <p>
