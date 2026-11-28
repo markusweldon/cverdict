@@ -6,7 +6,8 @@
  * compared is "possibly affected", never clean. Lookups go through Maps built once from the file,
  * so a package named `__proto__` or `constructor` cannot reach Object.prototype.
  */
-import { PACKAGE_ECOSYSTEMS, rowsFromTable, tierFor, type PackageAffect, type PackageEcosystem, type PackagesFile, type Row, type Tier } from '../../../shared/contract';
+import { ALL_ECOSYSTEMS, isOsEcosystem, rowsFromTable, tierFor, type OsEcosystem, type PackageAffect, type PackageEcosystem, type PackagesFile, type Row, type Tier } from '../../../shared/contract';
+import { osPackageKey } from '../../../shared/os';
 import { packageKey } from '../../../shared/packages';
 import { COMPARATORS, compileRanges, matchAffect, parseEvent } from '../../../shared/versions';
 import type { Component, FormatId, NoVersionReason, Parsed, SkipReason } from './parse';
@@ -33,6 +34,9 @@ export interface PackageHit {
   eco: PackageEcosystem;
   name: string;
   version: string | null;
+  /** Distro packages: the release, and the installed package when it differs from the source. */
+  release?: string;
+  binary?: string;
   /** null: affected. */
   unchecked: UncheckedReason | null;
   /** For 'name-case' and 'go-package': the package as the advisory names it. */
@@ -47,13 +51,34 @@ export interface CveHit {
   packages: PackageHit[];
 }
 
-export type NotCheckedReason = SkipReason | 'eco-down';
+/**
+ * 'eco-down': no advisory data for the ecosystem (or the distro release) in this run. 'os-eol': the
+ * distro tracker no longer follows the release (past its end of life). 'os-unknown': the tracker
+ * has never named the release.
+ */
+export type NotCheckedReason = SkipReason | 'eco-down' | 'os-eol' | 'os-unknown';
 
 export interface NotCheckedGroup {
   reason: NotCheckedReason;
-  /** For 'eco-down': the ecosystem whose advisory data is missing. */
+  /** For 'eco-down', 'os-eol' and 'os-unknown': the ecosystem whose advisory data is missing. */
   eco?: PackageEcosystem;
+  /** For a distro: the release. */
+  release?: string;
   items: Component[];
+}
+
+/** "Debian/12": how a distro release is named in OsCoverage. */
+export const osTag = (eco: OsEcosystem, release: string): string => `${eco}/${release}`;
+
+/**
+ * Which distro releases this check has data for (the v1/os/ files merged into the index), which
+ * the tracker no longer follows, and which could not be loaded. Without it, every distro package
+ * is "not checked".
+ */
+export interface OsCoverage {
+  loaded: ReadonlySet<string>;
+  notFollowed: ReadonlySet<string>;
+  failed: ReadonlySet<string>;
 }
 
 export interface CheckResult {
@@ -75,7 +100,7 @@ export interface CheckResult {
   notes: string[];
 }
 
-const NOT_CHECKED_ORDER: readonly NotCheckedReason[] = ['eco-down', 'ecosystem', 'no-purl', 'bad-purl', 'not-registry', 'dev-branch', 'go-stdlib'];
+const NOT_CHECKED_ORDER: readonly NotCheckedReason[] = ['eco-down', 'os-eol', 'os-unknown', 'os-release', 'ecosystem', 'no-purl', 'bad-purl', 'not-registry', 'dev-branch', 'go-stdlib'];
 
 /** The fixed version the matching range names next above `version`, if any. */
 function fixedIn(eco: PackageEcosystem, version: string, ranges: readonly (readonly string[])[]): string | null {
@@ -143,21 +168,38 @@ function goLookups(go: ReadonlyMap<string, PackageAffect[]>, modules: ReadonlySe
   return { lower, inside };
 }
 
+/** The key a component has in the index: its package key, after its release for a distro package. */
+const keyOf = (c: Component, eco: PackageEcosystem) => (isOsEcosystem(eco) ? osPackageKey(c.release ?? '', c.name) : packageKey(eco, c.name));
+
 /** Check every package of `parsed` against the index. Pure: no I/O. */
-export function checkComponents(parsed: Parsed, file: PackagesFile): CheckResult {
+export function checkComponents(parsed: Parsed, file: PackagesFile, os: OsCoverage | null = null): CheckResult {
   const rows = new Map(rowsFromTable(file.cves).map((r) => [r.id, r]));
   const index = new Map<PackageEcosystem, Map<string, PackageAffect[]>>();
   const ok = new Set(file.sources.filter((s) => s.ok).map((s) => s.ecosystem));
-  for (const eco of PACKAGE_ECOSYSTEMS) {
+  for (const eco of ALL_ECOSYSTEMS) {
     const pkgs: unknown = file.packages?.[eco];
     if (ok.has(eco) && typeof pkgs === 'object' && pkgs !== null) index.set(eco, new Map(Object.entries(pkgs as Record<string, PackageAffect[]>)));
   }
 
   // One entry per (ecosystem, package key, version, reason).
   const distinct = new Map<string, Component>();
+  const binaries = new Map<string, string[]>();
   for (const c of parsed.components) {
-    const k = [c.eco ?? `~${c.type ?? ''}`, c.eco ? packageKey(c.eco, c.name) : c.name, c.version ?? '', c.skip ?? c.noVersion ?? ''].join('\u0000');
-    if (!distinct.has(k)) distinct.set(k, c);
+    const k = [c.eco ?? `~${c.type ?? ''}`, c.eco ? keyOf(c, c.eco) : c.name, c.version ?? '', c.skip ?? c.noVersion ?? ''].join('\u0000');
+    const seen = distinct.get(k);
+    if (!seen) distinct.set(k, c.eco && isOsEcosystem(c.eco) ? { ...c } : c);
+    // Binaries of one distro source package ("libssl3", "openssl") are one entry, listing each.
+    if (c.eco && isOsEcosystem(c.eco)) {
+      const list = binaries.get(k) ?? [];
+      if (!list.includes(c.binary ?? c.name)) list.push(c.binary ?? c.name);
+      binaries.set(k, list);
+    }
+  }
+
+  for (const [k, list] of binaries) {
+    const c = distinct.get(k)!;
+    if (list.length === 1 && list[0] === c.name) delete c.binary;
+    else c.binary = list.join(', ');
   }
 
   const goIndex = index.get('Go');
@@ -166,10 +208,10 @@ export function checkComponents(parsed: Parsed, file: PackagesFile): CheckResult
   const go = goIndex ? goLookups(goIndex, goModules) : null;
 
   const notChecked = new Map<string, NotCheckedGroup>();
-  const skip = (reason: NotCheckedReason, c: Component, eco?: PackageEcosystem) => {
-    const k = `${reason}:${eco ?? ''}`;
+  const skip = (reason: NotCheckedReason, c: Component, eco?: PackageEcosystem, release?: string) => {
+    const k = `${reason}:${eco ?? ''}:${release ?? ''}`;
     let g = notChecked.get(k);
-    if (!g) notChecked.set(k, (g = { reason, eco, items: [] }));
+    if (!g) notChecked.set(k, (g = release === undefined ? { reason, eco, items: [] } : { reason, eco, release, items: [] }));
     g.items.push(c);
   };
   const byCve = new Map<string, PackageHit[]>();
@@ -183,12 +225,20 @@ export function checkComponents(parsed: Parsed, file: PackagesFile): CheckResult
       continue;
     }
     const eco = c.eco;
+    if (isOsEcosystem(eco)) {
+      const release = c.release ?? '';
+      const tag = osTag(eco, release);
+      if (!os || !os.loaded.has(tag)) {
+        skip(!os || os.failed.has(tag) ? 'eco-down' : os.notFollowed.has(tag) ? 'os-eol' : 'os-unknown', c, eco, release);
+        continue;
+      }
+    }
     const pkgs = index.get(eco);
     if (!pkgs) {
       skip('eco-down', c, eco);
       continue;
     }
-    const key = packageKey(eco, c.name);
+    const key = keyOf(c, eco);
     const found: unknown = pkgs.get(key);
     const exact = Array.isArray(found) ? (found as PackageAffect[]) : undefined;
     const lookups: Lookup[] = exact ? [{ key, list: exact, reason: null }] : [];
@@ -228,6 +278,8 @@ export function checkComponents(parsed: Parsed, file: PackagesFile): CheckResult
       let hits = byCve.get(cve);
       if (!hits) byCve.set(cve, (hits = []));
       const hit: PackageHit = { eco, name: c.name, version: c.version, unchecked, advisories: inRange ? e.affected : e.unchecked };
+      if (c.release) hit.release = c.release;
+      if (c.binary) hit.binary = c.binary;
       if (e.via.reason) hit.named = e.via.key;
       hits.push(hit);
       (affected ? affectedKeys : possibleKeys).add(id);

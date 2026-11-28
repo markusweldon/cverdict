@@ -30,8 +30,8 @@ describe('fixtures (one per format, detected from the file name)', () => {
         '?:shop !no-purl',
         '?:no-purl-lib !no-purl',
         '?:broken !bad-purl',
-        '?:debian !no-purl',
-        'deb:debian/openssl !ecosystem',
+        // The operating-system entry is no package: it names the release of the Debian ones.
+        'Debian:openssl@3.0.11',
         'Maven:org.apache.logging.log4j:log4j-api@2.14.1',
       ],
     ],
@@ -40,13 +40,13 @@ describe('fixtures (one per format, detected from the file name)', () => {
       'cyclonedx-xml',
       ['?:shop !no-purl', 'Maven:org.apache.logging.log4j:log4j-core@2.14.1', 'npm:@pkgr/core@0.2.8', 'crates.io:webp@0.2.6', 'crates.io:libwebp-sys@0.9.5', '?:vendored-thing !no-purl'],
     ],
-    ['app.spdx.json', 'spdx-json', ['Maven:org.apache.logging.log4j:log4j-core@2.14.1', 'Maven:com.thoughtworks.xstream:xstream@1.4.18', 'deb:debian/libc6 !ecosystem', '?:internal-tool !no-purl']],
+    ['app.spdx.json', 'spdx-json', ['Maven:org.apache.logging.log4j:log4j-core@2.14.1', 'Maven:com.thoughtworks.xstream:xstream@1.4.18', 'Debian:libc6 !os-release', '?:internal-tool !no-purl']],
     ['app.spdx3.json', 'spdx-json', ['PyPI:brotli@1.1.0', 'Maven:com.thoughtworks.xstream:xstream@1.4.17']],
-    ['app.spdx', 'spdx-tag', ['Maven:org.apache.logging.log4j:log4j-core@2.14.1', 'RubyGems:actionview@5.2.1', 'apk:alpine/zlib !ecosystem', '?:in-house !no-purl']],
+    ['app.spdx', 'spdx-tag', ['Maven:org.apache.logging.log4j:log4j-core@2.14.1', 'RubyGems:actionview@5.2.1', 'Alpine:zlib !os-release', '?:in-house !no-purl']],
     [
       'purls.txt',
       'purl',
-      ['npm:lodash@4.17.21', 'npm:@pkgr/core@0.2.8', 'Go:stdlib@1.22.5', 'Go:github.com/gin-gonic/gin@v1.9.0', 'deb:debian/openssl !ecosystem', 'rpm:redhat/bash !ecosystem', 'NuGet:Newtonsoft.Json@13.0.1'],
+      ['npm:lodash@4.17.21', 'npm:@pkgr/core@0.2.8', 'Go:stdlib@1.22.5', 'Go:github.com/gin-gonic/gin@v1.9.0', 'Debian:openssl !os-release', 'rpm:redhat/bash !ecosystem', 'NuGet:Newtonsoft.Json@13.0.1'],
     ],
     ['package-lock.json', 'npm-lock', ['npm:@pkgr/core@0.2.8', 'npm:rollup@4.58.0', 'npm:vite@8.3.1', 'npm:forked !not-registry', 'npm:shop-ui !not-registry']],
     ['yarn.lock', 'yarn', ['npm:@pkgr/core@0.2.8', 'npm:follow-redirects@1.16.0']],
@@ -151,7 +151,7 @@ describe('one SBOM in three formats', () => {
       'Maven:org.apache.logging.log4j:log4j-core@2.14.1',
       'Maven:org.apache.logging.log4j:log4j-api@2.14.1',
       '?:com.example/internal-utils !no-purl',
-      'deb:debian/libssl3 !ecosystem',
+      'Debian:libssl3@3.0.11-1~deb12u2',
     ].sort();
     for (const file of ['same.cdx.json', 'same.cdx.xml', 'same.spdx.json']) {
       const r = read(fixture(file), file);
@@ -183,7 +183,7 @@ describe('package URLs', () => {
     ['PKG:PyPI/Django@4.2.0', 'PyPI:Django@4.2.0'],
     ['pkg://cargo/webp@0.2.5', 'crates.io:webp@0.2.5'],
     ['pkg:gem/rails@7.1.0%2B1', 'RubyGems:rails@7.1.0+1'],
-    ['pkg:deb/debian/curl@7.88.1-10', 'deb:debian/curl !ecosystem'],
+    ['pkg:deb/debian/curl@7.88.1-10', 'Debian:curl@7.88.1-10'],
   ])('%s', (purl, want) => {
     const c = purlComponent(purl);
     expect(c && brief(c)).toBe(want);

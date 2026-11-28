@@ -5,18 +5,22 @@
  *   on the first interaction with the input card: before any file is read, so neither their timing
  *   nor their URLs depend on the file. Later calls reuse them; only `retry()` asks again. Without
  *   packages-older.json (older data, or a failed load) the check covers the tracked CVEs only.
- * - `run()` parses and matches in memory. It makes no request and writes no storage, history or
- *   URL. A failed index load is reported, not retried behind the user's back.
+ * - `run()` parses and matches in memory, and writes no storage, history or URL. A failed index
+ *   load is reported, not retried behind the user's back. Its one request: when the file has
+ *   Debian, Ubuntu or Alpine packages, the public v1/os/ file of each release it names (and the
+ *   v1/os/index.json that lists them). So a server log can show which distro releases were checked,
+ *   nothing else from the file; a check without distro packages requests nothing.
  * - `runRepo()` checks a public GitHub repository the user named: its requests go to GitHub only
  *   (api.github.com to list the files, raw.githubusercontent.com to read them, see repo.ts), never
  *   to CVErdict, and the files are matched in memory exactly as a dropped file.
  * - The last result is kept in this module (memory only) until `clear()` or a reload, so opening a
  *   CVE from the results and going Back shows them again.
  */
-import { rowsFromTable, type PackagesFile } from '../../../shared/contract';
+import { rowsFromTable, type OsReleaseFile, type PackagesFile } from '../../../shared/contract';
+import { mergeOsFiles, osNeeds, osPlan } from '../../../shared/os-load';
 import { mergePackageFiles } from '../../../shared/packages';
 import { data, DataError, type DataClient } from '../data';
-import { checkComponents, type CheckResult } from './match';
+import { checkComponents, osTag, type CheckResult, type OsCoverage } from './match';
 import { parse, ParseError, type FormatId, type Parsed } from './parse';
 import { fetchRepoFiles, parseRepo, repoLabel, RepoError } from './repo';
 
@@ -126,7 +130,26 @@ async function indexOrFailure(index: Promise<PackagesFile>): Promise<PackagesFil
   }
 }
 
-export function createSession(client: Pick<DataClient, 'packages'> & Partial<Pick<DataClient, 'packagesOlder'>>): CheckSession {
+export function createSession(client: Pick<DataClient, 'packages'> & Partial<Pick<DataClient, 'packagesOlder' | 'osIndex' | 'osRelease'>>): CheckSession {
+  /** The index with the v1/os/ files of the distro releases the packages name, and what they cover. */
+  const withOs = async (pkgs: PackagesFile, components: Parsed['components']): Promise<{ file: PackagesFile; os: OsCoverage | null }> => {
+    const needs = osNeeds(components);
+    if (needs.length === 0) return { file: pkgs, os: null };
+    const index = client.osIndex ? await client.osIndex.load().catch(() => null) : null;
+    const plan = osPlan(index, needs);
+    const got = await Promise.all([...plan.files].map(async ([tag, f]) => [tag, client.osRelease ? await client.osRelease(f).load().catch(() => null) : null] as const));
+    const loaded = new Set<string>();
+    const failed = new Set(plan.failed);
+    const files: OsReleaseFile[] = [];
+    for (const [tag, doc] of got) {
+      if (doc) {
+        loaded.add(tag);
+        files.push(doc);
+      } else failed.add(tag);
+    }
+    for (const n of needs) if (!index) failed.add(osTag(n.eco, n.release));
+    return { file: mergeOsFiles(pkgs, files).file, os: { loaded, notFollowed: plan.notFollowed, failed } };
+  };
   let loading: Promise<PackagesFile> | null = null;
   let merged: PackagesFile | undefined;
   let olderIds: ReadonlySet<string> = new Set();
@@ -177,7 +200,8 @@ export function createSession(client: Pick<DataClient, 'packages'> & Partial<Pic
       opts.onStage?.({ stage: merged ? 'parsed' : 'waiting', packages });
       const pkgs = await indexOrFailure(index);
       if (!('cves' in pkgs)) return pkgs;
-      held = { result: checkComponents(parsed, pkgs), file };
+      const os = await withOs(pkgs, parsed.components);
+      held = { result: checkComponents(parsed, os.file, os.os), file };
       return { ok: true, held };
     },
     async runRepo(input, opts = {}) {
@@ -213,7 +237,8 @@ export function createSession(client: Pick<DataClient, 'packages'> & Partial<Pic
       opts.onStage?.({ stage: merged ? 'parsed' : 'waiting', packages: components.length });
       const pkgs = await indexOrFailure(index);
       if (!('cves' in pkgs)) return pkgs;
-      const result = checkComponents({ format: files[0].format, components, notes }, pkgs);
+      const os = await withOs(pkgs, components);
+      const result = checkComponents({ format: files[0].format, components, notes }, os.file, os.os);
       held = {
         result,
         file: `${ref.owner}/${ref.repo}@${got.ref}`,

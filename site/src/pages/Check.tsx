@@ -10,7 +10,8 @@ import { CheckFlow } from '../components/CheckFlow';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { BRAND, REPO_URL } from '../../../shared/brand';
-import { PACKAGE_ECOSYSTEMS, type PackagesFile, type Tier } from '../../../shared/contract';
+import { isOsEcosystem, PACKAGE_ECOSYSTEMS, type PackagesFile, type Tier } from '../../../shared/contract';
+import { osReleaseName } from '../../../shared/os';
 import { advisoryUrl, ATTRIBUTION, rangesText } from '../../../shared/packages';
 import { copyTicket, watchVendorOf } from '../actions';
 import { groupByTier, GROUP_ORDER, type CheckResult, type CveHit, type Group, type NotCheckedGroup, type PackageHit } from '../check/match';
@@ -95,10 +96,21 @@ function uncheckedText(p: PackageHit): ComponentChildren {
   }
 }
 
+/** "Debian 12" for a not-checked group of distro packages. */
+const osName = (g: NotCheckedGroup) => (g.eco && isOsEcosystem(g.eco) && g.release ? osReleaseName(g.eco, g.release) : (g.eco ?? 'These'));
+
 function notCheckedText(g: NotCheckedGroup): string {
   switch (g.reason) {
     case 'eco-down':
-      return `${g.eco} packages were not checked: the advisory data could not be loaded in the last run.`;
+      return g.release
+        ? `${osName(g)} packages were not checked: its advisory data could not be loaded.`
+        : `${g.eco} packages were not checked: the advisory data could not be loaded in the last run.`;
+    case 'os-eol':
+      return `${osName(g)} packages were not checked: the distro's security tracker no longer follows this release (past its end of life), so new CVEs would go unseen.`;
+    case 'os-unknown':
+      return `${osName(g)} packages were not checked: the distro's security tracker has no data for this release.`;
+    case 'os-release':
+      return 'Debian, Ubuntu or Alpine packages whose release the SBOM does not say (no distro qualifier and no operating-system entry), so they were not checked.';
     case 'ecosystem': {
       const counts = new Map<string, number>();
       for (const c of g.items) counts.set(c.type ?? 'unknown', (counts.get(c.type ?? 'unknown') ?? 0) + 1);
@@ -138,8 +150,13 @@ function Packages({ packages }: { packages: readonly PackageHit[] }) {
         <li key={`${p.eco}:${p.name}@${p.version}`} class="checkpk__item">
           <p class="checkpk__pkg">
             <UserText class="checkpk__name">{p.name}</UserText>
+            {p.binary && (
+              <span class="checkpk__bin">
+                (<UserText>{p.binary}</UserText>)
+              </span>
+            )}
             {p.version !== null && <UserText class="checkpk__ver">{p.version}</UserText>}
-            <span class="checkpk__eco">{p.eco}</span>
+            <span class="checkpk__eco">{p.release && isOsEcosystem(p.eco) ? osReleaseName(p.eco, p.release) : p.eco}</span>
           </p>
           {p.unchecked && <p class="checkpk__why">{uncheckedText(p)}</p>}
           <ul class="checkpk__advs">

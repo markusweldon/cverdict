@@ -16,6 +16,8 @@ import {
   type CveShard,
   type KevFile,
   type Meta,
+  type OsIndexFile,
+  type OsReleaseFile,
   type PackagesFile,
   type ReceiptsFile,
   type Row,
@@ -75,6 +77,10 @@ export interface DataClient {
   readonly packages: Loader<PackagesFile>;
   /** Every other CVE an OSV.dev advisory names (packages-older.json, ~2 MB gzip): no CVE page. Older data has none (a 404). */
   readonly packagesOlder: Loader<PackagesFile>;
+  /** Which Debian, Ubuntu and Alpine releases v1/os/ covers (about 2 KB gzip). Older data has none (a 404). */
+  readonly osIndex: Loader<OsIndexFile>;
+  /** One release's file, by its index entry's `file` ("os/debian-12.json", 0.1 to 0.8 MB gzip). */
+  osRelease(file: string): Loader<OsReleaseFile>;
   /** The CVE's full record, or null when it is not in our data (outside the window, not in KEV and not listed as exploited by EU KEV or CIRCL). */
   detail(id: string): Loader<CveDetail | null>;
   /** generated_at of the newest meta.json, bypassing every cache (null when unreachable). */
@@ -167,6 +173,7 @@ export function createDataClient(
   const json = <T>(value: unknown) => value as T;
   const table = (value: unknown) => rowsFromTable(value as RowTable);
   const shards = new Map<string, Loader<CveShard>>();
+  const osFiles = new Map<string, Loader<OsReleaseFile>>();
   const shard = (name: string): Loader<CveShard> => {
     let l = shards.get(name);
     if (!l) shards.set(name, (l = resource<CveShard>(`cve/${name}.json`, json)));
@@ -188,6 +195,12 @@ export function createDataClient(
     receipts: resource<ReceiptsFile>('receipts.json', json),
     packages: resource<PackagesFile>('packages.json', json),
     packagesOlder: resource<PackagesFile>('packages-older.json', json),
+    osIndex: resource<OsIndexFile>('os/index.json', json),
+    osRelease(file) {
+      let l = osFiles.get(file);
+      if (!l) osFiles.set(file, (l = resource<OsReleaseFile>(file, json)));
+      return l;
+    },
     detail(id) {
       const norm = normalizeCveId(id);
       if (!norm) return { key: `cve:?${id}`, peek: () => null, load: () => Promise.resolve(null) };
