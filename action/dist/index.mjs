@@ -2855,7 +2855,7 @@ var MCP_SERVER = {
 	name: `io.github.${BRAND.repo}`,
 	title: BRAND.name,
 	/** Same as mcp/package.json (checked by a test). */
-	version: "0.2.0",
+	version: "0.2.1",
 	/** npm package name: `npx -y cverdict-mcp`. */
 	npm: `${BRAND.slug}-mcp`,
 	/** Where the server is documented. */
@@ -3192,7 +3192,7 @@ function discover(paths, cwd, limits = {
 }
 // cli/src/version.ts
 /** Same as cli/package.json (checked by a test). */
-var VERSION = "0.1.1";
+var VERSION = "0.1.2";
 // cli/src/run.ts
 /**
 * One check run, shared by the command line (main.ts) and the GitHub Action (action.ts): find the
