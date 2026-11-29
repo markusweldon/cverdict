@@ -1,4 +1,5 @@
-# Publishes the cverdict command (dispatcher/) to npm when a tag cverdict-v<version> is pushed.
+# Publishes the cverdict command (dispatcher/) to npm when a new version in dispatcher/package.json
+# is merged to main, then tags the commit cverdict-v<version>.
 # It depends on cverdict-check and cverdict-mcp: publish those first (release-check.yml and
 # release-mcp.yml), or npm cannot install it. Trusted publishing as for the other two: npmjs.com,
 # package cverdict → Settings → Trusted publishing → GitHub Actions, this repository, workflow
@@ -6,8 +7,13 @@
 name: release-cverdict
 
 on:
+  # A merge to main that changes the version releases it; Actions → release-cverdict → Run workflow
+  # does the same by hand (for example to retry). A version that already has its tag is skipped.
   push:
-    tags: ['cverdict-v*']
+    branches: [main]
+    paths:
+      - 'dispatcher/package.json'
+  workflow_dispatch:
 
 concurrency:
   group: release-cverdict
@@ -16,8 +22,39 @@ concurrency:
 permissions: {}
 
 jobs:
+  # The version in dispatcher/package.json names the tag (cverdict-v<version>). It is released only when
+  # that tag does not exist yet, and only from main.
+  decide:
+    name: New version?
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - id: v
+        run: |
+          tag="cverdict-v$(jq -r .version dispatcher/package.json)"
+          echo "tag=$tag" >>"$GITHUB_OUTPUT"
+          code=0
+          git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null || code=$?
+          case $code in
+            0) echo "::notice::$tag already exists: nothing to release"; echo "release=false" >>"$GITHUB_OUTPUT" ;;
+            2) echo "Releasing $tag"; echo "release=true" >>"$GITHUB_OUTPUT" ;;
+            *) echo "::error::could not list the tags (git exit $code)"; exit 1 ;;
+          esac
+
   build:
     name: Check and pack
+    needs: decide
+    if: needs.decide.outputs.release == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -35,17 +72,6 @@ jobs:
           cache: npm
 
       - run: npm ci
-
-      # The tag names the version: cverdict-v0.1.0 publishes 0.1.0, and only if package.json says so.
-      - name: Check the tag against the package version
-        env:
-          TAG: ${{ github.ref_name }}
-        run: |
-          version=$(jq -r .version dispatcher/package.json)
-          if [ "$TAG" != "cverdict-v$version" ]; then
-            echo "::error::tag $TAG does not match dispatcher/package.json version $version (expected cverdict-v$version)"
-            exit 1
-          fi
 
       - run: npm run typecheck
 
@@ -97,8 +123,8 @@ jobs:
       # Trusted publishing needs npm 11.5.1 or later.
       - run: npm install -g npm@11.21.1
 
-      # A tag for a version already on npm (the first one was published by hand, before trusted
-      # publishing could be set up) marks that release in git and publishes nothing.
+      # A version already on npm (the first one was published by hand, before trusted publishing
+      # could be set up, or a re-run) publishes nothing; the tag job still marks it in git.
       - name: Publish
         env:
           TARBALL: ${{ needs.build.outputs.tarball }}
@@ -110,11 +136,35 @@ jobs:
           fi
           npm publish "./pkg/$TARBALL" --access public
 
+  # The tag marks the commit that was published (and is what Action users pin, for check-v*).
+  # Created with the workflow's token, which runs no package code.
+  tag:
+    name: Tag the release
+    needs: [decide, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.decide.outputs.tag }}
+        run: |
+          at=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null || true)
+          if [ "$at" = "$GITHUB_SHA" ]; then
+            echo "::notice::$TAG already marks this commit"
+          elif [ -n "$at" ]; then
+            echo "::error::$TAG already exists on another commit ($at)"
+            exit 1
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
+          fi
+
   # The GitHub release for this tag, once the package is on npm.
   github-release:
-    needs: publish
+    needs: [decide, tag]
     permissions:
       contents: write
     uses: ./.github/workflows/github-release.yml
     with:
-      tag: ${{ github.ref_name }}
+      tag: ${{ needs.decide.outputs.tag }}
