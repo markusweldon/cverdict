@@ -150,15 +150,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.decide.outputs.tag }}
         run: |
-          at=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null || true)
-          if [ "$at" = "$GITHUB_SHA" ]; then
-            echo "::notice::$TAG already marks this commit"
-          elif [ -n "$at" ]; then
+          # gh prints the error body on stdout for a missing ref, so only its exit status says "none".
+          if at=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null); then
+            if [ "$at" = "$GITHUB_SHA" ]; then
+              echo "::notice::$TAG already marks this commit"
+              exit 0
+            fi
             echo "::error::$TAG already exists on another commit ($at)"
             exit 1
-          else
-            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
           fi
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
+          echo "Tagged $GITHUB_SHA as $TAG"
 
   # The GitHub release for this tag, once the package is on npm.
   github-release:
