@@ -12,7 +12,7 @@ export const MCP_SERVER = {
   name: `io.github.${BRAND.repo}`,
   title: BRAND.name,
   /** Same as mcp/package.json (checked by a test). */
-  version: '0.2.0',
+  version: '0.2.1',
   /** npm package name: `npx -y cverdict-mcp`. */
   npm: `${BRAND.slug}-mcp`,
   /** Where the server is documented. */
