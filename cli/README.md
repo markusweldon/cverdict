@@ -153,8 +153,8 @@ npm run build:cli                    # cli/dist/cverdict-check.mjs and action/di
 `action/dist/index.mjs` is committed, because a JavaScript action runs it as is. CI fails when it differs from a
 fresh build: after changing `cli/src`, `shared` or `site/src/check`, run `npm run build:cli` and commit it.
 
-To release, bump `version` in `cli/package.json` and `cli/src/version.ts`, merge, then push a tag
-`check-v<version>`. [release-check.yml](../.github/workflows/release-check.yml) checks, packs and publishes to npm
-with trusted publishing (set up once on npmjs.com: package `cverdict-check` → Settings → Trusted publishing →
-GitHub Actions, this repository, workflow `release-check.yml`). Action users pin the same tag. A last job adds the
-GitHub release for the tag ([github-release.yml](../.github/workflows/github-release.yml)).
+To release, bump `version` in `cli/package.json` and `cli/src/version.ts` and merge. On main,
+[release-check.yml](../.github/workflows/release-check.yml) sees a version with no `check-v<version>` tag yet, checks,
+packs and publishes it to npm with trusted publishing (set up once on npmjs.com: package `cverdict-check` → Settings → Trusted publishing →
+GitHub Actions, this repository, workflow `release-check.yml`), then tags the commit `check-v<version>`. Action users
+pin that tag. A last job adds the GitHub release for it ([github-release.yml](../.github/workflows/github-release.yml)).
