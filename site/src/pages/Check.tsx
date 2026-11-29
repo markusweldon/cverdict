@@ -109,6 +109,8 @@ function notCheckedText(g: NotCheckedGroup): string {
       return `${osName(g)} packages were not checked: the distro's security tracker no longer follows this release (past its end of life), so new CVEs would go unseen.`;
     case 'os-unknown':
       return `${osName(g)} packages were not checked: the distro's security tracker has no data for this release.`;
+    case 'os-kernel':
+      return `${osName(g)}: Linux kernel packages (such as linux-libc-dev) were not checked. A container runs on its host's kernel; for a host or a VM, use a scanner that knows the running kernel.`;
     case 'os-release':
       return 'Debian, Ubuntu or Alpine packages whose release the SBOM does not say (no distro qualifier and no operating-system entry), so they were not checked.';
     case 'ecosystem': {

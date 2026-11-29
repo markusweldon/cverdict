@@ -353,8 +353,8 @@ export const BUDGETS = {
   /** Each `v1/cve/<xx>.json` shard. */
   shardGzipBytes: 80 * 1024,
   /**
-   * Each `v1/os/<distro>-<release>.json` (os.ts). Estimated from the 2026-11-28 OSV dumps: about
-   * 1.1 MB for a Debian release, 0.75 MB for Ubuntu and 0.25 MB for Alpine.
+   * Each `v1/os/<distro>-<release>.json` (os.ts). Measured on the 2026-11-28 OSV dumps: 0.43 to
+   * 0.44 MB for a Debian release, 0.10 to 0.32 MB for Ubuntu and about 0.1 MB for Alpine.
    */
   osReleaseGzipBytes: 2 * 1024 * 1024,
   /** 256 shards, about 20 files and up to about 20 distro releases. */

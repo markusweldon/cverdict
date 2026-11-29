@@ -318,9 +318,10 @@ describe('distro packages (v1/os/)', () => {
     ...packagesFile(),
     ecosystem: 'Debian',
     release: '12',
+    prefix: 'DEBIAN',
     tracked: ['CVE-2026-1001'],
     sources: [{ ecosystem: 'Debian', ok: true, stale: false, fetched_at: GEN, modified: GEN, advisories: 1, matched: 1, error: null }],
-    packages: { Debian: { '12/openssl': [['CVE-2026-1001', 'DEBIAN-CVE-2026-1001', [['>=0', '<3.0.15-1~deb12u1']]]] } },
+    packages: { '12/openssl': [['CVE-2026-1001', [['<3.0.15-1~deb12u1']]]] },
   };
   const sbom = [
     'pkg:deb/debian/libssl3@3.0.11-1~deb12u2?upstream=openssl&distro=debian-12',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ROW_COLS, type OsIndexFile, type OsReleaseFile, type PackagesFile, type Row } from '../../../shared/contract';
-import { mergeOsFiles, osNeeds, osPlan } from '../../../shared/os-load';
+import { expandAffect, mergeOsFiles, osNeeds, osPlan } from '../../../shared/os-load';
 import { osRelease } from '../../../shared/os';
 import { checkComponents, osTag, type OsCoverage } from './match';
 import { parse, purlComponent } from './parse';
@@ -86,14 +86,13 @@ const debian12: OsReleaseFile = {
   ...base,
   ecosystem: 'Debian',
   release: '12',
+  prefix: 'DEBIAN',
   tracked: ['CVE-2026-0001'],
   sources: [{ ecosystem: 'Debian', ok: true, stale: false, fetched_at: null, modified: null, advisories: 3, matched: 2, error: null }],
   cves: { cols: ROW_COLS, rows: [row('CVE-2026-0001', 95, 'exploited'), row('CVE-2019-0003', 12, 'quiet')] },
   packages: {
-    Debian: {
-      '12/openssl': [['CVE-2026-0001', 'DEBIAN-CVE-2026-0001', [['>=0', '<3.0.15-1~deb12u1']]]],
-      '12/glibc': [['CVE-2019-0003', 'DEBIAN-CVE-2019-0003', [['>=0', '<2.28-1']]]],
-    },
+    '12/openssl': [['CVE-2026-0001', [['<3.0.15-1~deb12u1']]]],
+    '12/glibc': [['CVE-2019-0003', [['<2.28-1']]]],
   },
 };
 
@@ -119,6 +118,7 @@ describe('checking distro packages', () => {
     'pkg:deb/debian/openssl@3.0.11-1~deb12u2?upstream=openssl&distro=debian-12',
     'pkg:deb/debian/libc6@2.36-9+deb12u4?upstream=glibc&distro=debian-12',
     'pkg:deb/debian/libc6@2.31-13+deb11u5?upstream=glibc&distro=debian-11',
+    'pkg:deb/debian/linux-libc-dev@6.1.115-1?upstream=linux&distro=debian-12',
     'pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.15?distro=ubuntu-22.04',
     'pkg:apk/alpine/busybox@1.36.1-r28?distro=alpine-3.99',
   ].join('\n');
@@ -149,13 +149,15 @@ describe('checking distro packages', () => {
       ['eco-down', 'Ubuntu', '22.04', 1],
       ['os-eol', 'Debian', '11', 1],
       ['os-unknown', 'Alpine', 'v3.99', 1],
+      // The kernel's headers: a container runs on its host's kernel, so never "clean".
+      ['os-kernel', 'Debian', '12', 1],
     ]);
   });
 
   it('checks no distro package without coverage', () => {
     const r = checkComponents(parsed, base, null);
     expect(r.cves).toEqual([]);
-    expect(r.notChecked.every((g) => g.reason === 'eco-down')).toBe(true);
+    expect(r.notChecked.every((g) => g.reason === 'eco-down' || g.reason === 'os-kernel')).toBe(true);
   });
 });
 
@@ -165,5 +167,15 @@ describe('release file paths', () => {
     const plan = osPlan(evil, [{ eco: 'Debian', release: '12' }]);
     expect([...plan.files]).toEqual([]);
     expect([...plan.notFollowed]).toEqual(['Debian/12']);
+  });
+});
+
+describe('compact OS entries', () => {
+  it('expand back to the advisory and ranges the tracker gave', () => {
+    const { file } = mergeOsFiles(base, [debian12]);
+    expect(file.packages.Debian!['12/openssl']).toEqual([['CVE-2026-0001', 'DEBIAN-CVE-2026-0001', [['>=0', '<3.0.15-1~deb12u1']]]]);
+    expect(expandAffect(['CVE-1', [[]]], 'UBUNTU')).toEqual(['CVE-1', 'UBUNTU-CVE-1', [['>=0']]]);
+    expect(expandAffect(['CVE-1', [['>=2.0', '<2.5']], 'DSA-1-1'], 'DEBIAN')).toEqual(['CVE-1', 'DSA-1-1', [['>=2.0', '<2.5']]]);
+    expect(expandAffect(['CVE-1', 'not ranges'], 'DEBIAN')).toBeNull();
   });
 });

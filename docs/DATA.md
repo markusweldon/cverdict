@@ -34,7 +34,7 @@ Our scores, tiers, chips and statistics are CC0-1.0. Text and data copied from u
 | `v1/packages.json` | `PackagesFile` | Package versions affected by the CVEs that have a detail shard (window, KEV, EU KEV or CIRCL exploited, woke up), from OSV.dev advisories, with each CVE's row | ~120 KB |
 | `v1/packages-older.json` | `PackagesFile` | The same for every other CVE an OSV.dev advisory names: older, no detail shard, slim rows | ~2 MB (estimate) |
 | `v1/os/index.json` | `OsIndexFile` | Debian, Ubuntu and Alpine releases: which are still followed by their distro's security tracker, and the file of each | ~2 KB |
-| `v1/os/<distro>-<release>.json` | `OsReleaseFile` | Source package versions of one followed release that CVEs affect, from the distro's tracker (through OSV.dev), with slim rows | 0.1–0.8 MB each |
+| `v1/os/<distro>-<release>.json` | `OsReleaseFile` | Source package versions of one followed release that CVEs affect, from the distro's tracker (through OSV.dev), with slim rows | 0.1–0.45 MB each |
 | `v1/state.json` | none | **Internal and unstable.** State carried from one run to the next; do not build on it | ~35 KB, growing to ~0.55 MB |
 | `feeds/signal.xml` | Atom | Newest 100 Exploited and Likely-next CVEs | ~20 KB |
 | `feeds/kev.xml` | Atom | KEV additions, last 30 days | ~5 KB |
@@ -605,8 +605,11 @@ CVEs as the distro's most-named release; a release that is not (past its end of 
 never clean: new CVEs would go unseen.
 
 **`os/<distro>-<release>.json`** (`OsReleaseFile`: `debian-12`, `ubuntu-22.04`, `alpine-v3.20`):
-the `PackagesFile` shape, with one ecosystem in `packages` (`Debian`, `Ubuntu` or `Alpine`), keyed
-`<release>/<source package>` ("12/openssl"). Advisories name the **source** package, so a client
+the `PackagesFile` shape, except that `packages` maps `<release>/<source package>` ("12/openssl")
+straight to compact entries (`OsAffect`): `[CVE ID, ranges]`, or `[CVE ID, ranges, advisory]` when
+the advisory is not `<prefix>-<CVE ID>` (`prefix` is `DEBIAN`, `UBUNTU` or `ALPINE`). The `>=0`
+every tracker range opens with is left out, so `[]` is every version and `["<3.0.15-1~deb12u1"]`
+is every version before that fix; `expandOsFile()` in `shared/os-load.ts` puts both back. Advisories name the **source** package, so a client
 maps each installed (binary) package to its source first: Syft's `upstream` qualifier
 (`pkg:deb/debian/libssl3@3.0.11-1~deb12u2?upstream=openssl&distro=debian-12`), Trivy's SrcName and
 SrcVersion properties, else the binary name. The release comes from the `distro` qualifier, else
@@ -614,13 +617,16 @@ the SBOM's operating-system component. `cves.rows` has one slim row per CVE name
 of at most 80 characters); a Quiet CVE keeps only its ID, publication date and score, as it is Quiet
 at every evidence bar. `tracked` lists the CVEs that have a detail shard (a CVE page).
 
-What is left out: Linux kernel flavours (`linux-aws`, `linux-oem-…`: containers ship no kernel),
+What is left out: the Linux kernel (`linux` and its builds, `linux-6.1`, `linux-aws`, `linux-lts`; a
+container runs on its host's kernel, and an image's `linux-libc-dev` is header files), which a check
+reports as not checked, never clean; userland packages named `linux-…` (`linux-pam`, `linux-atm`)
+are kept. Also left out:
 Ubuntu's FIPS, Realtime and other special builds (Ubuntu Pro (ESM) fixes are folded into their
 release), and the version lists of the trackers (their ranges are the fixed versions).
 
 ```sh
 # Which Debian 12 CVEs name openssl, with their fixed versions
-curl -s $BASE/os/debian-12.json | jq -r '.packages.Debian["12/openssl"][] | [.[0], (.[2] | map(join(" ")) | join(" | "))] | @tsv'
+curl -s $BASE/os/debian-12.json | jq -r '.packages["12/openssl"][] | [.[0], (.[1] | map(join(" ")) | join(" | "))] | @tsv'
 ```
 
 Licences differ by distro, so this data is kept apart from `packages.json`: the Ubuntu and Alpine

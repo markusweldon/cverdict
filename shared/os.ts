@@ -106,3 +106,18 @@ export const osFile = (eco: OsEcosystem, release: string): string => `os/${eco.t
 
 /** Release keys are short and plain, so they are safe in a file name. */
 export const OS_RELEASE_RE = /^(?:\d{1,2}(?:\.\d{1,2})?|v\d{1,2}\.\d{1,3})$/;
+
+/** Userland source packages whose names start with "linux-": checked like any other package. */
+const LINUX_USERLAND: ReadonlySet<string> = new Set(['linux-atm', 'linux-entra-sso', 'linux-ftpd', 'linux-ftpd-ssl', 'linux-pam']);
+
+/**
+ * The Linux kernel's source packages: "linux" itself (whose linux-libc-dev headers are what a
+ * container image holds) and the kernel builds ("linux-6.1", "linux-lts", "linux-aws",
+ * "linux-signed-amd64"). A container runs on its host's kernel, so v1/os/ leaves the kernel out and
+ * a check reports these packages as not checked, never clean. An unknown "linux-…" name counts as a
+ * kernel build, so it too is not checked rather than wrongly clean.
+ */
+export function isKernelSource(name: string): boolean {
+  if (name === 'linux') return true;
+  return name.startsWith('linux-') && !LINUX_USERLAND.has(name) && !name.startsWith('linux-firmware');
+}

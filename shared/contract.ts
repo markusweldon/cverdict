@@ -916,16 +916,26 @@ export interface OsIndexFile {
 }
 
 /**
- * v1/os/<distro>-<release>.json: the PackagesFile shape for one release, so the Check page, the CLI
- * and the MCP server match it with the same code. `packages` holds one ecosystem, keyed
- * "<release>/<source package>". Rows are slim (no chips, titles of at most 80 characters); a Quiet
- * CVE keeps only its ID, publication date and score. `tracked` lists the CVEs with a detail shard
- * (a CVE page); the others link to cve.org.
+ * One CVE for a package in a v1/os/ file, written compactly: [CVE ID, ranges, advisory?]. The
+ * advisory is "<prefix>-<CVE ID>" (OsReleaseFile.prefix) unless given. Each range starts at the
+ * first release unless it opens with ">=V": the ">=0" every tracker range opens with is left out,
+ * so [] is every version. expandOsFile() in shared/os-load.ts turns entries back into PackageAffect.
  */
-export interface OsReleaseFile extends PackagesFile {
+export type OsAffect = [cve: string, ranges: string[][], advisory?: string];
+
+/**
+ * v1/os/<distro>-<release>.json: one release, in the PackagesFile shape except `packages`, which
+ * maps "<release>/<source package>" to compact entries (OsAffect). Rows are slim (no chips, titles
+ * of at most 80 characters); a Quiet CVE keeps only its ID, publication date and score. `tracked`
+ * lists the CVEs with a detail shard (a CVE page); the others link to cve.org.
+ */
+export interface OsReleaseFile extends Omit<PackagesFile, 'packages'> {
   ecosystem: OsEcosystem;
   release: string;
+  /** The advisory ID prefix of the distro's tracker records: "DEBIAN", "UBUNTU" or "ALPINE". */
+  prefix: string;
   tracked: string[];
+  packages: Record<string, OsAffect[]>;
 }
 
 /** Tier for a score at a given knob. Shared so the site and pipeline always agree. */

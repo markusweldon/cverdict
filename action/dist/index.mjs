@@ -140,6 +140,25 @@ var osPackageKey = (release, source) => `${release}/${source}`;
 var osFile = (eco, release) => `os/${eco.toLowerCase()}-${release}.json`;
 /** Release keys are short and plain, so they are safe in a file name. */
 var OS_RELEASE_RE = /^(?:\d{1,2}(?:\.\d{1,2})?|v\d{1,2}\.\d{1,3})$/;
+/** Userland source packages whose names start with "linux-": checked like any other package. */
+var LINUX_USERLAND = /* @__PURE__ */ new Set([
+	"linux-atm",
+	"linux-entra-sso",
+	"linux-ftpd",
+	"linux-ftpd-ssl",
+	"linux-pam"
+]);
+/**
+* The Linux kernel's source packages: "linux" itself (whose linux-libc-dev headers are what a
+* container image holds) and the kernel builds ("linux-6.1", "linux-lts", "linux-aws",
+* "linux-signed-amd64"). A container runs on its host's kernel, so v1/os/ leaves the kernel out and
+* a check reports these packages as not checked, never clean. An unknown "linux-…" name counts as a
+* kernel build, so it too is not checked rather than wrongly clean.
+*/
+function isKernelSource(name) {
+	if (name === "linux") return true;
+	return name.startsWith("linux-") && !LINUX_USERLAND.has(name) && !name.startsWith("linux-firmware");
+}
 var DIGITS = /^\d+$/;
 /** Numeric comparison of two digit strings of any length (leading zeros allowed). */
 function cmpDigits(a, b) {
@@ -882,6 +901,7 @@ var NOT_CHECKED_ORDER = [
 	"os-eol",
 	"os-unknown",
 	"os-release",
+	"os-kernel",
 	"ecosystem",
 	"no-purl",
 	"bad-purl",
@@ -1020,6 +1040,10 @@ function checkComponents(parsed, file, os = null) {
 		const eco = c.eco;
 		if (isOsEcosystem(eco)) {
 			const release = c.release ?? "";
+			if (isKernelSource(c.name)) {
+				skip("os-kernel", c, eco, release);
+				continue;
+			}
 			const tag = osTag(eco, release);
 			if (!os || !os.loaded.has(tag)) {
 				skip(!os || os.failed.has(tag) ? "eco-down" : os.notFollowed.has(tag) ? "os-eol" : "os-unknown", c, eco, release);
@@ -2722,6 +2746,21 @@ function fingerprint(f) {
 * Check page, the CLI and the MCP server, which each fetch the files their own way. Only the
 * releases the user's packages name are fetched, so a check without distro packages fetches nothing.
 */
+/** A compact OS entry (OsAffect) as the PackageAffect the matcher reads: its advisory, and ">=0" back at the start of each range. */
+function expandAffect(entry, prefix) {
+	if (!Array.isArray(entry) || typeof entry[0] !== "string" || !Array.isArray(entry[1])) return null;
+	const [cve, ranges, advisory] = entry;
+	const out = [];
+	for (const r of ranges) {
+		if (!Array.isArray(r) || !r.every((e) => typeof e === "string")) return null;
+		out.push(r.length > 0 && r[0].startsWith(">=") ? [...r] : [">=0", ...r]);
+	}
+	return [
+		cve,
+		typeof advisory === "string" ? advisory : `${prefix}-${cve}`,
+		out
+	];
+}
 /** The distro releases a list of packages names (packages without a release, or skipped, need none). */
 function osNeeds(components) {
 	const out = /* @__PURE__ */ new Map();
@@ -2774,7 +2813,10 @@ function mergeOsFiles(base, files) {
 	for (const f of files) {
 		const eco = f.ecosystem;
 		const merged = new Map(Object.entries(packages[eco] ?? {}));
-		for (const [key, list] of Object.entries(f.packages[eco] ?? {})) if (Array.isArray(list)) merged.set(key, list);
+		for (const [key, list] of Object.entries(f.packages ?? {})) {
+			if (!Array.isArray(list)) continue;
+			merged.set(key, list.map((e) => expandAffect(e, f.prefix)).filter((e) => e !== null));
+		}
 		packages[eco] = Object.fromEntries(merged);
 		for (const s of f.sources) if (!sources.some((x) => x.ecosystem === s.ecosystem)) sources.push(s);
 		const tracked = new Set(f.tracked);

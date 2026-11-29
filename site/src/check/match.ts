@@ -7,7 +7,7 @@
  * so a package named `__proto__` or `constructor` cannot reach Object.prototype.
  */
 import { ALL_ECOSYSTEMS, isOsEcosystem, rowsFromTable, tierFor, type OsEcosystem, type PackageAffect, type PackageEcosystem, type PackagesFile, type Row, type Tier } from '../../../shared/contract';
-import { osPackageKey } from '../../../shared/os';
+import { isKernelSource, osPackageKey } from '../../../shared/os';
 import { packageKey } from '../../../shared/packages';
 import { COMPARATORS, compileRanges, matchAffect, parseEvent } from '../../../shared/versions';
 import type { Component, FormatId, NoVersionReason, Parsed, SkipReason } from './parse';
@@ -54,9 +54,10 @@ export interface CveHit {
 /**
  * 'eco-down': no advisory data for the ecosystem (or the distro release) in this run. 'os-eol': the
  * distro tracker no longer follows the release (past its end of life). 'os-unknown': the tracker
- * has never named the release.
+ * has never named the release. 'os-kernel': a Linux kernel source package (linux-libc-dev and the
+ * like): a container runs on its host's kernel, so v1/os/ leaves the kernel out.
  */
-export type NotCheckedReason = SkipReason | 'eco-down' | 'os-eol' | 'os-unknown';
+export type NotCheckedReason = SkipReason | 'eco-down' | 'os-eol' | 'os-unknown' | 'os-kernel';
 
 export interface NotCheckedGroup {
   reason: NotCheckedReason;
@@ -100,7 +101,7 @@ export interface CheckResult {
   notes: string[];
 }
 
-const NOT_CHECKED_ORDER: readonly NotCheckedReason[] = ['eco-down', 'os-eol', 'os-unknown', 'os-release', 'ecosystem', 'no-purl', 'bad-purl', 'not-registry', 'dev-branch', 'go-stdlib'];
+const NOT_CHECKED_ORDER: readonly NotCheckedReason[] = ['eco-down', 'os-eol', 'os-unknown', 'os-release', 'os-kernel', 'ecosystem', 'no-purl', 'bad-purl', 'not-registry', 'dev-branch', 'go-stdlib'];
 
 /** The fixed version the matching range names next above `version`, if any. */
 function fixedIn(eco: PackageEcosystem, version: string, ranges: readonly (readonly string[])[]): string | null {
@@ -227,6 +228,10 @@ export function checkComponents(parsed: Parsed, file: PackagesFile, os: OsCovera
     const eco = c.eco;
     if (isOsEcosystem(eco)) {
       const release = c.release ?? '';
+      if (isKernelSource(c.name)) {
+        skip('os-kernel', c, eco, release);
+        continue;
+      }
       const tag = osTag(eco, release);
       if (!os || !os.loaded.has(tag)) {
         skip(!os || os.failed.has(tag) ? 'eco-down' : os.notFollowed.has(tag) ? 'os-eol' : 'os-unknown', c, eco, release);

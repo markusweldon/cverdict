@@ -14,6 +14,7 @@ const debianRecord = {
     { package: { name: 'openssl', ecosystem: 'Debian:12' }, ranges: [{ type: 'ECOSYSTEM', events: [{ introduced: '0' }, { fixed: '3.0.15-1~deb12u1' }] }], versions: ['3.0.11-1~deb12u2', '3.0.13-1~deb12u1'] },
     { package: { name: 'openssl', ecosystem: 'Debian:13' }, ranges: [{ type: 'ECOSYSTEM', events: [{ introduced: '0' }] }] },
     { package: { name: 'linux-signed-amd64', ecosystem: 'Debian:12' }, ranges: [{ type: 'ECOSYSTEM', events: [{ introduced: '0' }] }] },
+    { package: { name: 'linux', ecosystem: 'Debian:12' }, ranges: [{ type: 'ECOSYSTEM', events: [{ introduced: '0' }] }] },
   ],
 };
 
@@ -60,7 +61,7 @@ describe('distro records in the OSV mirror', () => {
     expect(keepsRecord('npm', 'GHSA-aaaa-bbbb-cccc')).toBe(true);
   });
 
-  it('reads the CVE from `upstream`, keys packages by release and source, and drops kernel flavours and listed versions', () => {
+  it('reads the CVE from `upstream`, keys packages by release and source, and drops the kernel and listed versions', () => {
     expect(compactRecord(debianRecord, 'Debian')).toEqual([
       'DEBIAN-CVE-2026-0001',
       '2026-11-20T00:00:00Z',
@@ -74,6 +75,8 @@ describe('distro records in the OSV mirror', () => {
       ['22.04/curl', [['>=0', '<7.81.0-1ubuntu1.20']]],
       ['20.04/curl', [['>=0', '<7.68.0-1ubuntu2.25+esm1']]],
     ]);
+    // linux-pam is Alpine's PAM, not the kernel: kept.
+    expect(compactRecord({ ...alpineRecord, affected: [{ package: { name: 'linux-pam', ecosystem: 'Alpine:v3.20' }, ranges: [{ type: 'ECOSYSTEM', events: [{ introduced: '0' }] }] }] }, 'Alpine')?.[3]).toEqual([['v3.20/linux-pam', [['>=0']]]]);
     const alpine = compactRecord(alpineRecord, 'Alpine');
     expect(alpine?.[3]).toEqual([['v3.20/busybox', [['>=0', '<1.36.1-r29']]]]);
     expect(isValidLite(alpine)).toBe(true);
@@ -135,9 +138,13 @@ describe('v1/os/ files', () => {
 
   it('writes one release per file, in the packages.json shape, with its own attribution', () => {
     const f = built.releases.get('os/debian-12.json')!;
-    expect(Object.keys(f.packages)).toEqual(['Debian']);
-    expect(Object.keys(f.packages.Debian!)).toEqual(['12/glibc', '12/openssl']);
-    expect(f.packages.Debian!['12/glibc'].map((e) => e[0])).toEqual(['CVE-2019-0003', 'CVE-2026-0002']);
+    expect(f.prefix).toBe('DEBIAN');
+    expect(Object.keys(f.packages)).toEqual(['12/glibc', '12/openssl']);
+    // Compact: no advisory when it is DEBIAN-<CVE>, no leading ">=0" (so [] is every version).
+    expect(f.packages['12/glibc']).toEqual([
+      ['CVE-2019-0003', [['<2.28-1']]],
+      ['CVE-2026-0002', [[]]],
+    ]);
     expect(f.attribution.map((a) => a.prefixes)).toEqual([['DEBIAN-CVE']]);
     expect(f.tracked).toEqual(['CVE-2026-0001']);
     // A CVE with no row (not in the CVE List) is left out, as in packages.json.

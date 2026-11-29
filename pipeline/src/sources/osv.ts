@@ -2,8 +2,8 @@
  * OSV.dev advisories for v1/packages.json and v1/os/: a compact mirror of the npm, PyPI, Maven,
  * Go, crates.io, RubyGems, Packagist and NuGet records that name a CVE, and of the Debian, Ubuntu
  * and Alpine CVE tracker records (one per CVE, every release). For a distro, each affected
- * package is keyed "<release>/<source package>" (shared/os.ts); kernel flavours ("linux-aws" and
- * the like, which containers do not ship) and listed versions (the ranges are the distro's own
+ * package is keyed "<release>/<source package>" (shared/os.ts); the Linux kernel (a container runs on
+ * its host's, isKernelSource in shared/os.ts) and listed versions (the ranges are the distro's own
  * fixed versions) are not kept.
  *
  * Per ecosystem, every run: a full sync from `<eco>/all.zip` when there is no copy or the copy's
@@ -26,7 +26,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { ALL_ECOSYSTEMS, isOsEcosystem, type OsEcosystem, type PackageEcosystem, type SourceStatus } from '../../../shared/contract';
-import { OS_RELEASE_RE, osPackageKey } from '../../../shared/os';
+import { isKernelSource, OS_RELEASE_RE, osPackageKey } from '../../../shared/os';
 import { ADVISORY_ID_RE, advisoryDatabase as databaseIn, advisoryPrefix, OSV_ATTRIBUTION } from '../../../shared/packages';
 import { CVE_ID_RE } from '../../../shared/shard';
 import { extraVersions } from '../../../shared/versions';
@@ -167,9 +167,6 @@ export function osvRelease(eco: OsEcosystem, name: string): string | null {
   return rel !== undefined && OS_RELEASE_RE.test(rel) ? rel : null;
 }
 
-/** Linux kernel builds ("linux-aws", "linux-oem-6.8", "linux-lts"): never installed in a container image. */
-const isKernelFlavour = (name: string) => name.startsWith('linux-');
-
 /** One OSV range as event strings; null for range types we do not read (GIT). */
 function compactRange(range: unknown): string[] | null {
   const r = asRecord(range);
@@ -226,7 +223,7 @@ export function compactRecord(json: unknown, eco: PackageEcosystem, counters?: C
     let name = pkg.name;
     if (os) {
       const release = osvRelease(os, pkg.ecosystem);
-      if (release === null || isKernelFlavour(name)) continue;
+      if (release === null || isKernelSource(name)) continue;
       name = osPackageKey(release, name);
       if (!isPackageName(name)) continue;
     }

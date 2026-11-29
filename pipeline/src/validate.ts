@@ -33,7 +33,7 @@ import {
   type WokeFile,
   WAKE_KINDS,
 } from '../../shared/contract';
-import { OS_RELEASE_RE, osFile } from '../../shared/os';
+import { isKernelSource, OS_RELEASE_RE, osFile } from '../../shared/os';
 import { ADVISORY_ID_RE, ATTRIBUTION, OS_ATTRIBUTION, advisoryDatabase, packageKey } from '../../shared/packages';
 import { CVE_ID_RE, shardOf } from '../../shared/shard';
 import { COMPARATORS, parseEvent } from '../../shared/versions';
@@ -672,7 +672,8 @@ function checkOsRelease(path: string, doc: OsReleaseFile, details: Set<string>, 
   const attribution = OS_ATTRIBUTION.filter((a) => doc.attribution?.some((b) => JSON.stringify(a) === JSON.stringify(b)));
   if (attribution.length !== 1 || doc.attribution.length !== 1) return void err('attribution must be exactly its distro entry of OS_ATTRIBUTION');
   const prefix = attribution[0].prefixes[0];
-  if (Object.keys(doc.packages ?? {}).join() !== eco) return void err(`packages must hold ${eco} only`);
+  if (doc.prefix !== prefix.replace(/-CVE$/, '')) return void err(`prefix must be ${prefix.replace(/-CVE$/, '')}`);
+  if (typeof doc.packages !== 'object' || doc.packages === null || Array.isArray(doc.packages)) return void err('packages is not an object');
   const rows = Array.isArray(doc.cves?.rows) ? doc.cves.rows : [];
   if (JSON.stringify(doc.cves?.cols) !== JSON.stringify(ROW_COLS)) err('cves.cols differ from ROW_COLS');
   const rowIds = new Set<string>();
@@ -683,19 +684,22 @@ function checkOsRelease(path: string, doc: OsReleaseFile, details: Set<string>, 
     if (!Array.isArray(row.c) || row.c.length > 0 || !Array.isArray(row.r) || row.r.length > 0 || typeof row.t !== 'string' || row.t.length > OLDER_TITLE_MAX) err(`row ${row.id} is not slim`);
   }
   const cves = new Set<string>();
-  for (const [key, list] of Object.entries(doc.packages[eco] ?? {})) {
+  for (const [key, list] of Object.entries(doc.packages)) {
     if (!key.startsWith(`${doc.release}/`) || key.length <= doc.release.length + 1) err(`package key ${key} is not "${doc.release}/<source package>"`);
     if (!Array.isArray(list) || list.length === 0) {
       err(`${key} has no entries`);
       continue;
     }
     for (const e of list) {
-      const [cve, advisory, ranges] = Array.isArray(e) ? e : [];
-      if (typeof cve !== 'string' || !CVE_ID_RE.test(cve) || typeof advisory !== 'string' || !ADVISORY_ID_RE.test(advisory) || !advisory.startsWith(`${prefix}-`)) {
+      // Compact entries (OsAffect): [CVE ID, ranges] or [CVE ID, ranges, advisory]; a range may be [] (every version).
+      const [cve, ranges, advisory] = (Array.isArray(e) ? e : []) as unknown[];
+      const okAdvisory = advisory === undefined || (typeof advisory === 'string' && ADVISORY_ID_RE.test(advisory) && advisory.startsWith(`${prefix}-`));
+      if (typeof cve !== 'string' || !CVE_ID_RE.test(cve) || !okAdvisory || (Array.isArray(e) && e.length > 3)) {
         err(`${key}: entry ${JSON.stringify(e).slice(0, 80)} is invalid`);
         continue;
       }
-      if (!Array.isArray(ranges) || !ranges.every((g) => Array.isArray(g) && g.length > 0 && g.every((x) => typeof x === 'string' && EVENT_RE.test(x)))) err(`${key}: ${cve} has invalid ranges`);
+      if (!Array.isArray(ranges) || !ranges.every((g) => Array.isArray(g) && g.every((x) => typeof x === 'string' && EVENT_RE.test(x)))) err(`${key}: ${cve} has invalid ranges`);
+      if (key.slice(doc.release.length + 1) !== '' && isKernelSource(key.slice(doc.release.length + 1))) err(`${key}: the Linux kernel is left out of v1/os/`);
       cves.add(cve);
     }
   }

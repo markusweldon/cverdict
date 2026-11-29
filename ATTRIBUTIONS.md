@@ -243,8 +243,8 @@ SOFTWARE.
   `modified_id.csv`), of which only the per-CVE tracker records are read.
 - **We use and republish**, in `v1/os/` (one file per release the tracker still follows): for each
   CVE, the source package of each release and its affected version ranges. **Changes:** everything
-  else is left out (descriptions, references, severity, the lists of every affected version), Linux
-  kernel flavours and Ubuntu's special builds are dropped, and Ubuntu Pro (ESM) fixes are folded into
+  else is left out (descriptions, references, severity, the lists of every affected version), the
+  Linux kernel and Ubuntu's special builds are dropped, entries are written compactly, and Ubuntu Pro (ESM) fixes are folded into
   their release. The scores never use this data.
 - **Ubuntu CVE Tracker** (`UBUNTU-CVE-` records, © Canonical Ltd.):
   [CC-BY-SA-4.0](https://github.com/canonical/ubuntu-security-notices/blob/main/LICENSE). This is a

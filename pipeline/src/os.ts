@@ -4,6 +4,9 @@
  * Check page, the CLI and the MCP server. Built every run from the OSV mirror (sources/osv.ts),
  * whose distro copies key packages "<release>/<source package>".
  *
+ * The Linux kernel is left out (sources/osv.ts): a container runs on its host's. Entries are compact
+ * (compactAffect): the advisory ID and the leading ">=0" every tracker range has are left out.
+ *
  * Kept apart from v1/packages.json because the licences differ (OS_ATTRIBUTION in
  * shared/packages.ts): Ubuntu's and Alpine's data is share-alike, and Debian states no licence.
  * Each release file carries only its own distro's attribution.
@@ -14,6 +17,7 @@ import {
   SCHEMA_VERSION,
   WATCH_FLOOR,
   type OsEcosystem,
+  type OsAffect,
   type OsIndexFile,
   type OsReleaseEntry,
   type OsReleaseFile,
@@ -39,7 +43,7 @@ export const OS_FOLLOWED_SHARE = 0.1;
 export function osScope(): string {
   return (
     'Every CVE that the Debian Security Tracker, the Ubuntu CVE Tracker or the Alpine SecDB (through OSV.dev) names for a source package of a release, ' +
-    'one file per release the tracker still follows, scored by the same model. Linux kernel flavours are left out. ' +
+    'one file per release the tracker still follows, scored by the same model. The Linux kernel is left out (a container runs on its host\'s). ' +
     'Only advisory IDs, package names and version ranges are kept.'
   );
 }
@@ -50,6 +54,15 @@ function cmpRelease(a: string, b: string): number {
   const y = b.replace(/^v/, '').split('.').map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (y[i] ?? 0) - (x[i] ?? 0);
   return 0;
+}
+
+/**
+ * An entry as an OS file writes it (OsAffect): no advisory when it is "<prefix>-<CVE ID>", and no
+ * leading ">=0" in a range (expandOsFile in shared/os-load.ts puts both back).
+ */
+export function compactAffect([cve, advisory, ranges]: PackageAffect, prefix: string): OsAffect {
+  const r = ranges.map((range) => (range[0] === '>=0' ? range.slice(1) : [...range]));
+  return advisory === `${prefix}-${cve}` ? [cve, r] : [cve, r, advisory];
 }
 
 /** A row as an OS file keeps it: slim, and for a Quiet CVE no text at all (it never leaves Quiet at any bar). */
@@ -133,6 +146,7 @@ export function buildOsFiles(osv: OsvData, rows: ReadonlyMap<string, Row>, track
       entries.push({ ecosystem: eco, release: s.release, name: osReleaseName(eco, s.release), followed, file, packages: s.pkgs.size, cves: s.cves.size, recent: s.recent });
       if (!file) continue;
       const ids = [...s.cves].sort(byText);
+      const idPrefix = OS_PREFIX[eco].replace(/-CVE$/, '');
       releases.set(file, {
         schema_version: SCHEMA_VERSION,
         generated_at: generatedAt,
@@ -141,13 +155,12 @@ export function buildOsFiles(osv: OsvData, rows: ReadonlyMap<string, Row>, track
         sources: [{ ...source, matched: s.cves.size }],
         distinct: { advisories: status.advisories, matched },
         cves: { cols: ROW_COLS, rows: ids.map((id) => ROW_COLS.map((c) => osRow(rows.get(id)!)[c])) },
-        packages: {
-          [eco]: Object.fromEntries(
-            [...s.pkgs.keys()].sort(byText).map((key) => [key, [...s.pkgs.get(key)!.values()].sort((a, b) => byText(a[0], b[0]) || byText(a[1], b[1]))]),
-          ),
-        },
+        packages: Object.fromEntries(
+          [...s.pkgs.keys()].sort(byText).map((key) => [key, [...s.pkgs.get(key)!.values()].sort((a, b) => byText(a[0], b[0]) || byText(a[1], b[1])).map((e) => compactAffect(e, idPrefix))]),
+        ),
         ecosystem: eco,
         release: s.release,
+        prefix: idPrefix,
         tracked: ids.filter((id) => tracked.has(id)),
       });
     }

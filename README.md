@@ -510,7 +510,8 @@ demo GIF from a running build. See [tools/brand/README.md](tools/brand/README.md
 - **Check is not a full scanner.** It knows the CVEs an OSV.dev advisory ties to a package
   version, in eight ecosystems, and the CVEs the Debian, Ubuntu and Alpine trackers name for their
   packages: not advisories without a CVE ID (malware reports among them), rpm-based distros (Red Hat,
-  Rocky, AlmaLinux, SUSE) or end-of-life releases. "Affected" means the version is inside the
+  Rocky, AlmaLinux, SUSE), end-of-life releases or the Linux kernel (a container runs on its host's;
+  for a host or a VM, use a scanner that knows the running kernel). "Affected" means the version is inside the
   advisory's range, not that your code reaches the vulnerable part.
 - **Debian's tracker data has no stated licence.** It is republished as facts only (package names,
   version ranges, CVE IDs), as other scanners do, and removed if Debian asks

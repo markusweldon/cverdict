@@ -6,6 +6,18 @@
 import { OS_RELEASE_RE, osFile } from './os';
 import { isOsEcosystem, rowsFromTable, type OsEcosystem, type OsIndexFile, type OsReleaseFile, type PackageAffect, type PackagesFile } from './contract';
 
+/** A compact OS entry (OsAffect) as the PackageAffect the matcher reads: its advisory, and ">=0" back at the start of each range. */
+export function expandAffect(entry: unknown, prefix: string): PackageAffect | null {
+  if (!Array.isArray(entry) || typeof entry[0] !== 'string' || !Array.isArray(entry[1])) return null;
+  const [cve, ranges, advisory] = entry as [string, unknown[], unknown];
+  const out: string[][] = [];
+  for (const r of ranges) {
+    if (!Array.isArray(r) || !r.every((e) => typeof e === 'string')) return null;
+    out.push(r.length > 0 && (r[0] as string).startsWith('>=') ? [...(r as string[])] : ['>=0', ...(r as string[])]);
+  }
+  return [cve, typeof advisory === 'string' ? advisory : `${prefix}-${cve}`, out];
+}
+
 export interface OsNeed {
   eco: OsEcosystem;
   release: string;
@@ -65,7 +77,10 @@ export function mergeOsFiles(base: PackagesFile, files: readonly OsReleaseFile[]
   for (const f of files) {
     const eco = f.ecosystem;
     const merged = new Map<string, PackageAffect[]>(Object.entries(packages[eco] ?? {}));
-    for (const [key, list] of Object.entries(f.packages[eco] ?? {})) if (Array.isArray(list)) merged.set(key, list);
+    for (const [key, list] of Object.entries(f.packages ?? {})) {
+      if (!Array.isArray(list)) continue;
+      merged.set(key, list.map((e) => expandAffect(e, f.prefix)).filter((e): e is PackageAffect => e !== null));
+    }
     packages[eco] = Object.fromEntries(merged);
     for (const s of f.sources) if (!sources.some((x) => x.ecosystem === s.ecosystem)) sources.push(s);
     const tracked = new Set(f.tracked);
