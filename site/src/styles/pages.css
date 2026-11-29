@@ -5191,3 +5191,9 @@ circle.dc__kev {
 @media (prefers-reduced-motion: reduce) {
   .term__live i { animation: none; }
 }
+
+/* Check: the installed package of a distro source package ("openssl (libssl3)"). */
+.checkpk__bin {
+  color: var(--muted);
+  font-size: 12.5px;
+}

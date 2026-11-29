@@ -804,9 +804,19 @@ export interface ReceiptsFile {
   backtest: BacktestReceipts | null;
 }
 
-/** Package ecosystems in v1/packages.json, named as OSV.dev names them. */
-export type PackageEcosystem = 'npm' | 'PyPI' | 'Maven' | 'Go' | 'crates.io' | 'RubyGems' | 'Packagist' | 'NuGet';
-export const PACKAGE_ECOSYSTEMS: readonly PackageEcosystem[] = ['npm', 'PyPI', 'Maven', 'Go', 'crates.io', 'RubyGems', 'Packagist', 'NuGet'];
+/** Application package ecosystems in v1/packages.json, named as OSV.dev names them. */
+export type AppEcosystem = 'npm' | 'PyPI' | 'Maven' | 'Go' | 'crates.io' | 'RubyGems' | 'Packagist' | 'NuGet';
+export const PACKAGE_ECOSYSTEMS: readonly AppEcosystem[] = ['npm', 'PyPI', 'Maven', 'Go', 'crates.io', 'RubyGems', 'Packagist', 'NuGet'];
+/**
+ * Operating system package ecosystems, in v1/os/ (one file per release, docs/DATA.md). Package keys
+ * there are "<release>/<source package>", e.g. "12/openssl", "22.04/openssl" or "v3.20/openssl".
+ */
+export type OsEcosystem = 'Debian' | 'Ubuntu' | 'Alpine';
+export const OS_ECOSYSTEMS: readonly OsEcosystem[] = ['Debian', 'Ubuntu', 'Alpine'];
+/** Every ecosystem a package can be checked in. */
+export type PackageEcosystem = AppEcosystem | OsEcosystem;
+export const ALL_ECOSYSTEMS: readonly PackageEcosystem[] = [...PACKAGE_ECOSYSTEMS, ...OS_ECOSYSTEMS];
+export const isOsEcosystem = (eco: PackageEcosystem): eco is OsEcosystem => (OS_ECOSYSTEMS as readonly string[]).includes(eco);
 
 /**
  * One advisory saying that versions of a package are affected by a tracked CVE.
@@ -869,6 +879,63 @@ export interface PackagesFile {
   cves: { cols: typeof ROW_COLS; rows: unknown[][] };
   /** Ecosystem → package key (packageKey() in shared/packages.ts) → affects, by CVE then advisory. */
   packages: Partial<Record<PackageEcosystem, Record<string, PackageAffect[]>>>;
+}
+
+/** One distro release in v1/os/index.json. */
+export interface OsReleaseEntry {
+  ecosystem: OsEcosystem;
+  /** The key part before the "/" in package keys: "12", "22.04", "v3.20". */
+  release: string;
+  /** "Debian 12", "Ubuntu 22.04", "Alpine 3.20". */
+  name: string;
+  /**
+   * Still followed by its distro tracker: it was named for at least a tenth as many CVEs published
+   * in the last 180 days as the distro's most-named release. A release that is not followed (past
+   * its end of life) has no file, and its packages are "not checked", never clean.
+   */
+  followed: boolean;
+  /** Its file under v1/ ("os/debian-12.json"), or null when it is not followed. */
+  file: string | null;
+  /** Source packages and CVEs the tracker names for this release. */
+  packages: number;
+  cves: number;
+  /** Of those CVEs, the ones published in the last 180 days. */
+  recent: number;
+}
+
+/** v1/os/index.json: which distro releases v1/os/ covers, and how fresh each tracker copy is. */
+export interface OsIndexFile {
+  schema_version: number;
+  generated_at: string;
+  scope: string;
+  attribution: PackageAttribution[];
+  /** One per OS_ECOSYSTEMS entry, in that order. */
+  sources: PackageSourceStatus[];
+  /** Every release a tracker names, followed or not, by ecosystem then newest release first. */
+  releases: OsReleaseEntry[];
+}
+
+/**
+ * One CVE for a package in a v1/os/ file, written compactly: [CVE ID, ranges, advisory?]. The
+ * advisory is "<prefix>-<CVE ID>" (OsReleaseFile.prefix) unless given. Each range starts at the
+ * first release unless it opens with ">=V": the ">=0" every tracker range opens with is left out,
+ * so [] is every version. expandOsFile() in shared/os-load.ts turns entries back into PackageAffect.
+ */
+export type OsAffect = [cve: string, ranges: string[][], advisory?: string];
+
+/**
+ * v1/os/<distro>-<release>.json: one release, in the PackagesFile shape except `packages`, which
+ * maps "<release>/<source package>" to compact entries (OsAffect). Rows are slim (no chips, titles
+ * of at most 80 characters); a Quiet CVE keeps only its ID, publication date and score. `tracked`
+ * lists the CVEs with a detail shard (a CVE page); the others link to cve.org.
+ */
+export interface OsReleaseFile extends Omit<PackagesFile, 'packages'> {
+  ecosystem: OsEcosystem;
+  release: string;
+  /** The advisory ID prefix of the distro's tracker records: "DEBIAN", "UBUNTU" or "ALPINE". */
+  prefix: string;
+  tracked: string[];
+  packages: Record<string, OsAffect[]>;
 }
 
 /** Tier for a score at a given knob. Shared so the site and pipeline always agree. */

@@ -29,6 +29,7 @@ import { backtestProblems, runBacktest } from '../backtest';
 import { assignBatches, byScoreThenNewest } from '../batches';
 import { CHANGES_RETENTION_DAYS, buildChanges, diffRuns } from '../changes';
 import { buildEvents, catalogSnapshot, EVENTS_SECTION, readPreviousEvents } from '../events';
+import { buildOsFiles, osSummary, type OsFiles } from '../os';
 import { buildPackagesFile, olderPackagesScope, osvCveIds, slimRow } from '../packages';
 import { toDetail, toRow } from '../rows';
 import { buildKevPrior, scoreCve } from '../score';
@@ -186,6 +187,7 @@ export interface BuiltOutput {
   receipts: ReceiptsFile;
   packages: PackagesFile;
   packagesOlder: PackagesFile;
+  os: OsFiles;
   events: EventsFile;
   /** Log lines (receipts and backtest). */
   notes: string[];
@@ -291,6 +293,17 @@ export function buildOutput({
   const packagesOlder = buildPackagesFile(ing.osv, olderRows, generatedAt, windowDays, olderPackagesScope(windowDays));
   files.set(PATHS.packagesOlder, JSON.stringify(packagesOlder));
   notes.push(`packages: ${packages.cves.rows.length} tracked and ${packagesOlder.cves.rows.length} older CVEs named by OSV.dev advisories, built in ${Math.round(performance.now() - p0)} ms`);
+  // Distro releases (v1/os/): every CVE a tracker names, tracked rows and older ones alike.
+  const o0 = performance.now();
+  const osRows = new Map(rowById);
+  for (const s of all) if (named.has(s.cve.id) && !osRows.has(s.cve.id)) osRows.set(s.cve.id, toRow(s));
+  const os = buildOsFiles(ing.osv, osRows, new Set(rowById.keys()), generatedAt, now.getTime());
+  files.set(PATHS.osIndex, JSON.stringify(os.index));
+  for (const [file, doc] of os.releases) files.set(PATHS.osRelease(file), JSON.stringify(doc));
+  const osSum = osSummary(os);
+  notes.push(
+    `os: ${osSum.releases} release files (${osSum.byEcosystem.map((e) => `${e.ecosystem} ${e.releases.join(', ') || 'none'}`).join('; ')}), ${osSum.notFollowed} releases not followed, built in ${Math.round(performance.now() - o0)} ms`,
+  );
   // Verdict events: this run against the previous tree, plus dated causes, deduped by key.
   const status = (id: SourceId) => ing.sources.find((x) => x.id === id);
   const kevStatus = status('kev');
@@ -336,7 +349,7 @@ export function buildOutput({
     .sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || byScoreThenNewest(a, b))
     .slice(0, TOP_SUMMARY)
     .map(toRow);
-  return { files, meta, batches, top, scored, woke: woke.file, receipts, packages, packagesOlder, events: events.file, notes };
+  return { files, meta, batches, top, scored, woke: woke.file, receipts, packages, packagesOlder, os, events: events.file, notes };
 }
 
 /** The scoring sources that were down in the previous run (from its meta.json), by name. */

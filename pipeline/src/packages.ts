@@ -8,6 +8,7 @@
  *   scored by the same model, with slim rows (no chip lists, short titles) and no CVE page.
  */
 import {
+  ALL_ECOSYSTEMS,
   PACKAGE_ECOSYSTEMS,
   ROW_COLS,
   SCHEMA_VERSION,
@@ -32,10 +33,10 @@ export function olderPackagesScope(windowDays: number): string {
   );
 }
 
-/** Every CVE an ecosystem copy names, for the ingest to keep their records. Ecosystems without a usable copy name none. */
+/** Every CVE an ecosystem copy names (distro trackers included), for the ingest to keep their records. Ecosystems without a usable copy name none. */
 export function osvCveIds(osv: OsvData): Set<string> {
   const out = new Set<string>();
-  for (const eco of PACKAGE_ECOSYSTEMS) {
+  for (const eco of ALL_ECOSYSTEMS) {
     const copy = osv.mirror.ecosystems[eco];
     if (!osv.statuses[eco].ok || !copy) continue;
     for (const [, , cves] of copy.records) for (const c of cves) out.add(c);

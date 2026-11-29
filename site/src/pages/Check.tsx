@@ -10,7 +10,8 @@ import { CheckFlow } from '../components/CheckFlow';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { BRAND, REPO_URL } from '../../../shared/brand';
-import { PACKAGE_ECOSYSTEMS, type PackagesFile, type Tier } from '../../../shared/contract';
+import { isOsEcosystem, PACKAGE_ECOSYSTEMS, type PackagesFile, type Tier } from '../../../shared/contract';
+import { osReleaseName } from '../../../shared/os';
 import { advisoryUrl, ATTRIBUTION, rangesText } from '../../../shared/packages';
 import { copyTicket, watchVendorOf } from '../actions';
 import { groupByTier, GROUP_ORDER, type CheckResult, type CveHit, type Group, type NotCheckedGroup, type PackageHit } from '../check/match';
@@ -95,10 +96,23 @@ function uncheckedText(p: PackageHit): ComponentChildren {
   }
 }
 
+/** "Debian 12" for a not-checked group of distro packages. */
+const osName = (g: NotCheckedGroup) => (g.eco && isOsEcosystem(g.eco) && g.release ? osReleaseName(g.eco, g.release) : (g.eco ?? 'These'));
+
 function notCheckedText(g: NotCheckedGroup): string {
   switch (g.reason) {
     case 'eco-down':
-      return `${g.eco} packages were not checked: the advisory data could not be loaded in the last run.`;
+      return g.release
+        ? `${osName(g)} packages were not checked: its advisory data could not be loaded.`
+        : `${g.eco} packages were not checked: the advisory data could not be loaded in the last run.`;
+    case 'os-eol':
+      return `${osName(g)} packages were not checked: the distro's security tracker no longer follows this release (past its end of life), so new CVEs would go unseen.`;
+    case 'os-unknown':
+      return `${osName(g)} packages were not checked: the distro's security tracker has no data for this release.`;
+    case 'os-kernel':
+      return `${osName(g)}: Linux kernel packages (such as linux-libc-dev) were not checked. A container runs on its host's kernel; for a host or a VM, use a scanner that knows the running kernel.`;
+    case 'os-release':
+      return 'Debian, Ubuntu or Alpine packages whose release the SBOM does not say (no distro qualifier and no operating-system entry), so they were not checked.';
     case 'ecosystem': {
       const counts = new Map<string, number>();
       for (const c of g.items) counts.set(c.type ?? 'unknown', (counts.get(c.type ?? 'unknown') ?? 0) + 1);
@@ -138,8 +152,13 @@ function Packages({ packages }: { packages: readonly PackageHit[] }) {
         <li key={`${p.eco}:${p.name}@${p.version}`} class="checkpk__item">
           <p class="checkpk__pkg">
             <UserText class="checkpk__name">{p.name}</UserText>
+            {p.binary && (
+              <span class="checkpk__bin">
+                (<UserText>{p.binary}</UserText>)
+              </span>
+            )}
             {p.version !== null && <UserText class="checkpk__ver">{p.version}</UserText>}
-            <span class="checkpk__eco">{p.eco}</span>
+            <span class="checkpk__eco">{p.release && isOsEcosystem(p.eco) ? osReleaseName(p.eco, p.release) : p.eco}</span>
           </p>
           {p.unchecked && <p class="checkpk__why">{uncheckedText(p)}</p>}
           <ul class="checkpk__advs">
@@ -240,7 +259,7 @@ function Coverage({ index, state, days, older = session.older() }: { index: Pack
         </p>
       )}
       <p>
-        Not checked: {older?.loaded ? '' : 'CVEs outside that set (most older CVEs), '}advisories without a CVE ID, and packages outside those eight ecosystems, such as deb, rpm or apk. For a full audit, also run a scanner such as
+        Not checked: {older?.loaded ? '' : 'CVEs outside that set (most older CVEs), '}advisories without a CVE ID, and packages outside those eight ecosystems, except Debian, Ubuntu and Alpine packages, which are checked against their distro’s security tracker (rpm-based distros are not). For a full audit, also run a scanner such as
         osv-scanner, npm audit or pip-audit.
       </p>
       <p>
@@ -788,7 +807,7 @@ export default function Check() {
             Choose a file
           </label>
           <p class="muted">or paste it below</p>
-          <p class="muted check__hint check__dropnote">A lockfile is enough. An SBOM works too: CycloneDX, SPDX or package URLs.</p>
+          <p class="muted check__hint check__dropnote">A lockfile is enough. An SBOM works too: CycloneDX, SPDX or package URLs, and a container image's SBOM from Syft or Trivy checks its Debian, Ubuntu or Alpine packages.</p>
         </div>
         {file && (
           <p class="check__file">
@@ -834,7 +853,8 @@ export default function Check() {
           <IconLock size={13} />
           <span>
             Your file stays on your device. To check it, this page downloads one public file, the package index (the same for everyone), and compares your file with it in your browser. Nothing about your
-            file is uploaded, logged or stored. The results stay in this tab’s memory until you press Clear, reload or close the tab. Opening a CVE, copying it as a ticket or watching its vendor works as
+            file is uploaded, logged or stored. For Debian, Ubuntu or Alpine packages it also downloads the public file of that release (for example os/debian-12.json), so that one request names the
+            release, nothing else. The results stay in this tab’s memory until you press Clear, reload or close the tab. Opening a CVE, copying it as a ticket or watching its vendor works as
             on every other page. {BRAND.name} has no analytics and no cookies.
           </span>
         </p>

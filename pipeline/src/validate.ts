@@ -9,6 +9,7 @@ import {
   NEW_EXPLOITED_HOURS,
   NEW_EXPLOITED_LIST_MAX,
   NEW_EXPLOITED_VIA,
+  OS_ECOSYSTEMS,
   PACKAGE_ECOSYSTEMS,
   ROW_COLS,
   SCHEMA_VERSION,
@@ -22,6 +23,8 @@ import {
   type KevFile,
   type MethodScore,
   type Meta,
+  type OsIndexFile,
+  type OsReleaseFile,
   type PackagesFile,
   type ReceiptsFile,
   RECEIPT_METHODS,
@@ -30,7 +33,8 @@ import {
   type WokeFile,
   WAKE_KINDS,
 } from '../../shared/contract';
-import { ADVISORY_ID_RE, ATTRIBUTION, advisoryDatabase, packageKey } from '../../shared/packages';
+import { isKernelSource, OS_RELEASE_RE, osFile } from '../../shared/os';
+import { ADVISORY_ID_RE, ATTRIBUTION, OS_ATTRIBUTION, advisoryDatabase, packageKey } from '../../shared/packages';
 import { CVE_ID_RE, shardOf } from '../../shared/shard';
 import { COMPARATORS, parseEvent } from '../../shared/versions';
 import { compareEvents } from '../../shared/atom';
@@ -58,6 +62,7 @@ const REQUIRED = [
   PATHS.state,
   PATHS.receipts,
   PATHS.packages,
+  PATHS.osIndex,
   PATHS.signalFeed,
   PATHS.kevFeed,
   PATHS.kevDueIcs,
@@ -144,7 +149,7 @@ export function validateOutput(root: string, log?: Logger): ValidationResult {
   for (const file of files) {
     const buf = readFileSync(join(root, file));
     const gzip = gzipSync(buf).length;
-    const budget = FILE_BUDGETS[file] ?? (file.startsWith('v1/cve/') ? BUDGETS.shardGzipBytes : null);
+    const budget = FILE_BUDGETS[file] ?? (file.startsWith('v1/cve/') ? BUDGETS.shardGzipBytes : file.startsWith('v1/os/') ? BUDGETS.osReleaseGzipBytes : null);
     const status = budgetStatus(gzip, budget);
     sizes.push({ file, bytes: buf.length, gzip, budget, status });
     if (status === 'fail') errors.push(`${file}: ${formatBytes(gzip)} gzip exceeds ${BUDGETS.failRatio * 100}% of its ${formatBytes(budget!)} budget`);
@@ -476,6 +481,7 @@ function checkConsistency(json: Map<string, JsonObject>, errors: string[], warni
   checkReceipts(json, errors);
   checkEvents(json, errors);
   checkPackages(json, details, index, errors, warnings);
+  checkOs(json, details, errors);
 
   const kev = json.get(PATHS.kev) as KevFile | undefined;
   if (kev && Array.isArray(kev.entries)) {
@@ -614,6 +620,95 @@ function checkPackages(json: Map<string, JsonObject>, details: Set<string>, inde
   if (recent.length > 0) errors.push(`${PATHS.packagesOlder}: ${recent.length} rows are published in the window (first: ${recent[0].id})`);
   const chips = older.filter((r) => r.c.length > 0 || r.r.length > 0 || r.t.length > OLDER_TITLE_MAX);
   if (chips.length > 0) errors.push(`${PATHS.packagesOlder}: ${chips.length} rows are not slim (first: ${chips[0].id})`);
+}
+
+/**
+ * v1/os/: the index lists every release once, with a file exactly when it is followed; every file
+ * the index names exists and no other does; each release file holds one ecosystem whose keys all
+ * start with its release, entries from that distro's tracker only, one slim row per CVE named, and
+ * `tracked` exactly the CVEs among them with a detail shard.
+ */
+function checkOs(json: Map<string, JsonObject>, details: Set<string>, errors: string[]): void {
+  const index = json.get(PATHS.osIndex) as OsIndexFile | undefined;
+  const onDisk = [...json.keys()].filter((p) => p.startsWith('v1/os/') && p !== PATHS.osIndex);
+  if (!index) {
+    if (onDisk.length > 0) errors.push(`${PATHS.osIndex}: missing, but ${onDisk.length} release files exist`);
+    return;
+  }
+  const err = (msg: string) => errors.push(`${PATHS.osIndex}: ${msg}`);
+  if (JSON.stringify(index.attribution) !== JSON.stringify(OS_ATTRIBUTION)) err('attribution does not match shared/packages.ts OS_ATTRIBUTION');
+  if (!Array.isArray(index.sources) || index.sources.map((s) => s?.ecosystem).join() !== OS_ECOSYSTEMS.join()) err('sources must list every OS ecosystem once, in OS_ECOSYSTEMS order');
+  if (!Array.isArray(index.releases)) return void err('releases is not a list');
+  const seen = new Set<string>();
+  const named = new Set<string>();
+  for (const r of index.releases) {
+    const id = `${r?.ecosystem} ${r?.release}`;
+    if (!OS_ECOSYSTEMS.includes(r?.ecosystem) || typeof r.release !== 'string' || !OS_RELEASE_RE.test(r.release)) {
+      err(`release ${id} is invalid`);
+      continue;
+    }
+    if (seen.has(id)) err(`release ${id} is listed twice`);
+    seen.add(id);
+    const file = r.followed ? osFile(r.ecosystem, r.release) : null;
+    if (r.file !== file) err(`release ${id}: file should be ${file}`);
+    if (!Number.isInteger(r.packages) || !Number.isInteger(r.cves) || !Number.isInteger(r.recent) || r.recent > r.cves) err(`release ${id}: invalid counts`);
+    if (file) named.add(PATHS.osRelease(file));
+  }
+  for (const p of onDisk) if (!named.has(p)) errors.push(`${p}: not listed in ${PATHS.osIndex}`);
+  for (const p of named) {
+    const doc = json.get(p) as OsReleaseFile | undefined;
+    if (!doc) {
+      errors.push(`missing ${p}, which ${PATHS.osIndex} lists`);
+      continue;
+    }
+    checkOsRelease(p, doc, details, errors);
+  }
+}
+
+function checkOsRelease(path: string, doc: OsReleaseFile, details: Set<string>, errors: string[]): void {
+  const err = (msg: string) => errors.push(`${path}: ${msg}`);
+  const eco = doc.ecosystem;
+  if (!OS_ECOSYSTEMS.includes(eco) || PATHS.osRelease(osFile(eco, doc.release)) !== path) return void err('ecosystem and release do not match the file name');
+  const attribution = OS_ATTRIBUTION.filter((a) => doc.attribution?.some((b) => JSON.stringify(a) === JSON.stringify(b)));
+  if (attribution.length !== 1 || doc.attribution.length !== 1) return void err('attribution must be exactly its distro entry of OS_ATTRIBUTION');
+  const prefix = attribution[0].prefixes[0];
+  if (doc.prefix !== prefix.replace(/-CVE$/, '')) return void err(`prefix must be ${prefix.replace(/-CVE$/, '')}`);
+  if (typeof doc.packages !== 'object' || doc.packages === null || Array.isArray(doc.packages)) return void err('packages is not an object');
+  const rows = Array.isArray(doc.cves?.rows) ? doc.cves.rows : [];
+  if (JSON.stringify(doc.cves?.cols) !== JSON.stringify(ROW_COLS)) err('cves.cols differ from ROW_COLS');
+  const rowIds = new Set<string>();
+  for (const r of rows) {
+    const row = rowFromColumns(ROW_COLS, r as unknown[]);
+    if (typeof row.id !== 'string' || !CVE_ID_RE.test(row.id) || rowIds.has(row.id)) err(`row ${String(row.id)} is invalid or repeated`);
+    rowIds.add(row.id);
+    if (!Array.isArray(row.c) || row.c.length > 0 || !Array.isArray(row.r) || row.r.length > 0 || typeof row.t !== 'string' || row.t.length > OLDER_TITLE_MAX) err(`row ${row.id} is not slim`);
+  }
+  const cves = new Set<string>();
+  for (const [key, list] of Object.entries(doc.packages)) {
+    if (!key.startsWith(`${doc.release}/`) || key.length <= doc.release.length + 1) err(`package key ${key} is not "${doc.release}/<source package>"`);
+    if (!Array.isArray(list) || list.length === 0) {
+      err(`${key} has no entries`);
+      continue;
+    }
+    for (const e of list) {
+      // Compact entries (OsAffect): [CVE ID, ranges] or [CVE ID, ranges, advisory]; a range may be [] (every version).
+      const [cve, ranges, advisory] = (Array.isArray(e) ? e : []) as unknown[];
+      const okAdvisory = advisory === undefined || (typeof advisory === 'string' && ADVISORY_ID_RE.test(advisory) && advisory.startsWith(`${prefix}-`));
+      if (typeof cve !== 'string' || !CVE_ID_RE.test(cve) || !okAdvisory || (Array.isArray(e) && e.length > 3)) {
+        err(`${key}: entry ${JSON.stringify(e).slice(0, 80)} is invalid`);
+        continue;
+      }
+      if (!Array.isArray(ranges) || !ranges.every((g) => Array.isArray(g) && g.every((x) => typeof x === 'string' && EVENT_RE.test(x)))) err(`${key}: ${cve} has invalid ranges`);
+      if (key.slice(doc.release.length + 1) !== '' && isKernelSource(key.slice(doc.release.length + 1))) err(`${key}: the Linux kernel is left out of v1/os/`);
+      cves.add(cve);
+    }
+  }
+  const missing = [...cves].filter((c) => !rowIds.has(c));
+  if (missing.length > 0) err(`${missing.length} CVEs named without a row (first: ${missing[0]})`);
+  const extra = [...rowIds].filter((c) => !cves.has(c));
+  if (extra.length > 0) err(`${extra.length} rows for CVEs no package names (first: ${extra[0]})`);
+  const tracked = [...rowIds].filter((c) => details.has(c)).sort();
+  if (JSON.stringify(doc.tracked) !== JSON.stringify(tracked)) err('tracked must list exactly the CVEs with a detail shard');
 }
 
 /** One package file; returns its row IDs (tracked) or rows (older), or null when it is absent or unreadable. */

@@ -39,6 +39,9 @@ export const PATHS = {
   receipts: 'v1/receipts.json',
   packages: 'v1/packages.json',
   packagesOlder: 'v1/packages-older.json',
+  osIndex: 'v1/os/index.json',
+  /** A release file of v1/os/, from its index entry's `file` ("os/debian-12.json"). */
+  osRelease: (file: string) => `v1/${file}`,
   shard: (name: string) => `v1/cve/${name}.json`,
   signalFeed: 'feeds/signal.xml',
   kevFeed: 'feeds/kev.xml',

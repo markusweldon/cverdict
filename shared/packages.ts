@@ -98,6 +98,40 @@ export const ATTRIBUTION: readonly PackageAttribution[] = [
   },
 ];
 
+/**
+ * The distro advisory databases behind v1/os/ (OS_ECOSYSTEMS), one record type each: the per-CVE
+ * tracker records, which cover every release. Their licences differ from ATTRIBUTION's, so their
+ * data is never merged into v1/packages.json: Ubuntu's and Alpine's are share-alike (CC-BY-SA-4.0),
+ * and Debian states no licence for its tracker data (OSV.dev issue 6430), so only facts are kept
+ * (package names, version ranges, CVE IDs) and the data is removed if Debian asks.
+ */
+export const OS_ATTRIBUTION: readonly PackageAttribution[] = [
+  {
+    name: 'Debian Security Tracker (via OSV.dev)',
+    url: 'https://security-tracker.debian.org/',
+    license: 'No licence stated by Debian; only facts are kept (package names, version ranges, CVE IDs), removed on request',
+    prefixes: ['DEBIAN-CVE'],
+    notice: null,
+  },
+  {
+    name: 'Ubuntu CVE Tracker (Canonical, via OSV.dev)',
+    url: 'https://github.com/canonical/ubuntu-security-notices',
+    license: 'CC-BY-SA-4.0',
+    prefixes: ['UBUNTU-CVE'],
+    notice: 'Ubuntu security data © Canonical Ltd., licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: reduced to package names, version ranges and CVE IDs.',
+  },
+  {
+    name: 'Alpine SecDB (via OSV.dev)',
+    url: 'https://secdb.alpinelinux.org/',
+    license: 'CC-BY-SA-4.0',
+    prefixes: ['ALPINE-CVE'],
+    notice: 'Alpine Linux security database, licensed under CC BY-SA 4.0 (https://secdb.alpinelinux.org/license.txt). Changes: reduced to package names, version ranges and CVE IDs.',
+  },
+];
+
+/** Every database the OSV mirror may keep records from. */
+export const OSV_ATTRIBUTION: readonly PackageAttribution[] = [...ATTRIBUTION, ...OS_ATTRIBUTION];
+
 /** The database an advisory ID belongs to (longest matching prefix), or null when it is not allowed. */
 export function advisoryDatabase(id: string, attribution: readonly PackageAttribution[] = ATTRIBUTION): PackageAttribution | null {
   let best: PackageAttribution | null = null;

@@ -96,7 +96,7 @@ describe('check session', () => {
     expectNoWrites();
   });
 
-  it('makes no request and writes nothing while checking any fixture, including non-Latin names', async () => {
+  it('writes nothing, and requests only the distro index for the one fixture with a Debian release, while checking every fixture', async () => {
     const { calls, client } = spyClient();
     const s = createSession(client);
     await s.touch();
@@ -107,7 +107,8 @@ describe('check session', () => {
     }
     const pasted = await s.run('pkg:npm/%C5%81%C3%B3d%C5%BA@1.0.0\npkg:pypi/%D0%B6%D1%83%D0%BA@0.1\n', null);
     expect(pasted.ok && pasted.held.result.clean.map((c) => c.name)).toEqual(['Łódź', 'жук']);
-    expect(calls).toEqual(BOTH);
+    // same.cdx.json lists a Debian 12 package: the index of v1/os/ is asked for once (here it lists no release).
+    expect(calls).toEqual([...BOTH, `${base}os/index.json`]);
     expectNoWrites();
   });
 

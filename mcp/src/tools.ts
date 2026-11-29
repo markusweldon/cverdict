@@ -46,8 +46,10 @@ import { WATCH_NAME_MAX, matchesName, normalizeName } from '../../shared/watch';
 import { realpathSync, statSync } from 'node:fs';
 import { basename, isAbsolute, relative, resolve } from 'node:path';
 import { mergePackageFiles } from '../../shared/packages';
-import type { Group } from '../../site/src/check/match';
-import { checkFiles, countByGroup } from '../../cli/src/check';
+import { mergeOsFiles, osNeeds, osPlan } from '../../shared/os-load';
+import { osTag, type Group, type OsCoverage } from '../../site/src/check/match';
+import { checkFiles, countByGroup, readFiles } from '../../cli/src/check';
+import type { OsReleaseFile } from '../../shared/contract';
 import { discover, isCheckable } from '../../cli/src/discover';
 import { findingUrl } from '../../cli/src/report';
 import { DataError, DataUnavailable, parse, type DataCall } from './data';
@@ -609,7 +611,35 @@ export async function checkDependencies(call: DataCall, a: DependenciesArgs, now
   }
   const trackedIds = new Set(rowsFromTable(tracked.cves).map((r) => r.id));
   const olderIds = new Set(older ? rowsFromTable(older.cves).map((r) => r.id).filter((id) => !trackedIds.has(id)) : []);
-  const report = checkFiles(found.files, root, mergePackageFiles(tracked, older), knob, { olderIds, olderError: olderMissing });
+  // Distro packages: only the v1/os/ files of the releases the files name.
+  const read = readFiles(found.files, root);
+  const needs = osNeeds(read.flatMap((f) => f.parsed?.components ?? []));
+  let index = mergePackageFiles(tracked, older);
+  let os: OsCoverage | null = null;
+  if (needs.length > 0) {
+    const osIndex = await call.file('os/index.json', parse.osIndex).catch((e) => {
+      if (e instanceof DataError) return null;
+      throw e;
+    });
+    const plan = osPlan(osIndex, needs);
+    const cover = { loaded: new Set<string>(), notFollowed: plan.notFollowed, failed: new Set(plan.failed) };
+    os = cover;
+    const files: OsReleaseFile[] = [];
+    for (const [tag, rel] of plan.files) {
+      try {
+        files.push((await call.file(rel, parse.packages)) as OsReleaseFile);
+        cover.loaded.add(tag);
+      } catch (e) {
+        if (!(e instanceof DataError)) throw e;
+        cover.failed.add(tag);
+      }
+    }
+    for (const n of needs) if (!osIndex) cover.failed.add(osTag(n.eco, n.release));
+    const merged = mergeOsFiles(index, files);
+    index = merged.file;
+    for (const id of merged.noPage) olderIds.add(id);
+  }
+  const report = checkFiles(read, root, index, knob, { olderIds, olderError: olderMissing }, os);
   const counts = countByGroup(report.findings);
   const shown = report.findings.filter((f) => a.include_quiet || f.group !== 'quiet').sort((x, y) => groupRank[x.group] - groupRank[y.group]);
   const items = shown.map((f): McpDependencyFinding => ({
@@ -634,7 +664,7 @@ export async function checkDependencies(call: DataCall, a: DependenciesArgs, now
     title: cut(oneLine(f.row.t), TITLE_MAX),
   }));
   const data = await dataBlock(call, now);
-  const scope = `${olderMissing === null ? `Every CVE that one of ${report.coverage.advisories.toLocaleString('en-US')} OSV.dev advisories ties to a package version, in npm, PyPI, Maven, Go, crates.io, RubyGems, Packagist and NuGet` : 'Tracked CVEs only'}. Not checked: advisories without a CVE ID (malware reports among them), other ecosystems (deb, rpm, apk, containers), and bugs no advisory names yet. Tracked CVEs (tracked: true) have a page and get_verdict knows them; older ones link to cve.org.`;
+  const scope = `${olderMissing === null ? `Every CVE that one of ${report.coverage.advisories.toLocaleString('en-US')} OSV.dev advisories ties to a package version, in npm, PyPI, Maven, Go, crates.io, RubyGems, Packagist and NuGet, and Debian, Ubuntu and Alpine packages against their distro's security tracker` : 'Tracked CVEs only'}. Not checked: advisories without a CVE ID (malware reports among them), other ecosystems (rpm and other distros), a distro release its tracker no longer follows, and bugs no advisory names yet. Tracked CVEs (tracked: true) have a page and get_verdict knows them; older ones link to cve.org.`;
   const build = (n: number): McpDependenciesResult => ({
     data,
     knob,

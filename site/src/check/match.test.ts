@@ -133,7 +133,8 @@ describe('checkComponents', () => {
     expect(r.clean).toEqual([]);
     expect(r.notChecked.map((g) => [g.reason, g.eco, g.items.map((c: Component) => c.name)])).toEqual([
       ['eco-down', 'NuGet', ['CefSharp.Common']],
-      ['ecosystem', undefined, ['debian/libc6', 'bash']],
+      ['os-release', undefined, ['libc6']],
+      ['ecosystem', undefined, ['bash']],
     ]);
     expect(r.checked).toBe(0);
     // With NuGet data, the same file is checked.

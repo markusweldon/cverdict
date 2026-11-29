@@ -236,6 +236,30 @@ SOFTWARE.
   published until their license and notice are added here and in `shared/packages.ts`. OpenSSF
   Malicious Packages records (`MAL-`) are skipped; they name no CVE.
 
+## Distro security trackers (OSV.dev)
+
+- **Source:** the OSV.dev dumps for Debian, Ubuntu and Alpine
+  (`https://storage.googleapis.com/osv-vulnerabilities/<Debian|Ubuntu|Alpine>/all.zip` and
+  `modified_id.csv`), of which only the per-CVE tracker records are read.
+- **We use and republish**, in `v1/os/` (one file per release the tracker still follows): for each
+  CVE, the source package of each release and its affected version ranges. **Changes:** everything
+  else is left out (descriptions, references, severity, the lists of every affected version), the
+  Linux kernel and Ubuntu's special builds are dropped, entries are written compactly, and Ubuntu Pro (ESM) fixes are folded into
+  their release. The scores never use this data.
+- **Ubuntu CVE Tracker** (`UBUNTU-CVE-` records, © Canonical Ltd.):
+  [CC-BY-SA-4.0](https://github.com/canonical/ubuntu-security-notices/blob/main/LICENSE). This is a
+  share-alike licence: `v1/os/ubuntu-*.json` is under CC-BY-SA-4.0, and so are copies and adaptations
+  of it.
+- **Alpine SecDB** (`ALPINE-CVE-` records): [CC-BY-SA-4.0](https://secdb.alpinelinux.org/license.txt);
+  `v1/os/alpine-*.json` is under CC-BY-SA-4.0 in the same way.
+- **Debian Security Tracker** (`DEBIAN-CVE-` records): Debian states no licence for its tracker data,
+  and OSV.dev lists none for its conversion ([OSV.dev issue 6430](https://github.com/google/osv.dev/issues/6430)).
+  `v1/os/debian-*.json` keeps facts only (package names, version ranges, CVE IDs), as other scanners
+  that redistribute this data do. It is removed if Debian asks; the day a licence is stated, it is
+  added here.
+- Records from other distros in OSV.dev (Red Hat, Rocky, AlmaLinux, SUSE, Wolfi and others) are not
+  read. Chainguard and Wolfi data is licensed for non-commercial use only and will not be added.
+
 <details>
 <summary>Drupal security advisories license notice</summary>
 

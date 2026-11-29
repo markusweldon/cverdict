@@ -11,7 +11,8 @@
  * SBOM's own subject included (CycloneDX metadata.component, the package an SPDX document
  * describes), and never the tools that wrote the SBOM. One without a package URL is "not checked".
  */
-import type { PackageEcosystem } from '../../../shared/contract';
+import { isOsEcosystem, type OsEcosystem, type PackageEcosystem } from '../../../shared/contract';
+import { osEcosystemOfName, osEcosystemOfPurl, osRelease } from '../../../shared/os';
 import { ecosystemOfPurlType } from '../../../shared/packages';
 
 export const FORMATS = [
@@ -40,17 +41,26 @@ export type FormatId = (typeof FORMATS)[number][0];
 export const FORMAT_LABEL: ReadonlyMap<FormatId, string> = new Map(FORMATS);
 export const isFormatId = (v: string): v is FormatId => FORMAT_LABEL.has(v as FormatId);
 
-/** Why a package is never compared ("Not checked"). */
-export type SkipReason = 'ecosystem' | 'not-registry' | 'no-purl' | 'bad-purl' | 'dev-branch' | 'go-stdlib';
+/**
+ * Why a package is never compared ("Not checked"). 'os-release': a Debian, Ubuntu or Alpine
+ * package whose release the SBOM does not say (no `distro` qualifier and no operating-system entry).
+ */
+export type SkipReason = 'ecosystem' | 'not-registry' | 'no-purl' | 'bad-purl' | 'dev-branch' | 'go-stdlib' | 'os-release';
 /** Why a package has no version to compare: a tracked CVE naming it makes it "possibly affected". */
 export type NoVersionReason = 'not-exact' | 'no-version' | 'go-local';
 
 export interface Component {
-  /** null: outside the eight ecosystems (`type` says which, e.g. "deb"). */
+  /** null: outside the covered ecosystems (`type` says which, e.g. "rpm"). */
   eco: PackageEcosystem | null;
   type?: string;
+  /** For a Debian, Ubuntu or Alpine package: its source package, which distro advisories name. */
   name: string;
+  /** For a distro package: the source version when the SBOM gives it, else the installed one. */
   version: string | null;
+  /** Distro packages: the release ("12", "22.04", "v3.20"); null until the SBOM says which. */
+  release?: string | null;
+  /** Distro packages: the installed (binary) package, when it differs from the source ("libssl3"). */
+  binary?: string;
   skip?: SkipReason;
   noVersion?: NoVersionReason;
 }
@@ -127,8 +137,44 @@ function lines(text: string, notes: string[]): string[] {
 
 // ── package URLs ──
 
+/** The qualifiers of a package URL, by lowercased key; the last of a repeated key wins. */
+function purlQualifiers(query: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const pair of query.split('&')) {
+    const eq = pair.indexOf('=');
+    if (eq > 0) out.set(pair.slice(0, eq).toLowerCase(), decode(pair.slice(eq + 1)));
+  }
+  return out;
+}
+
+/** Source package and version a distro SBOM names: Trivy's properties, or Syft's `upstream` qualifier. */
+export interface DistroSource {
+  name?: string | null;
+  version?: string | null;
+}
+
+/**
+ * A Debian, Ubuntu or Alpine package: the source package (Syft's `upstream=name` or
+ * `upstream=name@version`, or Trivy's SrcName) and the version to compare (the source version when
+ * given, else the installed one, with the `epoch` qualifier put back when the version lacks it).
+ */
+function osComponent(eco: OsEcosystem, binary: string, version: string | null, q: Map<string, string>, src: DistroSource | null): Component {
+  const upstream = q.get('upstream') ?? '';
+  const at = upstream.indexOf('@');
+  const sourceName = str(src?.name) ?? str(at >= 0 ? upstream.slice(0, at) : upstream);
+  const sourceVersion = str(src?.version) ?? (at >= 0 ? str(upstream.slice(at + 1)) : null);
+  const epoch = q.get('epoch');
+  let v = sourceVersion ?? version;
+  if (v && eco !== 'Alpine' && epoch && /^[1-9]\d{0,8}$/.test(epoch) && !v.includes(':')) v = `${epoch}:${v}`;
+  const name = sourceName ?? binary;
+  const c: Component = { eco, name, version: v, release: osRelease(eco, q.get('distro')) };
+  if (name !== binary) c.binary = binary;
+  if (v === null) c.noVersion = 'no-version';
+  return c;
+}
+
 /** A package URL (`pkg:type/namespace/name@version?qualifiers#subpath`) as a component; null when malformed. */
-export function purlComponent(raw: string): Component | null {
+export function purlComponent(raw: string, src: DistroSource | null = null): Component | null {
   const full = raw.trim();
   if (full.length > MAX_PURL || full.slice(0, 4).toLowerCase() !== 'pkg:') return null;
   let s = full.slice(4);
@@ -136,6 +182,7 @@ export function purlComponent(raw: string): Component | null {
   const hash = s.indexOf('#');
   if (hash >= 0) s = s.slice(0, hash);
   const query = s.indexOf('?');
+  const qualifiers = query >= 0 ? s.slice(query + 1) : '';
   if (query >= 0) s = s.slice(0, query);
   const slash = s.indexOf('/');
   if (slash <= 0) return null;
@@ -153,6 +200,8 @@ export function purlComponent(raw: string): Component | null {
   if (parts.length === 0) return null;
   const name = parts[parts.length - 1];
   const ns = parts.slice(0, -1);
+  const os = osEcosystemOfPurl(type, ns[0] ?? null);
+  if (os) return osComponent(os, name, version, purlQualifiers(qualifiers), src);
   const eco = ecosystemOfPurlType(type);
   if (!eco) return { eco: null, type, name: parts.join('/'), version, skip: 'ecosystem' };
   let pkgName: string;
@@ -165,11 +214,11 @@ export function purlComponent(raw: string): Component | null {
 }
 
 /** An SBOM entry: its package URL when there is one, otherwise "not checked" under its own name. */
-function sbomEntry(purl: unknown, name: unknown, version: unknown): Component {
+function sbomEntry(purl: unknown, name: unknown, version: unknown, src: DistroSource | null = null): Component {
   const ver = str(version);
   const p = str(purl);
   if (p) {
-    const c = purlComponent(p);
+    const c = purlComponent(p, src);
     if (c) {
       if (c.version === null && c.eco && ver) return { eco: c.eco, name: c.name, version: ver };
       return c;
@@ -179,7 +228,29 @@ function sbomEntry(purl: unknown, name: unknown, version: unknown): Component {
   return { eco: null, name: str(name) ?? '(no name)', version: ver, skip: 'no-purl' };
 }
 
-function cyclonedxJson(doc: Json): Component[] {
+/** Trivy's source package properties on a CycloneDX component (SrcName, SrcVersion, SrcRelease, SrcEpoch). */
+function trivySource(props: unknown): DistroSource | null {
+  if (!Array.isArray(props)) return null;
+  const get = (k: string) => {
+    const p = props.find((x) => isObj(x) && x.name === `aquasecurity:trivy:${k}`);
+    return isObj(p) ? str(p.value) : null;
+  };
+  const name = get('SrcName');
+  const version = get('SrcVersion');
+  if (!name && !version) return null;
+  const release = get('SrcRelease');
+  const epoch = get('SrcEpoch');
+  const full = version ? `${epoch && epoch !== '0' ? `${epoch}:` : ''}${version}${release ? `-${release}` : ''}` : null;
+  return { name, version: full };
+}
+
+/** The operating system an SBOM describes (a CycloneDX component of type operating-system, an SPDX package for it). */
+export interface SbomOs {
+  eco: OsEcosystem;
+  release: string | null;
+}
+
+function cyclonedxJson(doc: Json, os?: SbomOs[]): Component[] {
   const out: Component[] = [];
   // Nested components, without recursion (the file decides how deep). The subject comes first.
   const meta = isObj(doc.metadata) ? doc.metadata : null;
@@ -191,19 +262,30 @@ function cyclonedxJson(doc: Json): Component[] {
       if (!isObj(c)) continue;
       const group = str(c.group);
       const name = str(c.name);
-      out.push(sbomEntry(c.purl, group && name ? `${group}/${name}` : name, c.version));
+      if (str(c.type) === 'operating-system') {
+        const eco = name ? osEcosystemOfName(name) : null;
+        if (eco && os) os.push({ eco, release: osRelease(eco, str(c.version)) });
+        if (c.components) stack.push(c.components);
+        continue;
+      }
+      out.push(sbomEntry(c.purl, group && name ? `${group}/${name}` : name, c.version, trivySource(c.properties)));
       if (c.components) stack.push(c.components);
     }
   }
   return out;
 }
 
-function spdxJson(doc: Json): Component[] {
+function spdxJson(doc: Json, os?: SbomOs[]): Component[] {
   const out: Component[] = [];
   if (Array.isArray(doc.packages)) {
     // SPDX 2.x
     for (const p of doc.packages) {
       if (!isObj(p)) continue;
+      if (str(p.primaryPackagePurpose) === 'OPERATING-SYSTEM') {
+        const eco = osEcosystemOfName(str(p.name) ?? '');
+        if (eco && os) os.push({ eco, release: osRelease(eco, str(p.versionInfo)) });
+        continue;
+      }
       const refs = Array.isArray(p.externalRefs) ? p.externalRefs : [];
       const ref = refs.find((r) => isObj(r) && typeof r.referenceType === 'string' && r.referenceType.toLowerCase() === 'purl');
       out.push(sbomEntry(isObj(ref) ? ref.referenceLocator : null, p.name, p.versionInfo));
@@ -761,7 +843,7 @@ const BY_FILENAME: readonly [RegExp, FormatId][] = [
   [/^(?:requirements|constraints)[\w.-]*\.txt$/, 'requirements'],
 ];
 
-const JSON_PARSERS: ReadonlyMap<FormatId, (doc: Json) => Component[]> = new Map([
+const JSON_PARSERS: ReadonlyMap<FormatId, (doc: Json, os: SbomOs[]) => Component[]> = new Map<FormatId, (doc: Json, os: SbomOs[]) => Component[]>([
   ['cyclonedx-json', cyclonedxJson],
   ['spdx-json', spdxJson],
   ['npm-lock', npmLock],
@@ -872,6 +954,23 @@ function parseJson(text: string): unknown {
  * ParseError when the format cannot be told or the file holds no packages. Names longer than
  * MAX_NAME are dropped (with a note); everything else is kept, including duplicates.
  */
+/**
+ * Distro packages take their release from the package URL's `distro` qualifier, else from the
+ * operating system the SBOM describes; one with neither is "not checked", never matched against a
+ * guessed release.
+ */
+function osReleases(components: Component[], os: readonly SbomOs[]): void {
+  for (const c of components) {
+    if (!c.eco || !isOsEcosystem(c.eco) || c.skip || c.release) continue;
+    const found = os.find((o) => o.eco === c.eco && o.release)?.release ?? null;
+    if (found) c.release = found;
+    else {
+      c.skip = 'os-release';
+      delete c.noVersion;
+    }
+  }
+}
+
 export function parse(input: string, filename = '', forced: FormatId | null = null): Parsed {
   const text = input.charCodeAt(0) === 0xfeff ? input.slice(1) : input;
   if (text.trim() === '') throw new ParseError('empty');
@@ -895,11 +994,13 @@ export function parse(input: string, filename = '', forced: FormatId | null = nu
 
   const notes: string[] = [];
   let components: Component[];
+  const sbomOs: SbomOs[] = [];
   const fromJson = JSON_PARSERS.get(format);
   if (fromJson) {
     doc ??= parseJson(text);
-    components = fromJson(isObj(doc) ? doc : {});
+    components = fromJson(isObj(doc) ? doc : {}, sbomOs);
   } else components = (TEXT_PARSERS.get(format) ?? gradleLock)(text, notes);
+  osReleases(components, sbomOs);
   const kept = components.filter((c) => c.name !== '' && c.name.length <= MAX_NAME);
   if (kept.length < components.length) {
     const n = components.length - kept.length;

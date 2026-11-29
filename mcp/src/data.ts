@@ -15,7 +15,7 @@
  *   and the answer's data.warning says so.
  * - Nothing runs between calls: no polling, and every timer is cleared when its call ends.
  */
-import { ROW_COLS, SCHEMA_VERSION, TIERS, rowsFromTable, type CveShard, type EventsFile, type KevFile, type Meta, type PackagesFile, type ReceiptsFile, type Row, type WokeFile } from '../../shared/contract';
+import { ROW_COLS, SCHEMA_VERSION, TIERS, rowsFromTable, type CveShard, type EventsFile, type KevFile, type Meta, type OsIndexFile, type PackagesFile, type ReceiptsFile, type Row, type WokeFile } from '../../shared/contract';
 import { MCP_DATA_BASES, MCP_MSG } from '../../shared/mcp';
 import { checkPackagesFile } from '../../cli/src/data';
 
@@ -143,6 +143,10 @@ export const parse = {
     return j as unknown as EventsFile;
   },
   /** packages.json and packages-older.json: the shape the matcher needs, with the exact row columns. */
+  osIndex: (j: Record<string, unknown>): OsIndexFile => {
+    need(Array.isArray(j.releases) && Array.isArray(j.sources), 'missing releases or sources');
+    return j as unknown as OsIndexFile;
+  },
   packages: (j: Record<string, unknown>): PackagesFile => {
     const checked = checkPackagesFile(j);
     need(typeof checked !== 'string', typeof checked === 'string' ? checked : '');

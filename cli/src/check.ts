@@ -5,8 +5,8 @@
 import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { KNOB_DEFAULT, type PackagesFile, type Row, type Tier } from '../../shared/contract';
-import { checkComponents, groupByTier, type CheckResult, type Group, type PackageHit } from '../../site/src/check/match';
-import { FORMAT_LABEL, ParseError, parse, type FormatId } from '../../site/src/check/parse';
+import { checkComponents, groupByTier, type CheckResult, type Group, type OsCoverage, type PackageHit } from '../../site/src/check/match';
+import { FORMAT_LABEL, ParseError, parse, type FormatId, type Parsed } from '../../site/src/check/parse';
 import { COMPARATORS } from '../../shared/versions';
 
 /** The Check page reads files up to this size. */
@@ -114,33 +114,59 @@ export interface OlderInfo {
   olderError: string | null;
 }
 
-/** Check `files` (relative to `cwd`) at evidence bar `knob`. Reads files; no network. */
-export function checkFiles(files: readonly string[], cwd: string, index: PackagesFile, knob = KNOB_DEFAULT, older: OlderInfo = { olderIds: new Set(), olderError: null }): Report {
+/** One file read and parsed, or why it could not be. */
+export interface ReadFile {
+  path: string;
+  text: string;
+  parsed: Parsed | null;
+  error: string | null;
+}
+
+/** Read and parse `files` (relative to `cwd`). No network: the distro releases they name decide what to load next. */
+export function readFiles(files: readonly string[], cwd: string): ReadFile[] {
+  return files.map((path) => {
+    const abs = resolve(cwd, path);
+    let text: string;
+    try {
+      if (statSync(abs).size > MAX_FILE_BYTES) return { path, text: '', parsed: null, error: `larger than ${MAX_FILE_BYTES / 1024 / 1024} MB` };
+      text = readFileSync(abs, 'utf8');
+    } catch (e) {
+      return { path, text: '', parsed: null, error: `could not be read: ${(e as Error).message}` };
+    }
+    try {
+      return { path, text, parsed: parse(text, path), error: null };
+    } catch (e) {
+      return { path, text, parsed: null, error: e instanceof ParseError ? e.message : `could not be read: ${(e as Error).message}` };
+    }
+  });
+}
+
+/**
+ * Check `files` (paths relative to `cwd`, or files already read) at evidence bar `knob`. No network:
+ * `os` says which distro releases `index` holds (loadOs in data.ts); without it distro packages are
+ * not checked.
+ */
+export function checkFiles(
+  files: readonly string[] | readonly ReadFile[],
+  cwd: string,
+  index: PackagesFile,
+  knob = KNOB_DEFAULT,
+  older: OlderInfo = { olderIds: new Set(), olderError: null },
+  os: OsCoverage | null = null,
+): Report {
   const reports: FileReport[] = [];
   const findings: Finding[] = [];
   const notes: Report['notes'] = [];
   let packages = 0;
   let checked = 0;
-  for (const path of files) {
-    const abs = resolve(cwd, path);
-    let text: string;
-    try {
-      if (statSync(abs).size > MAX_FILE_BYTES) {
-        reports.push({ path, format: null, error: `larger than ${MAX_FILE_BYTES / 1024 / 1024} MB`, result: null });
-        continue;
-      }
-      text = readFileSync(abs, 'utf8');
-    } catch (e) {
-      reports.push({ path, format: null, error: `could not be read: ${(e as Error).message}`, result: null });
+  const read = files.length > 0 && typeof files[0] === 'string' ? readFiles(files as readonly string[], cwd) : (files as readonly ReadFile[]);
+  for (const f of read) {
+    const { path, text } = f;
+    if (!f.parsed) {
+      reports.push({ path, format: null, error: f.error, result: null });
       continue;
     }
-    let result: CheckResult;
-    try {
-      result = checkComponents(parse(text, path), index);
-    } catch (e) {
-      reports.push({ path, format: null, error: e instanceof ParseError ? e.message : `could not be read: ${(e as Error).message}`, result: null });
-      continue;
-    }
+    const result: CheckResult = checkComponents(f.parsed, index, os);
     reports.push({ path, format: result.format, error: null, result });
     packages += result.distinct;
     checked += result.checked;
@@ -151,7 +177,9 @@ export function checkFiles(files: readonly string[], cwd: string, index: Package
         for (const pkg of hit.packages) {
           // A CVE confirmed for one package of the file lists its unconfirmed packages under "possible".
           const g: Group = group !== 'possible' && pkg.unchecked !== null ? 'possible' : group;
-          findings.push({ group: g, row: hit.row, pkg, file: path, line: line(pkg.name, pkg.version), fixedIn: lowestFix(pkg), tracked: !older.olderIds.has(hit.row.id) });
+          // A distro package is on the line of its installed (binary) package.
+          const named = pkg.binary ? pkg.binary.split(', ')[0] : pkg.name;
+          findings.push({ group: g, row: hit.row, pkg, file: path, line: line(named, pkg.version), fixedIn: lowestFix(pkg), tracked: !older.olderIds.has(hit.row.id) });
         }
       }
     }

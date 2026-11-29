@@ -35,6 +35,13 @@ var PACKAGE_ECOSYSTEMS = [
 	"Packagist",
 	"NuGet"
 ];
+var OS_ECOSYSTEMS = [
+	"Debian",
+	"Ubuntu",
+	"Alpine"
+];
+var ALL_ECOSYSTEMS = [...PACKAGE_ECOSYSTEMS, ...OS_ECOSYSTEMS];
+var isOsEcosystem = (eco) => OS_ECOSYSTEMS.includes(eco);
 /** Tier for a score at a given knob. Shared so the site and pipeline always agree. */
 function tierFor(score, exploited, weaponized, knob) {
 	if (exploited) return "exploited";
@@ -49,6 +56,108 @@ function rowFromColumns(cols, values) {
 }
 function rowsFromTable(table) {
 	return table.rows.map((r) => rowFromColumns(table.cols, r));
+}
+// shared/os.ts
+/** Debian releases by codename (OSV names them by number: "Debian:12"). sid has no number. */
+var DEBIAN_CODENAMES = {
+	buzz: "1.1",
+	hamm: "2.0",
+	slink: "2.1",
+	potato: "2.2",
+	woody: "3.0",
+	sarge: "3.1",
+	etch: "4.0",
+	lenny: "5.0",
+	squeeze: "6.0",
+	wheezy: "7",
+	jessie: "8",
+	stretch: "9",
+	buster: "10",
+	bullseye: "11",
+	bookworm: "12",
+	trixie: "13",
+	forky: "14",
+	duke: "15"
+};
+/** Ubuntu releases by codename (OSV names them by number: "Ubuntu:22.04:LTS"). */
+var UBUNTU_CODENAMES = {
+	trusty: "14.04",
+	xenial: "16.04",
+	bionic: "18.04",
+	focal: "20.04",
+	jammy: "22.04",
+	kinetic: "22.10",
+	lunar: "23.04",
+	mantic: "23.10",
+	noble: "24.04",
+	oracular: "24.10",
+	plucky: "25.04",
+	questing: "25.10",
+	resolute: "26.04"
+};
+/** The distro of a package URL type and namespace (`pkg:deb/debian/…`, `pkg:apk/alpine/…`), or null. */
+function osEcosystemOfPurl(type, namespace) {
+	const t = type.toLowerCase();
+	const ns = (namespace ?? "").toLowerCase();
+	if (t === "deb" && ns === "debian") return "Debian";
+	if (t === "deb" && ns === "ubuntu") return "Ubuntu";
+	if (t === "apk" && ns === "alpine") return "Alpine";
+	return null;
+}
+/** A distro name as SBOMs write it ("debian", "Ubuntu", "alpine"), or null. */
+function osEcosystemOfName(name) {
+	const n = name.trim().toLowerCase();
+	return n === "debian" ? "Debian" : n === "ubuntu" ? "Ubuntu" : n === "alpine" ? "Alpine" : null;
+}
+/**
+* The release key v1/os/ uses ("12", "22.04", "v3.20") from what an SBOM says: a package URL's
+* `distro` qualifier ("debian-12", "debian-12.8", "bookworm", "ubuntu-22.04", "jammy",
+* "alpine-3.20.3", "3.20.3") or an operating-system component's version. Null when it names no
+* release we can read (sid, edge, or nothing).
+*/
+function osRelease(eco, text) {
+	if (!text) return null;
+	let t = text.trim().toLowerCase();
+	if (t.length > 64) return null;
+	t = t.replace(/^(?:debian|ubuntu|alpine)[-_ ]?/, "");
+	if (eco === "Debian") {
+		if (Object.hasOwn(DEBIAN_CODENAMES, t)) return DEBIAN_CODENAMES[t];
+		const m = /^(\d{1,2})(?:\.\d+)*$/.exec(t);
+		if (!m) return null;
+		return Number(m[1]) >= 7 ? m[1] : /^\d\.\d/.test(t) ? t.slice(0, 3) : null;
+	}
+	if (eco === "Ubuntu") {
+		if (Object.hasOwn(UBUNTU_CODENAMES, t)) return UBUNTU_CODENAMES[t];
+		const m = /^(\d{2}\.\d{2})(?:\.\d+)?(?:[ -]?lts)?$/.exec(t);
+		return m ? m[1] : null;
+	}
+	const m = /^v?(\d{1,2}\.\d{1,3})(?:\.\d+)?$/.exec(t);
+	return m ? `v${m[1]}` : null;
+}
+/** The package key in a v1/os/ file: "<release>/<source package>". */
+var osPackageKey = (release, source) => `${release}/${source}`;
+/** The v1/os/ file of a release, relative to v1/: "os/debian-12.json". */
+var osFile = (eco, release) => `os/${eco.toLowerCase()}-${release}.json`;
+/** Release keys are short and plain, so they are safe in a file name. */
+var OS_RELEASE_RE = /^(?:\d{1,2}(?:\.\d{1,2})?|v\d{1,2}\.\d{1,3})$/;
+/** Userland source packages whose names start with "linux-": checked like any other package. */
+var LINUX_USERLAND = /* @__PURE__ */ new Set([
+	"linux-atm",
+	"linux-entra-sso",
+	"linux-ftpd",
+	"linux-ftpd-ssl",
+	"linux-pam"
+]);
+/**
+* The Linux kernel's source packages: "linux" itself (whose linux-libc-dev headers are what a
+* container image holds) and the kernel builds ("linux-6.1", "linux-lts", "linux-aws",
+* "linux-signed-amd64"). A container runs on its host's kernel, so v1/os/ leaves the kernel out and
+* a check reports these packages as not checked, never clean. An unknown "linux-…" name counts as a
+* kernel build, so it too is not checked rather than wrongly clean.
+*/
+function isKernelSource(name) {
+	if (name === "linux") return true;
+	return name.startsWith("linux-") && !LINUX_USERLAND.has(name) && !name.startsWith("linux-firmware");
 }
 var DIGITS = /^\d+$/;
 /** Numeric comparison of two digit strings of any length (leading zeros allowed). */
@@ -358,6 +467,103 @@ var COMPOSER_STABILITY = {
 	pl: 5,
 	p: 5
 };
+var composer = {
+	parse: capped((raw) => {
+		const m = COMPOSER_RE.exec(raw.toLowerCase());
+		if (!m) return null;
+		const dev = m[7] !== void 0;
+		const stability = m[5] ? COMPOSER_STABILITY[m[5]] : dev ? 0 : 4;
+		return {
+			n: [
+				m[1],
+				m[2] ?? "0",
+				m[3] ?? "0",
+				m[4] ?? "0"
+			],
+			stability,
+			numbers: (m[6] ?? "").split(/[.-]/).filter((x) => x !== ""),
+			dev: dev && m[5] !== void 0
+		};
+	}),
+	cmp(a, b) {
+		for (let i = 0; i < 4; i++) {
+			const c = cmpDigits(a.n[i], b.n[i]);
+			if (c !== 0) return c;
+		}
+		if (a.stability !== b.stability) return a.stability - b.stability;
+		for (let i = 0; i < Math.max(a.numbers.length, b.numbers.length); i++) {
+			const c = cmpDigits(a.numbers[i] ?? "0", b.numbers[i] ?? "0");
+			if (c !== 0) return c;
+		}
+		if (a.dev !== b.dev) return a.dev ? -1 : 1;
+		return 0;
+	}
+};
+var DPKG_UPSTREAM = /^[0-9][0-9A-Za-z.+~:-]*$/;
+var DPKG_REVISION = /^[0-9A-Za-z.+~]+$/;
+/** dpkg's character order: "~" before everything (even the end), letters before other symbols. */
+function dpkgOrder(c) {
+	if (c === void 0 || c >= "0" && c <= "9") return 0;
+	if (c >= "A" && c <= "Z" || c >= "a" && c <= "z") return c.charCodeAt(0);
+	if (c === "~") return -1;
+	return c.charCodeAt(0) + 256;
+}
+var isDigit = (c) => c !== void 0 && c >= "0" && c <= "9";
+/** dpkg's verrevcmp: alternating non-digit and digit runs, digits compared as numbers. */
+function verrevcmp(a, b) {
+	let i = 0;
+	let j = 0;
+	while (i < a.length || j < b.length) {
+		while (i < a.length && !isDigit(a[i]) || j < b.length && !isDigit(b[j])) {
+			const ac = dpkgOrder(a[i]);
+			const bc = dpkgOrder(b[j]);
+			if (ac !== bc) return ac - bc;
+			i++;
+			j++;
+		}
+		let x = "";
+		let y = "";
+		while (isDigit(a[i])) x += a[i++];
+		while (isDigit(b[j])) y += b[j++];
+		const c = cmpDigits(x || "0", y || "0");
+		if (c !== 0) return c;
+	}
+	return 0;
+}
+var dpkg = {
+	parse: capped((s) => {
+		const colon = s.indexOf(":");
+		const epoch = colon >= 0 ? s.slice(0, colon) : "0";
+		if (!/^\d{1,9}$/.test(epoch)) return null;
+		const rest = colon >= 0 ? s.slice(colon + 1) : s;
+		const hyphen = rest.lastIndexOf("-");
+		const upstream = hyphen >= 0 ? rest.slice(0, hyphen) : rest;
+		const revision = hyphen >= 0 ? rest.slice(hyphen + 1) : "";
+		if (!DPKG_UPSTREAM.test(upstream) || hyphen >= 0 && !DPKG_REVISION.test(revision)) return null;
+		return {
+			epoch,
+			upstream,
+			revision
+		};
+	}),
+	cmp(a, b) {
+		return cmpDigits(a.epoch, b.epoch) || verrevcmp(a.upstream, b.upstream) || verrevcmp(a.revision, b.revision);
+	}
+};
+/** Pre-release suffixes sort before the release, post-release ones after it. */
+var APK_SUFFIX = {
+	alpha: 0,
+	beta: 1,
+	pre: 2,
+	rc: 3,
+	cvs: 5,
+	svn: 6,
+	git: 7,
+	hg: 8,
+	p: 9
+};
+var APK_PRE = 4;
+var APK_RE = /^(\d+(?:\.\d+)*)([a-z]?)((?:_(?:alpha|beta|pre|rc|cvs|svn|git|hg|p)\d*)*)(?:~[0-9a-f]+)?(?:-r(\d+))?$/;
 var COMPARATORS = {
 	npm: semver,
 	"crates.io": semver,
@@ -366,36 +572,54 @@ var COMPARATORS = {
 	RubyGems: rubygems,
 	NuGet: nuget,
 	Maven: maven,
-	Packagist: {
-		parse: capped((raw) => {
-			const m = COMPOSER_RE.exec(raw.toLowerCase());
+	Packagist: composer,
+	Debian: dpkg,
+	Ubuntu: dpkg,
+	Alpine: {
+		parse: capped((s) => {
+			const m = APK_RE.exec(s);
 			if (!m) return null;
-			const dev = m[7] !== void 0;
-			const stability = m[5] ? COMPOSER_STABILITY[m[5]] : dev ? 0 : 4;
-			return {
-				n: [
-					m[1],
-					m[2] ?? "0",
-					m[3] ?? "0",
-					m[4] ?? "0"
-				],
-				stability,
-				numbers: (m[6] ?? "").split(/[.-]/).filter((x) => x !== ""),
-				dev: dev && m[5] !== void 0
-			};
+			const out = m[1].split(".").map((v, i) => ({
+				t: 1,
+				v,
+				first: i === 0
+			}));
+			if (m[2]) out.push({
+				t: 2,
+				v: m[2]
+			});
+			for (const sfx of m[3].split("_").slice(1)) {
+				const name = /^[a-z]+/.exec(sfx)[0];
+				out.push({
+					t: 3,
+					rank: APK_SUFFIX[name],
+					n: sfx.slice(name.length) || "0"
+				});
+			}
+			if (m[4] !== void 0) out.push({
+				t: 5,
+				n: m[4]
+			});
+			out.push({ t: 6 });
+			return out;
 		}),
 		cmp(a, b) {
-			for (let i = 0; i < 4; i++) {
-				const c = cmpDigits(a.n[i], b.n[i]);
+			for (let i = 0;; i++) {
+				const x = a[i];
+				const y = b[i];
+				if (x.t !== y.t) {
+					if (x.t === 3 && x.rank < APK_PRE) return -1;
+					if (y.t === 3 && y.rank < APK_PRE) return 1;
+					return x.t > y.t ? -1 : 1;
+				}
+				let c = 0;
+				if (x.t === 1 && y.t === 1) c = !x.first && (x.v[0] === "0" || y.v[0] === "0") ? cmpText(x.v, y.v) : cmpDigits(x.v, y.v);
+				else if (x.t === 2 && y.t === 2) c = cmpText(x.v, y.v);
+				else if (x.t === 3 && y.t === 3) c = x.rank - y.rank || cmpDigits(x.n, y.n);
+				else if (x.t === 5 && y.t === 5) c = cmpDigits(x.n, y.n);
+				else return 0;
 				if (c !== 0) return c;
 			}
-			if (a.stability !== b.stability) return a.stability - b.stability;
-			for (let i = 0; i < Math.max(a.numbers.length, b.numbers.length); i++) {
-				const c = cmpDigits(a.numbers[i] ?? "0", b.numbers[i] ?? "0");
-				if (c !== 0) return c;
-			}
-			if (a.dev !== b.dev) return a.dev ? -1 : 1;
-			return 0;
 		}
 	}
 };
@@ -524,6 +748,99 @@ function ecosystemOfPurlType(type) {
 	return PURL_TYPES.get(type.toLowerCase()) ?? null;
 }
 /**
+* The advisory databases whose records may be published, with their licences. A record whose ID
+* prefix is not listed here is never published, so this list is always complete. Adding a
+* database means adding it here together with any notice its licence requires.
+*/
+var ATTRIBUTION = [
+	{
+		name: "GitHub Advisory Database",
+		url: "https://github.com/advisories",
+		license: "CC-BY-4.0",
+		prefixes: ["GHSA"],
+		notice: null
+	},
+	{
+		name: "PyPI Advisory Database",
+		url: "https://github.com/pypa/advisory-database",
+		license: "CC-BY-4.0",
+		prefixes: ["PYSEC"],
+		notice: null
+	},
+	{
+		name: "Go Vulnerability Database",
+		url: "https://pkg.go.dev/vuln/",
+		license: "CC-BY-4.0",
+		prefixes: ["GO"],
+		notice: null
+	},
+	{
+		name: "RustSec Advisory Database",
+		url: "https://rustsec.org/",
+		license: "CC0-1.0 (content imported from the GitHub Advisory Database: CC-BY-4.0)",
+		prefixes: ["RUSTSEC"],
+		notice: null
+	},
+	{
+		name: "Drupal security advisories (OSV)",
+		url: "https://github.com/DrupalSecurityTeam/drupal-advisory-database",
+		license: "MIT, Copyright (c) 2025 Ackama",
+		prefixes: ["DRUPAL-CORE", "DRUPAL-CONTRIB"],
+		notice: `The MIT License (MIT)
+
+Copyright (c) 2025 Ackama
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.`
+	}
+];
+/**
+* The distro advisory databases behind v1/os/ (OS_ECOSYSTEMS), one record type each: the per-CVE
+* tracker records, which cover every release. Their licences differ from ATTRIBUTION's, so their
+* data is never merged into v1/packages.json: Ubuntu's and Alpine's are share-alike (CC-BY-SA-4.0),
+* and Debian states no licence for its tracker data (OSV.dev issue 6430), so only facts are kept
+* (package names, version ranges, CVE IDs) and the data is removed if Debian asks.
+*/
+var OS_ATTRIBUTION = [
+	{
+		name: "Debian Security Tracker (via OSV.dev)",
+		url: "https://security-tracker.debian.org/",
+		license: "No licence stated by Debian; only facts are kept (package names, version ranges, CVE IDs), removed on request",
+		prefixes: ["DEBIAN-CVE"],
+		notice: null
+	},
+	{
+		name: "Ubuntu CVE Tracker (Canonical, via OSV.dev)",
+		url: "https://github.com/canonical/ubuntu-security-notices",
+		license: "CC-BY-SA-4.0",
+		prefixes: ["UBUNTU-CVE"],
+		notice: "Ubuntu security data © Canonical Ltd., licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: reduced to package names, version ranges and CVE IDs."
+	},
+	{
+		name: "Alpine SecDB (via OSV.dev)",
+		url: "https://secdb.alpinelinux.org/",
+		license: "CC-BY-SA-4.0",
+		prefixes: ["ALPINE-CVE"],
+		notice: "Alpine Linux security database, licensed under CC BY-SA 4.0 (https://secdb.alpinelinux.org/license.txt). Changes: reduced to package names, version ranges and CVE IDs."
+	}
+];
+[...ATTRIBUTION, ...OS_ATTRIBUTION];
+/**
 * packages.json and packages-older.json as one index for the matcher: rows of both, and per ecosystem
 * and package key the entries of both. `older` may be null (an older data tree, or a failed load): the
 * result then is `tracked` as is. When the two come from different runs, a CVE in both keeps its
@@ -577,8 +894,14 @@ function mergePackageFiles(tracked, older) {
 * compared is "possibly affected", never clean. Lookups go through Maps built once from the file,
 * so a package named `__proto__` or `constructor` cannot reach Object.prototype.
 */
+/** "Debian/12": how a distro release is named in OsCoverage. */
+var osTag = (eco, release) => `${eco}/${release}`;
 var NOT_CHECKED_ORDER = [
 	"eco-down",
+	"os-eol",
+	"os-unknown",
+	"os-release",
+	"os-kernel",
 	"ecosystem",
 	"no-purl",
 	"bad-purl",
@@ -653,36 +976,54 @@ function goLookups(go, modules) {
 		inside
 	};
 }
+/** The key a component has in the index: its package key, after its release for a distro package. */
+var keyOf = (c, eco) => isOsEcosystem(eco) ? osPackageKey(c.release ?? "", c.name) : packageKey(eco, c.name);
 /** Check every package of `parsed` against the index. Pure: no I/O. */
-function checkComponents(parsed, file) {
+function checkComponents(parsed, file, os = null) {
 	const rows = new Map(rowsFromTable(file.cves).map((r) => [r.id, r]));
 	const index = /* @__PURE__ */ new Map();
 	const ok = new Set(file.sources.filter((s) => s.ok).map((s) => s.ecosystem));
-	for (const eco of PACKAGE_ECOSYSTEMS) {
+	for (const eco of ALL_ECOSYSTEMS) {
 		const pkgs = file.packages?.[eco];
 		if (ok.has(eco) && typeof pkgs === "object" && pkgs !== null) index.set(eco, new Map(Object.entries(pkgs)));
 	}
 	const distinct = /* @__PURE__ */ new Map();
+	const binaries = /* @__PURE__ */ new Map();
 	for (const c of parsed.components) {
 		const k = [
 			c.eco ?? `~${c.type ?? ""}`,
-			c.eco ? packageKey(c.eco, c.name) : c.name,
+			c.eco ? keyOf(c, c.eco) : c.name,
 			c.version ?? "",
 			c.skip ?? c.noVersion ?? ""
 		].join("\0");
-		if (!distinct.has(k)) distinct.set(k, c);
+		if (!distinct.get(k)) distinct.set(k, c.eco && isOsEcosystem(c.eco) ? { ...c } : c);
+		if (c.eco && isOsEcosystem(c.eco)) {
+			const list = binaries.get(k) ?? [];
+			if (!list.includes(c.binary ?? c.name)) list.push(c.binary ?? c.name);
+			binaries.set(k, list);
+		}
+	}
+	for (const [k, list] of binaries) {
+		const c = distinct.get(k);
+		if (list.length === 1 && list[0] === c.name) delete c.binary;
+		else c.binary = list.join(", ");
 	}
 	const goIndex = index.get("Go");
 	const goModules = /* @__PURE__ */ new Set();
 	for (const c of distinct.values()) if (c.eco === "Go" && !c.skip) goModules.add(packageKey("Go", c.name));
 	const go = goIndex ? goLookups(goIndex, goModules) : null;
 	const notChecked = /* @__PURE__ */ new Map();
-	const skip = (reason, c, eco) => {
-		const k = `${reason}:${eco ?? ""}`;
+	const skip = (reason, c, eco, release) => {
+		const k = `${reason}:${eco ?? ""}:${release ?? ""}`;
 		let g = notChecked.get(k);
-		if (!g) notChecked.set(k, g = {
+		if (!g) notChecked.set(k, g = release === void 0 ? {
 			reason,
 			eco,
+			items: []
+		} : {
+			reason,
+			eco,
+			release,
 			items: []
 		});
 		g.items.push(c);
@@ -697,12 +1038,24 @@ function checkComponents(parsed, file) {
 			continue;
 		}
 		const eco = c.eco;
+		if (isOsEcosystem(eco)) {
+			const release = c.release ?? "";
+			if (isKernelSource(c.name)) {
+				skip("os-kernel", c, eco, release);
+				continue;
+			}
+			const tag = osTag(eco, release);
+			if (!os || !os.loaded.has(tag)) {
+				skip(!os || os.failed.has(tag) ? "eco-down" : os.notFollowed.has(tag) ? "os-eol" : "os-unknown", c, eco, release);
+				continue;
+			}
+		}
 		const pkgs = index.get(eco);
 		if (!pkgs) {
 			skip("eco-down", c, eco);
 			continue;
 		}
-		const key = packageKey(eco, c.name);
+		const key = keyOf(c, eco);
 		const found = pkgs.get(key);
 		const exact = Array.isArray(found) ? found : void 0;
 		const lookups = exact ? [{
@@ -756,6 +1109,8 @@ function checkComponents(parsed, file) {
 				unchecked,
 				advisories: inRange ? e.affected : e.unchecked
 			};
+			if (c.release) hit.release = c.release;
+			if (c.binary) hit.binary = c.binary;
 			if (e.via.reason) hit.named = e.via.key;
 			hits.push(hit);
 			(affected ? affectedKeys : possibleKeys).add(id);
@@ -853,8 +1208,41 @@ function lines(text, notes) {
 	if (long) notes.push(`Skipped ${long === 1 ? "a line" : `${long} lines`} longer than 64 KB.`);
 	return out;
 }
+/** The qualifiers of a package URL, by lowercased key; the last of a repeated key wins. */
+function purlQualifiers(query) {
+	const out = /* @__PURE__ */ new Map();
+	for (const pair of query.split("&")) {
+		const eq = pair.indexOf("=");
+		if (eq > 0) out.set(pair.slice(0, eq).toLowerCase(), decode(pair.slice(eq + 1)));
+	}
+	return out;
+}
+/**
+* A Debian, Ubuntu or Alpine package: the source package (Syft's `upstream=name` or
+* `upstream=name@version`, or Trivy's SrcName) and the version to compare (the source version when
+* given, else the installed one, with the `epoch` qualifier put back when the version lacks it).
+*/
+function osComponent(eco, binary, version, q, src) {
+	const upstream = q.get("upstream") ?? "";
+	const at = upstream.indexOf("@");
+	const sourceName = str(src?.name) ?? str(at >= 0 ? upstream.slice(0, at) : upstream);
+	const sourceVersion = str(src?.version) ?? (at >= 0 ? str(upstream.slice(at + 1)) : null);
+	const epoch = q.get("epoch");
+	let v = sourceVersion ?? version;
+	if (v && eco !== "Alpine" && epoch && /^[1-9]\d{0,8}$/.test(epoch) && !v.includes(":")) v = `${epoch}:${v}`;
+	const name = sourceName ?? binary;
+	const c = {
+		eco,
+		name,
+		version: v,
+		release: osRelease(eco, q.get("distro"))
+	};
+	if (name !== binary) c.binary = binary;
+	if (v === null) c.noVersion = "no-version";
+	return c;
+}
 /** A package URL (`pkg:type/namespace/name@version?qualifiers#subpath`) as a component; null when malformed. */
-function purlComponent(raw) {
+function purlComponent(raw, src = null) {
 	const full = raw.trim();
 	if (full.length > MAX_PURL || full.slice(0, 4).toLowerCase() !== "pkg:") return null;
 	let s = full.slice(4);
@@ -862,6 +1250,7 @@ function purlComponent(raw) {
 	const hash = s.indexOf("#");
 	if (hash >= 0) s = s.slice(0, hash);
 	const query = s.indexOf("?");
+	const qualifiers = query >= 0 ? s.slice(query + 1) : "";
 	if (query >= 0) s = s.slice(0, query);
 	const slash = s.indexOf("/");
 	if (slash <= 0) return null;
@@ -879,6 +1268,8 @@ function purlComponent(raw) {
 	if (parts.length === 0) return null;
 	const name = parts[parts.length - 1];
 	const ns = parts.slice(0, -1);
+	const os = osEcosystemOfPurl(type, ns[0] ?? null);
+	if (os) return osComponent(os, name, version, purlQualifiers(qualifiers), src);
 	const eco = ecosystemOfPurlType(type);
 	if (!eco) return {
 		eco: null,
@@ -904,11 +1295,11 @@ function purlComponent(raw) {
 	};
 }
 /** An SBOM entry: its package URL when there is one, otherwise "not checked" under its own name. */
-function sbomEntry(purl, name, version) {
+function sbomEntry(purl, name, version, src = null) {
 	const ver = str(version);
 	const p = str(purl);
 	if (p) {
-		const c = purlComponent(p);
+		const c = purlComponent(p, src);
 		if (c) {
 			if (c.version === null && c.eco && ver) return {
 				eco: c.eco,
@@ -931,7 +1322,24 @@ function sbomEntry(purl, name, version) {
 		skip: "no-purl"
 	};
 }
-function cyclonedxJson(doc) {
+/** Trivy's source package properties on a CycloneDX component (SrcName, SrcVersion, SrcRelease, SrcEpoch). */
+function trivySource(props) {
+	if (!Array.isArray(props)) return null;
+	const get = (k) => {
+		const p = props.find((x) => isObj(x) && x.name === `aquasecurity:trivy:${k}`);
+		return isObj(p) ? str(p.value) : null;
+	};
+	const name = get("SrcName");
+	const version = get("SrcVersion");
+	if (!name && !version) return null;
+	const release = get("SrcRelease");
+	const epoch = get("SrcEpoch");
+	return {
+		name,
+		version: version ? `${epoch && epoch !== "0" ? `${epoch}:` : ""}${version}${release ? `-${release}` : ""}` : null
+	};
+}
+function cyclonedxJson(doc, os) {
 	const out = [];
 	const meta = isObj(doc.metadata) ? doc.metadata : null;
 	const stack = [doc.components, meta && isObj(meta.component) ? [meta.component] : null];
@@ -942,16 +1350,33 @@ function cyclonedxJson(doc) {
 			if (!isObj(c)) continue;
 			const group = str(c.group);
 			const name = str(c.name);
-			out.push(sbomEntry(c.purl, group && name ? `${group}/${name}` : name, c.version));
+			if (str(c.type) === "operating-system") {
+				const eco = name ? osEcosystemOfName(name) : null;
+				if (eco && os) os.push({
+					eco,
+					release: osRelease(eco, str(c.version))
+				});
+				if (c.components) stack.push(c.components);
+				continue;
+			}
+			out.push(sbomEntry(c.purl, group && name ? `${group}/${name}` : name, c.version, trivySource(c.properties)));
 			if (c.components) stack.push(c.components);
 		}
 	}
 	return out;
 }
-function spdxJson(doc) {
+function spdxJson(doc, os) {
 	const out = [];
 	if (Array.isArray(doc.packages)) for (const p of doc.packages) {
 		if (!isObj(p)) continue;
+		if (str(p.primaryPackagePurpose) === "OPERATING-SYSTEM") {
+			const eco = osEcosystemOfName(str(p.name) ?? "");
+			if (eco && os) os.push({
+				eco,
+				release: osRelease(eco, str(p.versionInfo))
+			});
+			continue;
+		}
 		const ref = (Array.isArray(p.externalRefs) ? p.externalRefs : []).find((r) => isObj(r) && typeof r.referenceType === "string" && r.referenceType.toLowerCase() === "purl");
 		out.push(sbomEntry(isObj(ref) ? ref.referenceLocator : null, p.name, p.versionInfo));
 	}
@@ -1741,6 +2166,22 @@ function parseJson(text) {
 * ParseError when the format cannot be told or the file holds no packages. Names longer than
 * MAX_NAME are dropped (with a note); everything else is kept, including duplicates.
 */
+/**
+* Distro packages take their release from the package URL's `distro` qualifier, else from the
+* operating system the SBOM describes; one with neither is "not checked", never matched against a
+* guessed release.
+*/
+function osReleases(components, os) {
+	for (const c of components) {
+		if (!c.eco || !isOsEcosystem(c.eco) || c.skip || c.release) continue;
+		const found = os.find((o) => o.eco === c.eco && o.release)?.release ?? null;
+		if (found) c.release = found;
+		else {
+			c.skip = "os-release";
+			delete c.noVersion;
+		}
+	}
+}
 function parse(input, filename = "", forced = null) {
 	const text = input.charCodeAt(0) === 65279 ? input.slice(1) : input;
 	if (text.trim() === "") throw new ParseError("empty");
@@ -1760,11 +2201,13 @@ function parse(input, filename = "", forced = null) {
 	if (format === null) throw new ParseError("unknown");
 	const notes = [];
 	let components;
+	const sbomOs = [];
 	const fromJson = JSON_PARSERS.get(format);
 	if (fromJson) {
 		doc ??= parseJson(text);
-		components = fromJson(isObj(doc) ? doc : {});
+		components = fromJson(isObj(doc) ? doc : {}, sbomOs);
 	} else components = (TEXT_PARSERS.get(format) ?? gradleLock)(text, notes);
+	osReleases(components, sbomOs);
 	const kept = components.filter((c) => c.name !== "" && c.name.length <= 512);
 	if (kept.length < components.length) {
 		const n = components.length - kept.length;
@@ -1849,51 +2292,71 @@ function lowestFix(pkg) {
 }
 /** Group order for findings: Exploited first, possibly affected last; within a group by score, then CVE. */
 var compareFindings = (a, b) => RANK[b.group] - RANK[a.group] || b.row.s - a.row.s || a.row.id.localeCompare(b.row.id) || a.file.localeCompare(b.file) || a.pkg.name.localeCompare(b.pkg.name);
-/** Check `files` (relative to `cwd`) at evidence bar `knob`. Reads files; no network. */
+/** Read and parse `files` (relative to `cwd`). No network: the distro releases they name decide what to load next. */
+function readFiles(files, cwd) {
+	return files.map((path) => {
+		const abs = resolve(cwd, path);
+		let text;
+		try {
+			if (statSync(abs).size > 52428800) return {
+				path,
+				text: "",
+				parsed: null,
+				error: `larger than ${MAX_FILE_BYTES / 1024 / 1024} MB`
+			};
+			text = readFileSync(abs, "utf8");
+		} catch (e) {
+			return {
+				path,
+				text: "",
+				parsed: null,
+				error: `could not be read: ${e.message}`
+			};
+		}
+		try {
+			return {
+				path,
+				text,
+				parsed: parse(text, path),
+				error: null
+			};
+		} catch (e) {
+			return {
+				path,
+				text,
+				parsed: null,
+				error: e instanceof ParseError ? e.message : `could not be read: ${e.message}`
+			};
+		}
+	});
+}
+/**
+* Check `files` (paths relative to `cwd`, or files already read) at evidence bar `knob`. No network:
+* `os` says which distro releases `index` holds (loadOs in data.ts); without it distro packages are
+* not checked.
+*/
 function checkFiles(files, cwd, index, knob = 50, older = {
 	olderIds: /* @__PURE__ */ new Set(),
 	olderError: null
-}) {
+}, os = null) {
 	const reports = [];
 	const findings = [];
 	const notes = [];
 	let packages = 0;
 	let checked = 0;
-	for (const path of files) {
-		const abs = resolve(cwd, path);
-		let text;
-		try {
-			if (statSync(abs).size > 52428800) {
-				reports.push({
-					path,
-					format: null,
-					error: `larger than ${MAX_FILE_BYTES / 1024 / 1024} MB`,
-					result: null
-				});
-				continue;
-			}
-			text = readFileSync(abs, "utf8");
-		} catch (e) {
+	const read = files.length > 0 && typeof files[0] === "string" ? readFiles(files, cwd) : files;
+	for (const f of read) {
+		const { path, text } = f;
+		if (!f.parsed) {
 			reports.push({
 				path,
 				format: null,
-				error: `could not be read: ${e.message}`,
+				error: f.error,
 				result: null
 			});
 			continue;
 		}
-		let result;
-		try {
-			result = checkComponents(parse(text, path), index);
-		} catch (e) {
-			reports.push({
-				path,
-				format: null,
-				error: e instanceof ParseError ? e.message : `could not be read: ${e.message}`,
-				result: null
-			});
-			continue;
-		}
+		const result = checkComponents(f.parsed, index, os);
 		reports.push({
 			path,
 			format: result.format,
@@ -1909,12 +2372,13 @@ function checkFiles(files, cwd, index, knob = 50, older = {
 		const line = lineFinder(text);
 		for (const [group, hits] of groupByTier(result.cves, knob)) for (const hit of hits) for (const pkg of hit.packages) {
 			const g = group !== "possible" && pkg.unchecked !== null ? "possible" : group;
+			const named = pkg.binary ? pkg.binary.split(", ")[0] : pkg.name;
 			findings.push({
 				group: g,
 				row: hit.row,
 				pkg,
 				file: path,
-				line: line(pkg.name, pkg.version),
+				line: line(named, pkg.version),
 				fixedIn: lowestFix(pkg),
 				tracked: !older.olderIds.has(hit.row.id)
 			});
@@ -2246,10 +2710,10 @@ function footer(report) {
 	for (const f of report.files) if (f.error) out.push({ text: `${f.path}: ${f.error}` });
 	for (const e of report.ecosystemsDown) out.push({ text: `${e} packages were not checked: the advisory data could not be loaded in the last run.` });
 	const notChecked = report.packages - report.checked;
-	if (notChecked > 0) out.push({ text: `${plural(notChecked, "package")} not checked (outside the eight ecosystems, or no usable package URL).` });
+	if (notChecked > 0) out.push({ text: `${plural(notChecked, "package")} not checked (outside the covered ecosystems, a distro release its tracker no longer follows or the SBOM does not name, or no usable package URL).` });
 	for (const n of report.notes) out.push({ text: `${n.file}: ${n.text}` });
 	const c = report.coverage;
-	if (c.olderError === null) out.push({ text: `Covered: every CVE that one of ${c.advisories.toLocaleString("en-US")} OSV.dev advisories ties to a package version, ranked by exploitation evidence. Not covered: advisories without a CVE ID (malware reports among them), other ecosystems (deb, rpm, apk, containers) and bugs no advisory names yet.` });
+	if (c.olderError === null) out.push({ text: `Covered: every CVE that one of ${c.advisories.toLocaleString("en-US")} OSV.dev advisories ties to a package version, ranked by exploitation evidence, plus Debian, Ubuntu and Alpine packages against their distro's security tracker. Not covered: advisories without a CVE ID (malware reports among them), other ecosystems (rpm and other distros) and bugs no advisory names yet.` });
 	else out.push({ text: `Older CVEs were not checked (${c.olderError}): only CVEs published in the last 30 days, in CISA KEV, listed as exploited or woken up. Run a scanner such as osv-scanner for the rest.` });
 	return out;
 }
@@ -2275,6 +2739,109 @@ function fingerprint(f) {
 		f.pkg.version ?? "",
 		f.file
 	].join("\0")).digest("hex").slice(0, 32);
+}
+// shared/os-load.ts
+/**
+* Which v1/os/ release files a check needs, and how they join the package index: shared by the
+* Check page, the CLI and the MCP server, which each fetch the files their own way. Only the
+* releases the user's packages name are fetched, so a check without distro packages fetches nothing.
+*/
+/** A compact OS entry (OsAffect) as the PackageAffect the matcher reads: its advisory, and ">=0" back at the start of each range. */
+function expandAffect(entry, prefix) {
+	if (!Array.isArray(entry) || typeof entry[0] !== "string" || !Array.isArray(entry[1])) return null;
+	const [cve, ranges, advisory] = entry;
+	const out = [];
+	for (const r of ranges) {
+		if (!Array.isArray(r) || !r.every((e) => typeof e === "string")) return null;
+		out.push(r.length > 0 && r[0].startsWith(">=") ? [...r] : [">=0", ...r]);
+	}
+	return [
+		cve,
+		typeof advisory === "string" ? advisory : `${prefix}-${cve}`,
+		out
+	];
+}
+/** The distro releases a list of packages names (packages without a release, or skipped, need none). */
+function osNeeds(components) {
+	const out = /* @__PURE__ */ new Map();
+	for (const c of components) {
+		if (!c.eco || c.skip || !c.release || !isOsEcosystem(c.eco)) continue;
+		const eco = c.eco;
+		out.set(`${eco}/${c.release}`, {
+			eco,
+			release: c.release
+		});
+	}
+	return [...out.values()];
+}
+function osPlan(index, needs) {
+	const plan = {
+		files: /* @__PURE__ */ new Map(),
+		notFollowed: /* @__PURE__ */ new Set(),
+		failed: /* @__PURE__ */ new Set()
+	};
+	for (const n of needs) {
+		const tag = `${n.eco}/${n.release}`;
+		const source = index?.sources?.find((s) => s.ecosystem === n.eco);
+		if (!index || !source?.ok) {
+			plan.failed.add(tag);
+			continue;
+		}
+		const entry = index.releases.find((r) => r.ecosystem === n.eco && r.release === n.release);
+		if (!entry) continue;
+		const file = OS_RELEASE_RE.test(n.release) ? osFile(n.eco, n.release) : null;
+		if (!entry.followed || entry.file !== file || file === null) plan.notFollowed.add(tag);
+		else plan.files.set(tag, file);
+	}
+	return plan;
+}
+/**
+* The package index with distro release files merged in: their packages, their source status (so
+* the ecosystem counts as available) and the rows of CVEs the index does not have yet. `noPage`:
+* the CVEs added that have no CVE page (no detail shard), which link to cve.org.
+*/
+function mergeOsFiles(base, files) {
+	if (files.length === 0) return {
+		file: base,
+		noPage: /* @__PURE__ */ new Set()
+	};
+	const have = new Set(rowsFromTable(base.cves).map((r) => r.id));
+	const packages = { ...base.packages };
+	const sources = [...base.sources];
+	const rows = [...base.cves.rows];
+	const noPage = /* @__PURE__ */ new Set();
+	for (const f of files) {
+		const eco = f.ecosystem;
+		const merged = new Map(Object.entries(packages[eco] ?? {}));
+		for (const [key, list] of Object.entries(f.packages ?? {})) {
+			if (!Array.isArray(list)) continue;
+			merged.set(key, list.map((e) => expandAffect(e, f.prefix)).filter((e) => e !== null));
+		}
+		packages[eco] = Object.fromEntries(merged);
+		for (const s of f.sources) if (!sources.some((x) => x.ecosystem === s.ecosystem)) sources.push(s);
+		const tracked = new Set(f.tracked);
+		const order = base.cves.cols.map((c) => f.cves.cols.indexOf(c));
+		const idCol = f.cves.cols.indexOf("id");
+		for (const r of f.cves.rows) {
+			const id = r[idCol];
+			if (have.has(id)) continue;
+			have.add(id);
+			rows.push(order.map((j) => j < 0 ? null : r[j]));
+			if (!tracked.has(id)) noPage.add(id);
+		}
+	}
+	return {
+		file: {
+			...base,
+			packages,
+			sources,
+			cves: {
+				cols: base.cves.cols,
+				rows
+			}
+		},
+		noPage
+	};
 }
 // shared/mcp.ts
 /**
@@ -2328,6 +2895,8 @@ var MCP_DATA_BASES = [`${RAW_DATA_URL}/v1/`, `${BRAND.siteUrl}/data/v1/`];
 */
 var PACKAGES_FILE = "packages.json";
 var OLDER_FILE = "packages-older.json";
+/** v1/os/index.json, beside packages.json: which Debian, Ubuntu and Alpine releases have a file. */
+var OS_INDEX_FILE = "os/index.json";
 var TIMEOUT_MS = 2e4;
 /** packages.json is under 1 MB today; anything past this is not ours. */
 var MAX_BYTES = 67108864;
@@ -2459,6 +3028,72 @@ async function loadPackages(data, fetchImpl = fetch, timeoutMs = TIMEOUT_MS) {
 		}
 	}
 	throw new DataError(`Could not load ${PACKAGES_FILE} (${reasons.join("; ")})`, reasons);
+}
+/** A JSON document from a URL or a local path, under the same caps as packages.json. */
+async function readJson(where, fetchImpl, timeoutMs) {
+	const bytes = /^https?:\/\//i.test(where) ? await fetchCapped(where, fetchImpl, timeoutMs) : (() => {
+		if (statSync(where).size > 67108864) throw new DataError(`${where} is larger than ${MAX_BYTES} bytes`);
+		return readFileSync(where);
+	})();
+	const raw = bytes[0] === 31 && bytes[1] === 139 ? gunzipSync(bytes, { maxOutputLength: MAX_BYTES }) : bytes;
+	return JSON.parse(new TextDecoder().decode(raw));
+}
+/** A file under v1/ next to where packages.json came from (a URL or a local path). */
+function besides(from, rel) {
+	return /^https?:\/\//i.test(from) ? from.replace(/packages\.json(\?.*)?$/, rel) : join(dirname(from), rel);
+}
+/**
+* The v1/os/ files of the distro releases `needs` names, read from where packages.json came from,
+* and merged into `file`. Never throws: a missing index or file makes its releases "not checked".
+*/
+async function loadOs(loaded, needs, fetchImpl = fetch, timeoutMs = TIMEOUT_MS) {
+	const empty = {
+		loaded: /* @__PURE__ */ new Set(),
+		notFollowed: /* @__PURE__ */ new Set(),
+		failed: /* @__PURE__ */ new Set()
+	};
+	if (needs.length === 0) return {
+		file: loaded.file,
+		coverage: empty,
+		noPage: /* @__PURE__ */ new Set(),
+		errors: []
+	};
+	const errors = [];
+	let index = null;
+	try {
+		const doc = await readJson(besides(loaded.from, OS_INDEX_FILE), fetchImpl, timeoutMs);
+		if (doc?.schema_version !== 1 || !Array.isArray(doc.releases) || !Array.isArray(doc.sources)) throw new DataError("not an os/index.json this tool can read");
+		index = doc;
+	} catch (e) {
+		errors.push(`${OS_INDEX_FILE}: ${e.message}`);
+	}
+	const plan = osPlan(index, needs);
+	const coverage = {
+		loaded: /* @__PURE__ */ new Set(),
+		notFollowed: plan.notFollowed,
+		failed: new Set(plan.failed)
+	};
+	for (const n of needs) if (!index) coverage.failed.add(osTag(n.eco, n.release));
+	const files = [];
+	await Promise.all([...plan.files].map(async ([tag, rel]) => {
+		try {
+			const doc = checkPackagesFile(await readJson(besides(loaded.from, rel), fetchImpl, timeoutMs));
+			if (typeof doc === "string") throw new DataError(doc);
+			files.push(doc);
+			coverage.loaded.add(tag);
+		} catch (e) {
+			coverage.failed.add(tag);
+			errors.push(`${rel}: ${e.message}`);
+		}
+	}));
+	files.sort((a, b) => a.ecosystem + a.release < b.ecosystem + b.release ? -1 : 1);
+	const merged = mergeOsFiles(loaded.file, files);
+	return {
+		file: merged.file,
+		coverage,
+		noPage: merged.noPage,
+		errors
+	};
 }
 // site/src/check/files.ts
 /**
@@ -2592,7 +3227,17 @@ async function run(o, io) {
 			report: null
 		};
 	}
-	const report = checkFiles(found.files, o.cwd, loaded.file, o.knob, loaded);
+	const read = readFiles(found.files, o.cwd);
+	const os = await loadOs(loaded, osNeeds(read.flatMap((f) => f.parsed?.components ?? [])), io.fetch);
+	const older = {
+		olderIds: /* @__PURE__ */ new Set([...loaded.olderIds, ...os.noPage]),
+		olderError: loaded.olderError
+	};
+	const report = checkFiles(read, o.cwd, os.file, o.knob, older, os.coverage);
+	for (const e of os.errors) report.notes.push({
+		file: "data",
+		text: `Distro data: ${e}`
+	});
 	for (const f of found.skipped) report.notes.push({
 		file: f,
 		text: "Left out: go.mod in the same folder lists the versions the build selects."

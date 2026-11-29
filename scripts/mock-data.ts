@@ -32,6 +32,7 @@ import {
   type KevInfo,
   type BacktestItem,
   type Meta,
+  type OsEcosystem,
   type PackageEcosystem,
   type ReceiptFlag,
   type ReceiptItem,
@@ -72,6 +73,7 @@ import { BACKTEST_COMMAND, SIGNALS } from '../pipeline/src/backtest';
 import { scoreMethods } from '../pipeline/src/receipts';
 import { serializeState, STATE_PATH } from '../pipeline/src/state';
 import { buildPackagesFile, olderPackagesScope, slimRow } from '../pipeline/src/packages';
+import { buildOsFiles } from '../pipeline/src/os';
 import { emptyOsvData, osvStatus, type OsvLite } from '../pipeline/src/sources/osv';
 import { PATHS } from '../pipeline/src/emit/json';
 import { eventsFeed } from '../pipeline/src/emit/atom';
@@ -1986,7 +1988,7 @@ const MOCK_OLDER: readonly (readonly [PackageEcosystem, string, string[][], Part
   ['RubyGems', 'nokogiri', [['>=0', '<1.16.5']], { s: 12, tier: 'quiet', v: 'sparklemotion', p: 'nokogiri', t: 'Nokogiri updates packaged libxml2 for a use-after-free' }],
 ];
 
-const ADVISORY_PREFIX: Record<PackageEcosystem, string> = { npm: 'GHSA', PyPI: 'PYSEC', Maven: 'GHSA', Go: 'GO', 'crates.io': 'RUSTSEC', RubyGems: 'GHSA', Packagist: 'DRUPAL-CORE', NuGet: 'GHSA' };
+const ADVISORY_PREFIX: Record<PackageEcosystem, string> = { npm: 'GHSA', PyPI: 'PYSEC', Maven: 'GHSA', Go: 'GO', 'crates.io': 'RUSTSEC', RubyGems: 'GHSA', Packagist: 'DRUPAL-CORE', NuGet: 'GHSA', Debian: 'DEBIAN-CVE', Ubuntu: 'UBUNTU-CVE', Alpine: 'ALPINE-CVE' };
 const GHSA_CHARS = '23456789cfghjmpqrvwx';
 
 /** A stable advisory ID from a seed, without touching the PRNG (every other mock value stays put). */
@@ -2034,9 +2036,48 @@ function mockPackages(window: readonly Row[], older: readonly Row[], rows: Reado
     list.push([mockAdvisory(eco === 'PyPI' ? 'PYSEC' : 'GHSA', `older/${eco}/${name}`), iso(NOW - (i + 3) * DAY), [id], [[name, ranges]]]);
     list.sort((a, b) => (a[0] < b[0] ? -1 : 1));
   });
+  // Distro releases (v1/os/): Debian 12, Ubuntu 22.04 and Alpine 3.20, each with a tracked CVE, one
+  // of the older ones and an old Quiet CVE of their own; Debian 11 has only old CVEs, so it is not followed.
+  const osRows = new Map(rows);
+  const osOld = (i: number, s: number) => {
+    const id = `CVE-2023-${String(991001 + i)}`;
+    const base = rows.get(older[0].id)!;
+    osRows.set(id, { ...base, id, pub: iso(Date.parse('2023-02-01T12:00:00Z') + i * 20 * DAY), cna: 'mitre', v: 'gnu', p: 'glibc', t: `Old glibc issue ${i}`, s, tier: s >= 25 ? 'watch' : 'quiet', x: 0, w: 0, k: 0, ai: 0, kd: null, b: null, c: [], r: [] });
+    return id;
+  };
+  const oldIds = [osOld(0, 14), osOld(1, 31), osOld(2, 9)];
+  const fetchedOs = iso(NOW - HOUR);
+  const MOCK_OS: readonly (readonly [OsEcosystem, string, string[][], string[]])[] = [
+    ['Debian', '12/openssl', [['>=0', '<3.0.15-1~deb12u1']], [pool[0].id, pool[4].id]],
+    ['Debian', '12/glibc', [['>=0', '<2.36-9+deb12u7']], [pool[8].id, oldIds[0], oldIds[1]]],
+    ['Debian', '12/curl', [['>=0']], [pool[12].id]],
+    ['Debian', '11/glibc', [['>=0', '<2.31-13+deb11u3']], [oldIds[2]]],
+    ['Ubuntu', '22.04/openssl', [['>=0', '<3.0.2-0ubuntu1.18']], [pool[0].id]],
+    ['Ubuntu', '22.04/curl', [['>=0', '<7.81.0-1ubuntu1.20']], [pool[5].id, oldIds[1]]],
+    ['Alpine', 'v3.20/busybox', [['>=0', '<1.36.1-r29']], [pool[1].id, oldIds[0]]],
+    ['Alpine', 'v3.20/openssl', [['>=0', '<3.3.2-r1']], [pool[0].id]],
+  ];
+  for (const eco of ['Debian', 'Ubuntu', 'Alpine'] as const) {
+    const list: OsvLite[] = [];
+    MOCK_OS.forEach(([e, key, ranges, cves], i) => {
+      if (e !== eco) return;
+      for (const cve of cves) list.push([`${ADVISORY_PREFIX[eco]}-${cve.slice(4)}`, iso(NOW - (i + 2) * HOUR), [cve], [[key, ranges]]]);
+    });
+    // One record per CVE, every release it names (as the trackers publish them).
+    const merged = new Map<string, OsvLite>();
+    for (const r of list) {
+      const cur = merged.get(r[0]);
+      if (cur) cur[3].push(...r[3]);
+      else merged.set(r[0], [r[0], r[1], r[2], [...r[3]]]);
+    }
+    const recs = [...merged.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    osv.mirror.ecosystems[eco] = { full_sync_at: iso(NOW - 2 * DAY), zip_etag: null, cursor: iso(NOW - HOUR), fetched_at: fetchedOs, records: recs };
+    osv.statuses[eco] = { ok: true, stale: false, fetched_at: fetchedOs, modified: iso(NOW - HOUR), advisories: recs.length + 900, error: null };
+  }
   return {
     file: buildPackagesFile(osv, rows, GENERATED_AT, WINDOW_DAYS),
     older: buildPackagesFile(osv, olderRows, GENERATED_AT, WINDOW_DAYS, olderPackagesScope(WINDOW_DAYS)),
+    os: buildOsFiles(osv, osRows, new Set(rows.keys()), GENERATED_AT, NOW),
     status: osvStatus(osv.statuses),
   };
 }
@@ -2161,6 +2202,8 @@ function main(): void {
   writeFileSync(join(tmp, STATE_PATH), serializeState(new Date(NOW), []));
   writeJson(tmp, PATHS.packages, packages.file);
   writeJson(tmp, PATHS.packagesOlder, packages.older);
+  writeJson(tmp, PATHS.osIndex, packages.os.index);
+  for (const [file, doc] of packages.os.releases) writeJson(tmp, PATHS.osRelease(file), doc);
 
   const shards = Array.from({ length: SHARD_COUNT }, () => ({}) as Record<string, CveDetail>);
   for (const s of [...window, ...older]) shards[parseInt(shardOf(s.d.id), 16)][s.d.id] = toDetail(s);

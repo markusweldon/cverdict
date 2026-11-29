@@ -224,12 +224,12 @@ function footer(report: Report): { text: string }[] {
   for (const f of report.files) if (f.error) out.push({ text: `${f.path}: ${f.error}` });
   for (const e of report.ecosystemsDown) out.push({ text: `${e} packages were not checked: the advisory data could not be loaded in the last run.` });
   const notChecked = report.packages - report.checked;
-  if (notChecked > 0) out.push({ text: `${plural(notChecked, 'package')} not checked (outside the eight ecosystems, or no usable package URL).` });
+  if (notChecked > 0) out.push({ text: `${plural(notChecked, 'package')} not checked (outside the covered ecosystems, a distro release its tracker no longer follows or the SBOM does not name, or no usable package URL).` });
   for (const n of report.notes) out.push({ text: `${n.file}: ${n.text}` });
   const c = report.coverage;
   if (c.olderError === null) {
     out.push({
-      text: `Covered: every CVE that one of ${c.advisories.toLocaleString('en-US')} OSV.dev advisories ties to a package version, ranked by exploitation evidence. Not covered: advisories without a CVE ID (malware reports among them), other ecosystems (deb, rpm, apk, containers) and bugs no advisory names yet.`,
+      text: `Covered: every CVE that one of ${c.advisories.toLocaleString('en-US')} OSV.dev advisories ties to a package version, ranked by exploitation evidence, plus Debian, Ubuntu and Alpine packages against their distro's security tracker. Not covered: advisories without a CVE ID (malware reports among them), other ecosystems (rpm and other distros) and bugs no advisory names yet.`,
     });
   } else {
     out.push({ text: `Older CVEs were not checked (${c.olderError}): only CVEs published in the last 30 days, in CISA KEV, listed as exploited or woken up. Run a scanner such as osv-scanner for the rest.` });

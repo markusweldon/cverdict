@@ -185,6 +185,14 @@ these files stays under its own terms:
   RustSec Advisory Database (CC0-1.0) and Drupal security advisories (MIT, Copyright (c) 2025
   Ackama; the full notice is in the file's \`attribution\` and in ATTRIBUTIONS.md). Only advisory
   IDs, package names and version ranges are kept.
+- **Distro security trackers** in \`v1/os/\`, through [OSV.dev](https://osv.dev): the files of
+  Ubuntu releases (\`v1/os/ubuntu-*.json\`, from the Ubuntu CVE Tracker, © Canonical Ltd.) and of
+  Alpine releases (\`v1/os/alpine-*.json\`, from the Alpine SecDB) are under
+  [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/): share-alike, so copies and
+  adaptations of those files carry the same licence. Debian states no licence for its Security
+  Tracker data (\`v1/os/debian-*.json\`); only facts are kept (package names, version ranges, CVE
+  IDs), and the data is removed if Debian asks. Changes: reduced to package names, version ranges
+  and CVE IDs.
 
 Full notices and license texts:
 [ATTRIBUTIONS.md](https://github.com/${repo}/blob/HEAD/ATTRIBUTIONS.md).
@@ -202,6 +210,10 @@ EOF
   # taken from the file itself, whose attribution validate.ts checks against shared/packages.ts.
   if [[ -f $src/v1/packages.json ]]; then
     jq -r '.attribution[] | select(.notice != null) | "\n### \(.name) (\(.license))\n\n```text\n\(.notice)\n```"' "$src/v1/packages.json"
+  fi
+  # And with copies of v1/os/ (the Ubuntu and Alpine CC-BY-SA-4.0 notices), from its index.
+  if [[ -f $src/v1/os/index.json ]]; then
+    jq -r '.attribution[] | select(.notice != null) | "\n### \(.name) (\(.license))\n\n```text\n\(.notice)\n```"' "$src/v1/os/index.json"
   fi
 }
 

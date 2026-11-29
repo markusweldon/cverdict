@@ -245,15 +245,17 @@ export const OSV: OsvConfig = {
   /** Record downloads in flight, across all ecosystems. */
   concurrency: 8,
   /** The whole OSV step, all ecosystems; past it every ecosystem keeps its cached copy. */
-  budgetMs: 5 * 60_000,
+  budgetMs: 10 * 60_000,
   /** This many 404s for changed records in one run look like an upstream fault: nothing is removed. */
   max404: 20,
   limits: {
-    zipBytes: 1024 * 1024 * 1024,
-    zipTimeoutMs: 240_000,
+    /** Ubuntu's all.zip is about 850 MB (every listed version of every release). */
+    zipBytes: 2 * 1024 * 1024 * 1024,
+    zipTimeoutMs: 480_000,
     /** Retries of an all.zip download (one). */
     zipRetryDelaysMs: [5_000],
-    recordBytes: 1024 * 1024,
+    /** The largest Ubuntu tracker record was 1.9 MB on 2026-11-28. */
+    recordBytes: 4 * 1024 * 1024,
   },
   /** Per affected package of one advisory. */
   maxExtraVersions: 1_000,
@@ -304,7 +306,7 @@ export const SANITY: SanityLimits = {
   euvdDumpRows: 1_000,
   circlKevEntries: 15,
   siberkapanEntries: 5,
-  osvRecords: { npm: 3_000, PyPI: 6_500, Maven: 3_500, Go: 4_000, 'crates.io': 800, RubyGems: 500, Packagist: 3_000, NuGet: 500 },
+  osvRecords: { npm: 3_000, PyPI: 6_500, Maven: 3_500, Go: 4_000, 'crates.io': 800, RubyGems: 500, Packagist: 3_000, NuGet: 500, Debian: 30_000, Ubuntu: 30_000, Alpine: 5_000 },
   osvMinRatioOfCached: 0.9,
 };
 
@@ -334,6 +336,8 @@ export const BUDGETS = {
      * packages.json). Read by the CLI, the MCP server and the Check page. Measure after the first run.
      */
     'v1/packages-older.json': 4 * 1024 * 1024,
+    /** Releases and source status only (os.ts). */
+    'v1/os/index.json': 16 * 1024,
     /**
      * Internal carry-forward state (state.ts), read only by the pipeline: woke tracking (~25 KB)
      * plus the Receipts forward log. With times in minutes the log costs about 2.5 bytes gzip per
@@ -348,5 +352,11 @@ export const BUDGETS = {
   },
   /** Each `v1/cve/<xx>.json` shard. */
   shardGzipBytes: 80 * 1024,
-  maxFiles: 300,
+  /**
+   * Each `v1/os/<distro>-<release>.json` (os.ts). Measured on the 2026-11-28 OSV dumps: 0.43 to
+   * 0.44 MB for a Debian release, 0.10 to 0.32 MB for Ubuntu and about 0.1 MB for Alpine.
+   */
+  osReleaseGzipBytes: 2 * 1024 * 1024,
+  /** 256 shards, about 20 files and up to about 20 distro releases. */
+  maxFiles: 340,
 } as const;
