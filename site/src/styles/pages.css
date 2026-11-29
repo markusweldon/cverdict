@@ -5066,11 +5066,19 @@ circle.dc__kev {
   .tour__band.is-armed.is-in .tour__ptbar::after { animation: none; }
 }
 
-/* MCP: a first question, and what the kev_due tool returns for it with today's data. */
+/* MCP: an example question, and what get_verdict answers for it with today's data. */
 .tour__chat {
   display: grid;
   gap: 6px;
+  margin: 0;
   font-size: 12.5px;
+}
+
+.tour__chatlabel {
+  color: var(--faint);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .tour__bubble {

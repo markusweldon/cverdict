@@ -9,6 +9,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { BRAND, REPO_URL } from '../../../shared/brand';
+import { VERDICT } from '../../../shared/mcp';
 import { type BatchesFile, type KevEntry, KNOB_DEFAULT, type StatsFile, type Tier } from '../../../shared/contract';
 import { CHIPS } from '../../../shared/model';
 import { CLI_LINE } from '../check/ci';
@@ -29,7 +30,7 @@ import { McpInstall } from './McpInstall';
 import { Picker } from './Picker';
 import { Snippet } from './Snippet';
 import { Spark } from './Spark';
-import { TierBar, TierIcon } from './Tier';
+import { TierBar, TierIcon, TierPill } from './Tier';
 import { IconArrowRight, IconClock, IconCopy, IconCode, IconFilter, IconLayers, IconLock, IconRefresh, IconRss, IconSearch, IconShield, IconSparkle } from './icons';
 
 /** A number that counts up from zero once its group is on screen. */
@@ -505,36 +506,30 @@ function MethodCard({ on }: { on: boolean }) {
 }
 
 function AgentsCard({ kev }: { kev: readonly KevEntry[] | null }) {
-  const now = useNow(60_000);
-  // What the kev_due tool would return right now (its default: the next 7 days, soonest first).
-  const due = kev ? upcomingKev(kev, now).filter((e) => kevDeadline(e.due_date) >= now && kevDeadline(e.due_date) - now <= 7 * DAY_MS) : [];
+  // An example with today's data: the newest CISA KEV addition we have a score for, as get_verdict answers it.
+  const pick = kev ? [...kev].filter((e) => e.score !== null).sort((a, b) => b.date_added.localeCompare(a.date_added) || a.id.localeCompare(b.id))[0] : undefined;
   return (
     <Card kind="agents" i={0} icon={<IconCode size={13} />} kicker="MCP · for AI agents" wide>
       <h4 class="tour__title">Verdicts in your agent, one command</h4>
       <p class="tour__text">A read-only MCP server: verdicts, KEV due dates and your dependencies, from the same open data.</p>
       <McpInstall />
-      <div class="tour__chat">
-        <p class="tour__bubble tour__bubble--you">Which KEV deadlines are due this week?</p>
-        {due.length > 0 && (
+      {pick && (
+        <figure class="tour__chat" aria-label="Example: asking your agent about a CVE">
+          <figcaption class="tour__chatlabel mono">Example · then ask your agent</figcaption>
+          <p class="tour__bubble tour__bubble--you">
+            Should I patch <span class="mono">{pick.id}</span>?
+          </p>
           <div class="tour__bubble tour__bubble--tool">
-            <p class="tour__tool mono">kev_due · today’s data</p>
+            <p class="tour__tool mono">get_verdict · today’s data</p>
             <p>
-              {fmtInt(due.length)} in the next 7 days, soonest first:
+              <TierPill tier="exploited" size="sm" /> <span class="mono">score {pick.score}</span> <span class="muted">· {vendorProduct(pick.vendor, pick.product)}</span>
             </p>
-            <ul class="tour__list">
-              {due.slice(0, 2).map((e) => (
-                <li key={e.id}>
-                  <a href={cveHref(e.id)} class="mono">
-                    {e.id}
-                  </a>
-                  <span class="muted">{vendorProduct(e.vendor, e.product)}</span>
-                  <span class="tour__due mono">{fmtDate(e.due_date)}</span>
-                </li>
-              ))}
-            </ul>
+            <p>
+              {VERDICT.exploited} In CISA KEV since {fmtDate(pick.date_added)}, federal deadline {fmtDate(pick.due_date)}.
+            </p>
           </div>
-        )}
-      </div>
+        </figure>
+      )}
       <More to="mcp" label="Other clients" />
     </Card>
   );
