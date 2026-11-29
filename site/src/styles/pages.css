@@ -4890,15 +4890,22 @@ circle.dc__kev {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   grid-template-areas:
-    'main flow'
-    'more flow';
-  align-items: center;
+    'main side'
+    'more side';
+  grid-template-rows: auto 1fr;
+  align-items: start;
   gap: 8px 28px;
 }
 
 .tour__checkmain { grid-area: main; }
-.tour__checkgrid > .flow { grid-area: flow; }
-.tour__checkmore { grid-area: more; }
+.tour__checkside {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.tour__checkmore { grid-area: more; align-self: end; }
 
 .tour__checkmain {
   display: flex;
@@ -4926,7 +4933,8 @@ circle.dc__kev {
   /* Stacked, the link to the Check page comes last, under the diagram. */
   .tour__checkgrid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'main' 'flow' 'more';
+    grid-template-areas: 'main' 'side' 'more';
+    grid-template-rows: auto;
     gap: 18px;
   }
 }

@@ -124,6 +124,12 @@ const CHECK_TEXT: Record<CheckWay, string> = {
   ci: 'Check on every push, pull request and day, private repos too. The GitHub Action fails the build when a dependency is Exploited.',
 };
 
+const CHECK_TRUST: Record<CheckWay, string> = {
+  repo: 'We never see your code: the repo name goes to GitHub, and the match runs in your browser.',
+  file: 'We never see your file: it is read and matched in your browser.',
+  ci: 'Runs in your own runner: no token, no app, nothing sent to us.',
+};
+
 function CheckRepo() {
   const [value, setValue] = useState('');
   const [bad, setBad] = useState(false);
@@ -169,9 +175,6 @@ function CheckRepo() {
         </button>
         <span class="muted">an intentionally vulnerable app</span>
       </p>
-      <p class="tour__trust">
-        <IconLock size={12} /> We never see your code: the repo name goes to GitHub, and the match runs in your browser.
-      </p>
       {bad && (
         <p class="tour__err" id="tour-repo-err" role="alert">
           That is not a GitHub repository. Try owner/repo, for example OWASP/NodeGoat.
@@ -214,9 +217,6 @@ function CheckFile() {
           Choose a file
         </label>
       </div>
-      <p class="tour__trust">
-        <IconLock size={12} /> We never see your file: it is read and matched in your browser.
-      </p>
     </>
   );
 }
@@ -228,9 +228,6 @@ function CheckCi() {
       <button type="button" class="btn btn--primary tour__cta" onClick={() => navigate(`${href('check')}#ci`)}>
         Add the GitHub Action
       </button>
-      <p class="tour__trust">
-        <IconLock size={12} /> Runs in your own runner: no token, no app, nothing sent to us.
-      </p>
     </>
   );
 }
@@ -247,6 +244,13 @@ function CheckCard() {
           {way === 'repo' && <CheckRepo />}
           {way === 'file' && <CheckFile />}
           {way === 'ci' && <CheckCi />}
+        </div>
+        {/* Beside the controls: how the data moves for the chosen tab, and the promise that goes with it. */}
+        <div class="tour__checkside">
+          <CheckFlow mode={way} compact />
+          <p class="tour__trust">
+            <IconLock size={12} /> {CHECK_TRUST[way]}
+          </p>
           <p class="tour__proof">
             {way === 'ci' ? (
               <>
@@ -257,8 +261,6 @@ function CheckCard() {
             )}
           </p>
         </div>
-        {/* The same diagram as the Check page, for the chosen tab. */}
-        <CheckFlow mode={way} compact />
         <div class="tour__checkmore">
           <More to="check" label="How it works" />
         </div>
