@@ -126,3 +126,41 @@ describe('npm-publish.sh', () => {
     expect(dryAgain.stdout).toContain('cverdict-check@1.2.3 is already on npm');
   });
 });
+
+describe('check-commit.sh (backfill)', () => {
+  // A real repository: main has 0.1.0 then 0.2.0 of cli/; a side branch is not on main.
+  function repo() {
+    const g = (...a: string[]) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: dir, encoding: 'utf8' }).stdout.trim();
+    mkdirSync(join(dir, 'cli'), { recursive: true });
+    g('init', '-q', '-b', 'main');
+    const commit = (v: string) => {
+      writeFileSync(join(dir, 'cli', 'package.json'), JSON.stringify({ version: v }));
+      g('add', '-A');
+      g('commit', '-q', '-m', v);
+      return g('rev-parse', 'HEAD');
+    };
+    const first = commit('0.1.0');
+    const second = commit('0.2.0');
+    g('update-ref', 'refs/remotes/origin/main', second);
+    g('checkout', '-q', '-b', 'side', first);
+    writeFileSync(join(dir, 'side.txt'), 'not on main');
+    const side = commit('0.1.0');
+    return { first, second, side };
+  }
+  const real = (args: string[]) => {
+    const r = spawnSync('bash', [join(SCRIPTS, 'check-commit.sh'), ...args], { cwd: dir, encoding: 'utf8' });
+    return { code: r.status, stdout: r.stdout.trim(), stderr: r.stderr };
+  };
+
+  it('gives the full SHA of a commit on main with the tag version', () => {
+    const { first } = repo();
+    expect(real([first.slice(0, 7), 'check-v0.1.0', 'cli'])).toMatchObject({ code: 0, stdout: first });
+  });
+
+  it('refuses a commit with another version, one not on main, and one that does not exist', () => {
+    const { second, side } = repo();
+    expect(real([second, 'check-v0.1.0', 'cli']).stderr).toContain('is version 0.2.0, not 0.1.0');
+    expect(real([side, 'check-v0.1.0', 'cli']).stderr).toContain('is not on main');
+    expect(real(['deadbeef', 'check-v0.1.0', 'cli']).code).toBe(1);
+  });
+});
