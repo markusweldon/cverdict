@@ -18,6 +18,11 @@ on:
       - 'cli/package.json'
       - '.github/workflows/release-check.yml'
   workflow_dispatch:
+    inputs:
+      commit:
+        description: A commit on main to tag instead of this run's, for a version published before it had a tag
+        required: false
+        type: string
   # A PR that changes the version, this workflow or the release scripts runs everything up to
   # publishing as a dry run (job "Dry run"): nothing is published or tagged.
   pull_request:
@@ -208,11 +213,19 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0 # a backfill checks its commit against main's history
 
       - env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.decide.outputs.tag }}
-        run: bash scripts/release/tag.sh "$TAG" "$GITHUB_SHA"
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          sha=$GITHUB_SHA
+          if [ -n "$COMMIT" ]; then
+            sha=$(bash scripts/release/check-commit.sh "$COMMIT" "$TAG" cli)
+            echo "Backfill: tagging $sha, where this version was published from"
+          fi
+          bash scripts/release/tag.sh "$TAG" "$sha"
 
   # The GitHub release for this tag, once the package is on npm.
   github-release:
