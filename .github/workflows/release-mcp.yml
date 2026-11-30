@@ -23,19 +23,27 @@ on:
       - 'mcp/package.json'
       - '.github/workflows/release-mcp.yml'
   workflow_dispatch:
+  # A PR that changes the version, this workflow or the release scripts runs everything up to
+  # publishing as a dry run (job "Dry run"): nothing is published or tagged.
+  pull_request:
+    paths:
+      - 'mcp/package.json'
+      - '.github/workflows/release-mcp.yml'
+      - 'scripts/release/**'
 
 concurrency:
-  group: release-mcp
+  # Dry runs never queue behind (or hold up) a real release.
+  group: release-mcp-${{ github.event_name == 'pull_request' && github.ref || 'release' }}
   cancel-in-progress: false
 
 permissions: {}
 
 jobs:
   # The version in mcp/package.json names the tag (mcp-v<version>). It is released only when
-  # that tag does not exist yet, and only from main.
+  # that tag does not exist yet, and only from main (a PR gets a dry run).
   decide:
     name: New version?
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -49,21 +57,12 @@ jobs:
           persist-credentials: false
 
       - id: v
-        run: |
-          tag="mcp-v$(jq -r .version mcp/package.json)"
-          echo "tag=$tag" >>"$GITHUB_OUTPUT"
-          code=0
-          git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null || code=$?
-          case $code in
-            0) echo "::notice::$tag already exists: nothing to release"; echo "release=false" >>"$GITHUB_OUTPUT" ;;
-            2) echo "Releasing $tag"; echo "release=true" >>"$GITHUB_OUTPUT" ;;
-            *) echo "::error::could not list the tags (git exit $code)"; exit 1 ;;
-          esac
+        run: bash scripts/release/decide.sh mcp mcp
 
   build:
     name: Check and pack
     needs: decide
-    if: needs.decide.outputs.release == 'true'
+    if: needs.decide.outputs.release == 'true' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -112,14 +111,81 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  publish:
-    name: Publish to npm
-    needs: build
+  # On a PR: the same scripts as a release, against the real npm and GitHub, with nothing written.
+  dry-run:
+    name: Dry run (nothing is published)
+    needs: [decide, build]
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: mcp-package
+          path: pkg
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - run: npm install -g npm@11.21.1
+
+      - name: npm
+        env:
+          TARBALL: ${{ needs.build.outputs.tarball }}
+        run: bash scripts/release/npm-publish.sh "pkg/$TARBALL" --dry-run
+
+      - name: MCP Registry
+        run: bash scripts/release/mcp-listed.sh
+
+      - name: Tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.decide.outputs.tag }}
+        run: |
+          bash scripts/release/tag.sh "$TAG" "$GITHUB_SHA" --dry-run
+          # The path a new version takes, whatever this PR's version: a tag that does not exist
+          # must read as missing (exit 3), not as a tag on another commit.
+          code=0
+          bash scripts/release/tag-sha.sh "$TAG-dry-run-probe" >/dev/null || code=$?
+          if [ "$code" != 3 ]; then
+            echo "::error::a missing tag did not read as missing (tag-sha.sh exit $code)"
+            exit 1
+          fi
+
+      - name: What merging does
+        env:
+          TAG: ${{ needs.decide.outputs.tag }}
+          RELEASE: ${{ needs.decide.outputs.release }}
+        run: |
+          if [ "$RELEASE" = true ]; then
+            echo "Merging this to main releases $TAG." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Merging this to main releases nothing: $TAG already exists." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+  publish:
+    name: Publish to npm
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
       id-token: write # npm trusted publishing and provenance
     steps:
+      # Only for scripts/release; no dependency is installed or run here.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
       - uses: actions/download-artifact@v8
         with:
           name: mcp-package
@@ -136,15 +202,7 @@ jobs:
       - name: Publish
         env:
           TARBALL: ${{ needs.build.outputs.tarball }}
-        # ./ makes npm read a file: "pkg/<name>.tgz" alone looks like a GitHub user/repo to it.
-        # A version already on npm (a re-run) publishes nothing.
-        run: |
-          spec=$(tar -xzOf "./pkg/$TARBALL" package/package.json | jq -r '"\(.name)@\(.version)"')
-          if [ -n "$(npm view "$spec" version 2>/dev/null)" ]; then
-            echo "::notice::$spec is already on npm: nothing to publish"
-            exit 0
-          fi
-          npm publish "./pkg/$TARBALL" --access public
+        run: bash scripts/release/npm-publish.sh "pkg/$TARBALL"
 
   registry:
     name: List on the MCP Registry
@@ -164,15 +222,7 @@ jobs:
       # A version the registry already lists (a re-run) is not published again.
       - name: Already listed?
         id: listed
-        run: |
-          version=$(jq -r .version mcp/package.json)
-          name=$(jq -rn --arg n "$(jq -r .name mcp/server.json)" '$n|@uri')
-          code=$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/$name/versions/$version")
-          case $code in
-            200) echo "::notice::version $version is already on the MCP Registry"; echo "listed=true" >>"$GITHUB_OUTPUT" ;;
-            404) echo "listed=false" >>"$GITHUB_OUTPUT" ;;
-            *) echo "::error::the MCP Registry answered $code"; exit 1 ;;
-          esac
+        run: bash scripts/release/mcp-listed.sh
 
       # npm can take a few minutes to make a new version available, and the registry checks the
       # package's mcpName against server.json before it lists the version.
@@ -230,21 +280,14 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
       - env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.decide.outputs.tag }}
-        run: |
-          # gh prints the error body on stdout for a missing ref, so only its exit status says "none".
-          if at=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null); then
-            if [ "$at" = "$GITHUB_SHA" ]; then
-              echo "::notice::$TAG already marks this commit"
-              exit 0
-            fi
-            echo "::error::$TAG already exists on another commit ($at)"
-            exit 1
-          fi
-          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
-          echo "Tagged $GITHUB_SHA as $TAG"
+        run: bash scripts/release/tag.sh "$TAG" "$GITHUB_SHA"
 
   # The GitHub release for this tag, once the package is on npm and in the MCP Registry.
   github-release:
