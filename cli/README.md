@@ -158,3 +158,5 @@ To release, bump `version` in `cli/package.json` and `cli/src/version.ts` and me
 packs and publishes it to npm with trusted publishing (set up once on npmjs.com: package `cverdict-check` → Settings → Trusted publishing →
 GitHub Actions, this repository, workflow `release-check.yml`), then tags the commit `check-v<version>`. Action users
 pin that tag. A last job adds the GitHub release for it ([github-release.yml](../.github/workflows/github-release.yml)).
+A PR that changes the version, the workflow or `scripts/release/` runs the same steps as a dry run (nothing is
+published or tagged), and its summary says what merging releases.
