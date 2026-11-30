@@ -119,5 +119,10 @@ describe('npm-publish.sh', () => {
     const again = run('npm-publish.sh', ['pkg.tgz'], { FAKE_NPM_HAS: '1' });
     expect(again.code).toBe(0);
     expect(again.calls).not.toContain('npm publish');
+    // npm refuses even a dry run over a published version: a dry run of one only reports.
+    const dryAgain = run('npm-publish.sh', ['pkg.tgz', '--dry-run'], { FAKE_NPM_HAS: '1' });
+    expect(dryAgain.code).toBe(0);
+    expect(dryAgain.calls).not.toContain('npm publish');
+    expect(dryAgain.stdout).toContain('cverdict-check@1.2.3 is already on npm');
   });
 });

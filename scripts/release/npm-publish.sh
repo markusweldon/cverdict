@@ -10,8 +10,13 @@ spec=$(tar -xzOf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"
 there=$(npm view "$spec" version 2>/dev/null || true)
 case $tarball in /* | ./*) ;; *) tarball="./$tarball" ;; esac # a bare "pkg/x.tgz" reads as a GitHub repo to npm
 if [ "$dry" = --dry-run ]; then
-  npm publish "$tarball" --access public --dry-run
-  if [ -n "$there" ]; then echo "$spec is already on npm: on merge nothing is published"; else echo "would publish $spec"; fi
+  # npm refuses even a dry run over a published version, so that one is only reported.
+  if [ -n "$there" ]; then
+    echo "$spec is already on npm: on merge nothing is published"
+  else
+    npm publish "$tarball" --access public --dry-run
+    echo "would publish $spec"
+  fi
   exit 0
 fi
 if [ -n "$there" ]; then
