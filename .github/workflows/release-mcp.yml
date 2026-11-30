@@ -161,9 +161,23 @@ jobs:
         with:
           persist-credentials: false
 
+      # A version the registry already lists (a re-run) is not published again.
+      - name: Already listed?
+        id: listed
+        run: |
+          version=$(jq -r .version mcp/package.json)
+          name=$(jq -rn --arg n "$(jq -r .name mcp/server.json)" '$n|@uri')
+          code=$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/$name/versions/$version")
+          case $code in
+            200) echo "::notice::version $version is already on the MCP Registry"; echo "listed=true" >>"$GITHUB_OUTPUT" ;;
+            404) echo "listed=false" >>"$GITHUB_OUTPUT" ;;
+            *) echo "::error::the MCP Registry answered $code"; exit 1 ;;
+          esac
+
       # npm can take a few minutes to make a new version available, and the registry checks the
       # package's mcpName against server.json before it lists the version.
       - name: Wait for the version on npm
+        if: steps.listed.outputs.listed == 'false'
         run: |
           version=$(jq -r .version mcp/package.json)
           name=$(jq -r .name mcp/server.json)
@@ -179,8 +193,10 @@ jobs:
           exit 1
 
       - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        if: steps.listed.outputs.listed == 'false'
 
       - name: Download and verify mcp-publisher
+        if: steps.listed.outputs.listed == 'false'
         run: |
           set -euo pipefail
           archive="mcp-publisher_linux_amd64.tar.gz"
@@ -196,9 +212,11 @@ jobs:
           rm -f "$archive" "$archive.sigstore.json"
 
       - name: Log in to the MCP Registry
+        if: steps.listed.outputs.listed == 'false'
         run: ./mcp-publisher login github-oidc
 
       - name: Publish server.json
+        if: steps.listed.outputs.listed == 'false'
         working-directory: mcp
         run: ../mcp-publisher publish
 
@@ -216,15 +234,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.decide.outputs.tag }}
         run: |
-          at=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null || true)
-          if [ "$at" = "$GITHUB_SHA" ]; then
-            echo "::notice::$TAG already marks this commit"
-          elif [ -n "$at" ]; then
+          # gh prints the error body on stdout for a missing ref, so only its exit status says "none".
+          if at=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null); then
+            if [ "$at" = "$GITHUB_SHA" ]; then
+              echo "::notice::$TAG already marks this commit"
+              exit 0
+            fi
             echo "::error::$TAG already exists on another commit ($at)"
             exit 1
-          else
-            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
           fi
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
+          echo "Tagged $GITHUB_SHA as $TAG"
 
   # The GitHub release for this tag, once the package is on npm and in the MCP Registry.
   github-release:
