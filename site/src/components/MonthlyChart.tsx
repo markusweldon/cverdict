@@ -38,6 +38,9 @@ import {
   type Overlay,
   type Point,
   type View,
+  DEFAULT_VIEW,
+  OTHER_SOURCE_LABEL,
+  milestones,
 } from '../surgeview';
 
 type Month = StatsFile['monthly'][number];
@@ -111,7 +114,8 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
   const series = useMemo(() => buildSeries(monthly, surge, view, generatedAt), [monthly, surge, view, generatedAt]);
   const points = series.points;
   const n = points.length;
-  const stacked = view.stack && view.count === 'published' && series.filtersReady;
+  const splitBy: 'severity' | 'source' | null = view.count === 'published' && series.filtersReady ? (view.stack ? 'severity' : view.source ? 'source' : null) : null;
+  const stacked = splitBy !== null;
   const log = view.log && !stacked;
   const overlays = visibleOverlays(view, series);
   const sel = activeCnas(view, idx);
@@ -124,6 +128,16 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
         ? 'Filters arrive with the next hourly data update.'
         : '';
   const bands = SEVERITY_BANDS.map((b, k) => ({ b, k })).filter(({ b }) => !view.sev.length || view.sev.includes(b));
+  // The stacked layers, bottom first: severity bands, or the sources the lede names.
+  const layers: { key: string; label: string; cls: string; get: (p: Point) => number }[] =
+    splitBy === 'severity'
+      ? bands.map(({ b, k }) => ({ key: b, label: BAND_LABELS[b], cls: `s-sev s-sev--${b}`, get: (p: Point) => p.bands?.[k] ?? 0 }))
+      : splitBy === 'source'
+        ? [{ key: 'other', label: OTHER_SOURCE_LABEL }, ...series.sources].map((g, k) => ({ key: g.key, label: g.label, cls: `s-src s-src--${k ? k - 1 : 'other'}`, get: (p: Point) => p.sources?.[k] ?? 0 }))
+        : [];
+  const topCls = layers[layers.length - 1]?.cls ?? 's-volume';
+  // Markers for the moments that shaped the curve, at the bucket that holds each month.
+  const marks = useMemo(() => milestones(surge, idx), [surge, idx]);
 
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
@@ -134,7 +148,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
   const svgRef = useRef<SVGSVGElement>(null);
   const down = useRef<{ x: number; y: number; type: string; i: number; dragging: boolean } | null>(null);
   const suppressClick = useRef(false);
-  const beforeZoom = useRef<View['preset']>('all');
+  const beforeZoom = useRef<View['preset']>(DEFAULT_VIEW.preset);
 
   // A new series (a filter, a range) can be shorter: drop a pick that no longer exists.
   useEffect(() => {
@@ -149,9 +163,9 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
     if (!stacked) return [] as number[][];
     return points.map((p) => {
       let acc = 0;
-      return bands.map(({ k }) => (acc += p.bands?.[k] ?? 0));
+      return layers.map((l) => (acc += l.get(p)));
     });
-  }, [points, stacked, bands.map((b) => b.b).join()]);
+  }, [points, stacked, layers.map((l) => l.key).join()]);
   const overlayValue = (p: Point, o: Overlay) => (o === 'kevpub' ? (p.kevpub ?? 0) : o === 'kevadd' ? p.kevadd : p.ai);
   let max = 0;
   for (const p of points) {
@@ -226,7 +240,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
     const head = p.partial ? `${p.label} so far${view.group === 'month' ? `, ${series.progress.daysElapsed} of ${series.progress.daysInMonth} days` : ''}` : p.label;
     const c = pointChange(p);
     const parts = [`${fmtInt(p.value)} ${view.count}${words ? ` (${words})` : ''}${c !== null ? `, ${fmtChange(c)} vs ${p.partial ? 'the same point ' : ''}a year earlier` : ''}`];
-    if (stacked) parts.push(bands.map(({ b, k }) => `${fmtInt(p.bands?.[k] ?? 0)} ${BAND_LABELS[b]}`).join(', '));
+    if (stacked) parts.push(layers.map((l) => `${fmtInt(l.get(p))} ${l.label}`).join(', '));
     for (const o of overlays) parts.push(`${fmtInt(overlayValue(p, o))} ${LINE[o].label}`);
     return `${head}: ${parts.join('; ')}.`;
   };
@@ -270,7 +284,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
   };
 
   const legend: { label: string; cls: string; dashed?: boolean }[] = [
-    ...(stacked ? bands.map(({ b }) => ({ label: BAND_LABELS[b], cls: `s-sev s-sev--${b}` })) : [{ label: `${countLabel}${words ? `: ${words}` : ''}`, cls: 's-volume' }]),
+    ...(stacked ? layers.map((l) => ({ label: l.label, cls: l.cls })) : [{ label: `${countLabel}${words ? `: ${words}` : ''}`, cls: 's-volume' }]),
     ...(view.compare ? [{ label: 'A year earlier', cls: 's-volume', dashed: true }] : []),
     ...overlays.map((o) => ({ label: LINE[o].label, cls: LINE[o].cls })),
   ];
@@ -312,7 +326,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
   };
 
   // How many options differ from the defaults: the folded row says so, and starts open if any do.
-  const optionsOn = [view.group !== 'month', view.count !== 'published', view.log, view.compare, view.sev.length > 0, view.stack, !!view.cnaOnly, view.cnaOut.length > 0, view.kev].filter(Boolean).length;
+  const optionsOn = [view.group !== 'month', view.count !== 'published', view.log, view.compare, view.sev.length > 0, !!view.cnaOnly, view.cnaOut.length > 0, view.kev].filter(Boolean).length;
   const [moreOpen, setMoreOpen] = useState(() => optionsOn > 0);
   const showReset = series.range.custom;
   const presetOn = series.range.custom ? null : view.preset;
@@ -343,6 +357,15 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
             </button>
           </div>
         </div>
+        <div class="mc__row">
+          <Seg
+            label="Show"
+            value={splitBy ?? 'total'}
+            options={[{ id: 'total', label: 'Total' }, { id: 'source', label: 'By source' }, { id: 'severity', label: 'By severity' }] as const}
+            onPick={(v) => set({ ...view, stack: v === 'severity', source: v === 'source' })}
+            disabled={view.count !== 'published' || !series.filtersReady}
+          />
+        </div>
         <details class="mc__more" open={moreOpen} onToggle={(e) => setMoreOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary class="mc__moresum">
             Options and filters
@@ -364,7 +387,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
                 </button>
               ))}
             </div>
-            <Toggle on={stacked} onClick={() => set({ ...view, stack: !view.stack })} label="Stack by severity" />
+            <Toggle on={splitBy === 'severity'} onClick={() => set({ ...view, stack: !view.stack, source: false })} label="Stack by severity" />
             <label class="select mc__field mc__cna">
               <span>CNA</span>
               <select value={view.cnaOnly ? `+${view.cnaOnly}` : ''} onChange={(e) => onCna((e.currentTarget as HTMLSelectElement).value)}>
@@ -521,7 +544,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
             ))}
             {stacked ? (
               <g class="mc__stack">
-                {bands.map(({ b }, j) => {
+                {layers.map((l, j) => {
                   const top = stackTops.map((t) => t[j]);
                   const bottom = stackTops.map((t) => (j ? t[j - 1] : 0));
                   const upTo = Math.max(1, cut);
@@ -534,9 +557,8 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
                           .join('')}Z`
                       : '';
                   return (
-                    <g key={b}>
-                      {d && <path class={`mc__band s-sev s-sev--${b}`} d={d} />}
-                      {cut < n && <path class={`chart__line chart__line--partial s-sev s-sev--${b}`} d={tail(top)} />}
+                    <g key={l.key} style={{ '--j': j }}>
+                      {d && <path class={`mc__band ${l.cls}`} d={d} />}
                     </g>
                   );
                 })}
@@ -546,6 +568,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
                 {n > 1 && <path class="chart__area s-volume" d={`${path(mainVals)}L${x(Math.max(0, cut - 1))} ${s.y(0)}L${x(0)} ${s.y(0)}Z`} />}
                 {/* Keyed by range and grouping: a new range draws itself in again. */}
                 <path key={`${points[0]?.first}-${last?.last}-${view.group}`} class="chart__line s-volume mc__draw" d={path(mainVals)} pathLength={1} />
+                {n > 1 && <circle key={`head-${points[0]?.first}-${last?.last}-${view.group}`} class="mc__head" data-export="skip" r={3.5} style={`offset-path: path('${path(mainVals)}')`} />}
               </>
             )}
             {view.compare && (
@@ -558,13 +581,28 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
                   .join('')}
               />
             )}
+            {n > 1 &&
+              placeMarks(marks, points, x, M.l, M.l + w).map(({ m, i, mx, tx, row }) => {
+                const ty = M.t + 10 + row * 14;
+                // Lands as the drawing line passes it (the line takes 1.8s from 0.1s).
+                return (
+                  <g key={m.month} class="mc__mark" style={{ '--d': `${0.1 + 1.8 * (i / (n - 1))}s` }}>
+                    <line x1={mx} x2={mx} y1={ty + 4} y2={H - M.b} />
+                    <circle class="mc__mark-dot" cx={mx} cy={H - M.b} r={3} />
+                    <circle class="mc__mark-ring" cx={mx} cy={H - M.b} r={3} />
+                    <text x={tx} y={ty}>
+                      {m.label}
+                    </text>
+                  </g>
+                );
+              })}
             {overlays.map((o) => (
               <path key={o} class={`chart__line ${LINE[o].cls}`} d={path(points.map((p) => overlayValue(p, o)))} />
             ))}
             {dots && (
               <g class="mc__dots">
                 {points.slice(0, cut).map((p, i) => (
-                  <circle key={p.key} class={stacked ? 's-sev s-sev--critical' : 's-volume'} cx={x(i)} cy={s.y(stacked ? (stackTops[i]?.[bands.length - 1] ?? 0) : p.value)} r={2.5} />
+                  <circle key={p.key} class={topCls} cx={x(i)} cy={s.y(stacked ? (stackTops[i]?.[layers.length - 1] ?? 0) : p.value)} r={2.5} />
                 ))}
               </g>
             )}
@@ -580,6 +618,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
                     <circle cx={x(n - 1) + PACE_DX} cy={paceY} r={3.5} />
                   </g>
                 )}
+                {!stacked && <circle class="mc__live" data-export="skip" cx={x(n - 1)} cy={s.y(last.value)} r={3.5} />}
                 {!stacked && <circle class="chart__hollow s-volume" cx={x(n - 1)} cy={s.y(last.value)} r={3.5} />}
                 {overlays.map((o) => (
                   <circle key={o} class={`chart__hollow ${LINE[o].cls}`} cx={x(n - 1)} cy={s.y(overlayValue(last, o))} r={3.5} />
@@ -593,7 +632,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
               <g class="chart__cross" data-export="skip">
                 <line x1={x(hover)} x2={x(hover)} y1={M.t} y2={H - M.b} />
                 {!stacked && <circle class={`s-volume${hPartial ? ' is-hollow' : ''}`} cx={x(hover)} cy={s.y(h.value)} r={4} />}
-                {stacked && <circle class={`s-sev s-sev--critical${hPartial ? ' is-hollow' : ''}`} cx={x(hover)} cy={s.y(stackTops[hover]?.[bands.length - 1] ?? 0)} r={4} />}
+                {stacked && <circle class={`${topCls}${hPartial ? ' is-hollow' : ''}`} cx={x(hover)} cy={s.y(stackTops[hover]?.[layers.length - 1] ?? 0)} r={4} />}
                 {overlays.map((o) => (
                   <circle key={o} class={`${LINE[o].cls}${hPartial ? ' is-hollow' : ''}`} cx={x(hover)} cy={s.y(overlayValue(h, o))} r={4} />
                 ))}
@@ -612,11 +651,11 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
               </div>
             )}
             {stacked &&
-              [...bands].reverse().map(({ b, k }) => (
-                <div key={b} class="chart__tip-row">
-                  <span class={`legend__line s-sev s-sev--${b}`} />
-                  <strong>{fmtInt(h.bands?.[k] ?? 0)}</strong>
-                  <span>{BAND_LABELS[b]}</span>
+              [...layers].reverse().map((l) => (
+                <div key={l.key} class="chart__tip-row">
+                  <span class={`legend__line ${l.cls}`} />
+                  <strong>{fmtInt(l.get(h))}</strong>
+                  <span>{l.label}</span>
                 </div>
               ))}
             <div class="chart__tip-row">
@@ -723,6 +762,28 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
 }
 
 /** One chip per excluded CNA, but one for the whole WordPress group when all three are out. */
+/**
+ * Marker labels: beside their rule when they fit, else slid inside the plot, each in the first row
+ * where it overlaps no other (10px mono, about 6.1px a character).
+ */
+function placeMarks(marks: readonly { month: string; label: string }[], points: readonly Point[], x: (i: number) => number, left: number, right: number) {
+  const rows: [number, number][][] = [];
+  const out: { m: { month: string; label: string }; i: number; mx: number; tx: number; row: number }[] = [];
+  for (const m of marks) {
+    const i = points.findIndex((p) => p.first <= m.month && m.month <= p.last);
+    if (i < 0) continue;
+    const mx = x(i);
+    const width = m.label.length * 6.1;
+    const tx = mx + 5 + width <= right ? mx + 5 : mx - 5 - width >= left ? mx - 5 - width : Math.max(left, Math.min(mx - width / 2, right - width));
+    const span: [number, number] = [tx, tx + width];
+    let row = rows.findIndex((r) => r.every(([a, b]) => span[1] < a - 4 || span[0] > b + 4));
+    if (row < 0) row = rows.push([]) - 1;
+    rows[row].push(span);
+    out.push({ m, i, mx, tx, row });
+  }
+  return out;
+}
+
 function outChips(cnas: readonly { key: string; label: string }[]): { label: string; keys: string[] }[] {
   const keys = cnas.map((c) => c.key);
   const wp = WORDPRESS_CNAS.every((k) => keys.includes(k));

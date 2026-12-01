@@ -3534,7 +3534,10 @@ circle.dc__kev {
   opacity: 0.35;
 }
 
-/* Severity: one neutral ramp from the text colour, so it never reads as a tier or as KEV red. */
+/*
+ * Severity (CVSS): one blue ramp, deepest for Critical, grey for none. Never red, orange or yellow,
+ * which mean Exploited, Likely next and Watch across the site, and clear of the violet AI line.
+ */
 .s-sev {
   color: var(--sev);
   stroke: var(--sev);
@@ -3542,23 +3545,35 @@ circle.dc__kev {
 }
 
 .s-sev--critical {
-  --sev: color-mix(in srgb, var(--text) 92%, var(--surface));
+  --sev: #2f6bff;
 }
 
 .s-sev--high {
-  --sev: color-mix(in srgb, var(--text) 68%, var(--surface));
+  --sev: #5b91ff;
 }
 
 .s-sev--medium {
-  --sev: color-mix(in srgb, var(--text) 47%, var(--surface));
+  --sev: #8db3ff;
 }
 
 .s-sev--low {
-  --sev: color-mix(in srgb, var(--text) 30%, var(--surface));
+  --sev: #c3d6ff;
 }
 
 .s-sev--none {
-  --sev: color-mix(in srgb, var(--text) 16%, var(--surface));
+  --sev: color-mix(in srgb, var(--text) 22%, var(--surface));
+}
+
+:root[data-theme='light'] .s-sev--critical { --sev: #1e3fae; }
+:root[data-theme='light'] .s-sev--high { --sev: #2f63e8; }
+:root[data-theme='light'] .s-sev--medium { --sev: #6f98f5; }
+:root[data-theme='light'] .s-sev--low { --sev: #adc6fb; }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .s-sev--critical { --sev: #1e3fae; }
+  :root:not([data-theme]) .s-sev--high { --sev: #2f63e8; }
+  :root:not([data-theme]) .s-sev--medium { --sev: #6f98f5; }
+  :root:not([data-theme]) .s-sev--low { --sev: #adc6fb; }
 }
 
 .mc__band {
@@ -5212,4 +5227,536 @@ circle.dc__kev {
 .checkpk__bin {
   color: var(--muted);
   font-size: 12.5px;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The Surge: terminal touches (decoding figures, a scan head, typed kickers) and 03, 04
+   --------------------------------------------------------------------------------------------- */
+
+/* Figures that decode (components/Decode.tsx) keep their width while the digits cycle. */
+.decode {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The hero: a faint grid, and one scan beam across it as it opens. */
+.sh__hero::before,
+.sh__hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.sh__hero::before {
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 7%, transparent) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 0 1px, transparent 1px 24px);
+  mask-image: radial-gradient(120% 90% at 100% 100%, #000, transparent 70%);
+  opacity: 0.8;
+}
+
+.sh__hero::after {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 16%, transparent) 70%, color-mix(in srgb, var(--accent) 40%, transparent) 100%);
+  opacity: 0;
+  animation: scan-beam 1.4s var(--ease) 0.15s both;
+}
+
+@keyframes scan-beam {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(300%);
+  }
+}
+
+/* The scan head rides the spark line as it draws (same timing as .spark__line), then fades. */
+.spark__head {
+  fill: var(--accent);
+  offset-rotate: 0deg;
+  filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 2px var(--accent));
+  animation: spark-head 1.5s var(--ease) 0.15s both;
+}
+
+@keyframes spark-head {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* Kickers type themselves in, a block cursor blinking after them. */
+.sect__type {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.sect__cursor {
+  display: none;
+  width: 7px;
+  height: 12px;
+  margin-left: -4px;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.sect.is-armed .sect__type {
+  max-width: 0;
+}
+
+.sect.is-armed.is-in .sect__type {
+  animation: type-in calc(var(--n) * 38ms) steps(var(--n)) 0.25s forwards;
+}
+
+.sect.is-armed .sect__cursor {
+  display: inline-block;
+  opacity: 0;
+}
+
+.sect.is-armed.is-in .sect__cursor {
+  animation: cursor-blink 0.9s steps(1) 0.25s 3 both;
+}
+
+@keyframes type-in {
+  to {
+    max-width: calc(var(--n) * (1ch + 0.08em) + 2px);
+  }
+}
+
+@keyframes cursor-blink {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 03: the funnel, its figures beside it (under it on a phone). */
+.funnel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'flow steps'
+    'day day';
+  gap: 14px 24px;
+  align-items: center;
+}
+
+.funnel__flow {
+  grid-area: flow;
+  min-width: 0;
+  height: 220px;
+}
+
+.funnel__flow canvas {
+  display: block;
+}
+
+.funnel__steps {
+  grid-area: steps;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.funnel__step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 4.6em;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0 9px 12px;
+  border-left: 2px solid var(--faint);
+}
+
+.funnel__step--watch {
+  border-color: var(--watch);
+}
+
+.funnel__step--passed {
+  border-color: var(--likely);
+}
+
+.funnel__step--exploited {
+  border-color: var(--exploited);
+}
+
+.funnel__label {
+  display: grid;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.funnel__note {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.funnel__n {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.funnel__step--exploited .funnel__n {
+  color: var(--exploited);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--exploited) 45%, transparent);
+}
+
+.funnel__pct {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+.funnel__day {
+  grid-area: day;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.funnel__day strong {
+  color: var(--text);
+}
+
+.funnel__day .funnel__act {
+  color: var(--accent);
+}
+
+.sect.is-armed .funnel__step {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease);
+  transition-delay: calc(0.15s + var(--i) * 0.12s);
+}
+
+.sect.is-armed.is-in .funnel__step {
+  opacity: 1;
+  transform: none;
+}
+
+/* 04: alerts raised, bar by bar, and what they bought. */
+.catch__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 14px;
+}
+
+.catch__big {
+  color: var(--text);
+  font-size: clamp(44px, 5vw, 60px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.catch__say {
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.catch__rows {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catch__row {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  grid-template-areas:
+    'name bar'
+    'name stats';
+  gap: 4px 14px;
+  align-items: center;
+}
+
+.catch__name {
+  grid-area: name;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.catch__row.is-ours .catch__name {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.catch__bar {
+  grid-area: bar;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--faint) 0 var(--w), color-mix(in srgb, var(--faint) 14%, transparent) var(--w));
+}
+
+.catch__row.is-ours .catch__bar {
+  background: linear-gradient(90deg, var(--accent) 0 var(--w), color-mix(in srgb, var(--faint) 14%, transparent) var(--w));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.catch__stats {
+  grid-area: stats;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.catch__per {
+  color: var(--text);
+}
+
+.catch__row.is-ours .catch__per {
+  color: var(--accent);
+}
+
+.catch__fine {
+  margin: 14px 0 0;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.sect.is-armed .catch__bar {
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.9s var(--ease);
+  transition-delay: calc(0.2s + var(--i) * 0.12s);
+}
+
+.sect.is-armed.is-in .catch__bar {
+  background-size: 100% 100%;
+}
+
+@media (max-width: 720px) {
+  .funnel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'flow'
+      'steps'
+      'day';
+  }
+
+  .catch__row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'name'
+      'bar'
+      'stats';
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh__hero::after,
+  .spark__head {
+    display: none;
+    animation: none;
+  }
+
+  .sect.is-armed .sect__type,
+  .sect.is-armed.is-in .sect__type,
+  .sect.is-armed.is-in .sect__cursor {
+    max-width: none;
+    animation: none;
+  }
+}
+
+/* 01 "By source": the four biggest publishers of the last 12 months, over everything else. Not tier colours. */
+.s-src {
+  color: var(--src);
+  stroke: var(--src);
+  fill: var(--src);
+}
+
+.s-src--other {
+  --src: color-mix(in srgb, var(--text) 34%, var(--surface));
+}
+
+.s-src--0 {
+  --src: #2dd4bf;
+}
+
+.s-src--1 {
+  --src: #5b8cff;
+}
+
+.s-src--2 {
+  --src: #f472b6;
+}
+
+.s-src--3 {
+  --src: #f5a524;
+}
+
+:root[data-theme='light'] .s-src--0 { --src: #0d9488; }
+:root[data-theme='light'] .s-src--1 { --src: #2563eb; }
+:root[data-theme='light'] .s-src--2 { --src: #db2777; }
+:root[data-theme='light'] .s-src--3 { --src: #b45309; }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .s-src--0 { --src: #0d9488; }
+  :root:not([data-theme]) .s-src--1 { --src: #2563eb; }
+  :root:not([data-theme]) .s-src--2 { --src: #db2777; }
+  :root:not([data-theme]) .s-src--3 { --src: #b45309; }
+}
+
+.chart__line.s-src {
+  fill: none;
+}
+
+/* The layer edges stay the surface colour (.s-src would otherwise stroke an empty layer in its own). */
+.mc__band.s-src {
+  stroke: var(--surface);
+}
+
+/* The layers rise in, bottom first. */
+.mc__stack > g {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: band-rise 0.8s var(--ease) calc(0.1s + var(--j) * 0.14s) both;
+}
+
+@keyframes band-rise {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+}
+
+/* The scan head rides the drawing line (same timing as .mc__draw), then fades. */
+.mc__head {
+  fill: var(--text);
+  offset-rotate: 0deg;
+  filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 2px var(--accent));
+  animation: mc-head 1.8s var(--ease) 0.1s both;
+}
+
+@keyframes mc-head {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* Milestones: a dashed rule and a label, landing as the line passes them. */
+.mc__mark line {
+  stroke: var(--faint);
+  stroke-dasharray: 2 3;
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.mc__mark text {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.mc__mark-dot {
+  fill: var(--accent);
+}
+
+.mc__mark-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mc__mark {
+  animation: fade-up 0.5s ease var(--d) both;
+}
+
+.mc__mark-ring {
+  animation: mark-ring 1.1s ease-out var(--d) both;
+}
+
+@keyframes mark-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.5);
+  }
+}
+
+/* The month so far: a slow pulse, so the chart reads as live. */
+.mc__live {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: live-pulse 2.4s ease-out 2s infinite;
+  opacity: 0;
+}
+
+@keyframes live-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc__stack > g,
+  .mc__mark,
+  .mc__mark-ring {
+    animation: none;
+  }
+
+  .mc__head,
+  .mc__live {
+    display: none;
+  }
 }

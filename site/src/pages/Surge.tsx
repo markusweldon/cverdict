@@ -1,21 +1,26 @@
 /**
  * The Surge, told in order: the flood (volume since 1999), volume is not risk (KEV additions per
- * 1,000 CVEs), how fast CISA lists, the last 30 days, who publishes, and AI credits. Sections are
+ * 1,000 CVEs), what reaches you (the window as a funnel), the receipts (alerts per KEV listing caught
+ * in advance), how fast CISA lists, the last 30 days, who publishes, and AI credits. Sections are
  * numbered like the brand diagrams and play their animations as they scroll into view.
  */
 import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
-import type { StatsFile } from '../../../shared/contract';
+import type { ForwardReceipts, Meta, StatsFile } from '../../../shared/contract';
 import { DailyChart } from '../components/DailyChart';
+import { Decode } from '../components/Decode';
+import { FunnelFlow } from '../components/FunnelFlow';
 import { KevLagChart } from '../components/KevLagChart';
 import { RiskGap } from '../components/RiskGap';
 import { MonthlyChart } from '../components/MonthlyChart';
 import { ErrorState, Loading } from '../components/States';
 import { data } from '../data';
 import { dailyAt, dailyTakeaway, kevByDay, lastDayPartial, type DayRow } from '../daily';
-import { cnaName, fmtInt, fmtMonth, fmtPct } from '../format';
+import { cnaName, fmtDate, fmtInt, fmtMonth, fmtPct } from '../format';
 import { chartYears } from '../kevlag';
-import { useCountUp, useData, useReveal, useTitle } from '../hooks';
+import { useData, useReveal, useTitle } from '../hooks';
+import { METHOD_LABEL } from '../receipts';
+import { alertRatio, catchRows, funnel, perDay } from '../triage';
 import { Spark, sparkRows } from '../components/Spark';
 import { href } from '../router';
 import { knob, useStore } from '../state';
@@ -66,10 +71,6 @@ function DailyTable({ days, kev, kevReady, partialLast }: { days: readonly DayRo
   );
 }
 
-/** A number that counts up from zero when it first shows. */
-function Num({ value, format }: { value: number; format: (v: number) => string }) {
-  return <>{format(useCountUp(value, 900))}</>;
-}
 
 /** A numbered section, as in the brand diagrams: "01 The flood", then the panel title. */
 function Section({ n, kicker, id, title, sub, aside, children, class: cls }: { n: string; kicker: string; id: string; title: string; sub?: ComponentChildren; aside?: ComponentChildren; children: ComponentChildren; class?: string }) {
@@ -80,7 +81,10 @@ function Section({ n, kicker, id, title, sub, aside, children, class: cls }: { n
         <div>
           <p class="sect__kicker">
             <span class="sect__n mono">{n}</span>
-            {kicker}
+            <span class="sect__type" style={{ '--n': kicker.length }}>
+              {kicker}
+            </span>
+            <span class="sect__cursor" aria-hidden="true" />
           </p>
           <h2 id={id} class="panel__title sect__title">
             {title}
@@ -121,7 +125,7 @@ function Hero({ stats, ytd }: { stats: StatsFile; ytd: number }) {
         <div class="sh__hero">
           <p class="sh__label">{windowLabel(g.start, g.end)}</p>
           <p class="sh__big">
-            <Num value={Math.round(g.ratio * 10)} format={(v) => (v / 10).toFixed(1)} />
+            <Decode text={g.ratio.toFixed(1)} delay={150} />
             <span class="sh__x">×</span>
           </p>
           <p class="sh__note">
@@ -143,16 +147,92 @@ function Hero({ stats, ytd }: { stats: StatsFile; ytd: number }) {
         </div>
       )}
       <ul class="tiles sh__tiles">
-        {tiles.map((t) => (
+        {tiles.map((t, i) => (
           <li key={t.label} class="tile">
             <span class="tile__label">{t.label}</span>
             <span class="tile__value">
-              <Num value={t.value} format={t.format} />
+              <Decode text={t.format(t.value)} delay={250 + i * 90} />
             </span>
             <span class="tile__note">{t.note}</span>
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** 03: the window as a funnel, from every CVE to the exploited ones, with what that means per day. */
+function Triage({ meta }: { meta: Meta }) {
+  const steps = useMemo(() => funnel(meta), [meta]);
+  const day = perDay(meta);
+  const top = steps[0].n;
+  return (
+    <div class="funnel">
+      <FunnelFlow steps={steps} />
+      <ol class="funnel__steps">
+        {steps.map((st, i) => (
+          <li key={st.key} class={`funnel__step funnel__step--${st.key}`} style={{ '--i': i }}>
+            <span class="funnel__label">
+              {st.label}
+              <span class="funnel__note">{st.note}</span>
+            </span>
+            <span class="funnel__n">
+              <Decode text={fmtInt(st.n)} delay={200 + i * 120} />
+            </span>
+            <span class="funnel__pct mono">{i ? fmtPct(st.n / Math.max(1, top)) : '100%'}</span>
+          </li>
+        ))}
+      </ol>
+      {day && (
+        <p class="funnel__day">
+          Reading every CVE is <strong class="mono">{fmtInt(day.read)}</strong> a day. <strong class="mono funnel__act">{fmtInt(day.act)}</strong> a day clear the bar.
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** 04: what each method's alerts bought in the live log: KEV listings flagged before CISA listed them. */
+function Catch({ forward }: { forward: ForwardReceipts }) {
+  const rows = useMemo(() => catchRows(forward), [forward]);
+  const ratio = alertRatio(rows);
+  const max = Math.max(1, ...rows.map((r) => r.flagged));
+  const cvss = rows.find((r) => r.method === 'cvss7');
+  const ours = rows.find((r) => r.method === 'cverdict');
+  return (
+    <div class="catch">
+      {ratio && ratio > 1 && (
+        <p class="catch__head">
+          <span class="catch__big">
+            <Decode text={String(ratio)} delay={150} />
+            <span class="sh__x">×</span>
+          </span>
+          <span class="catch__say">fewer alerts for each KEV listing flagged in advance than CVSS 7 or more.</span>
+        </p>
+      )}
+      <ul class="catch__rows">
+        {rows.map((r, i) => (
+          <li key={r.method} class={`catch__row${r.method === 'cverdict' ? ' is-ours' : ''}`} style={{ '--i': i, '--w': `${(r.flagged / max) * 100}%` }}>
+            <span class="catch__name">{METHOD_LABEL[r.method]}</span>
+            <span class="catch__bar" />
+            <span class="catch__stats mono">
+              <span>
+                <Decode text={fmtInt(r.flagged)} delay={300 + i * 120} /> alerts
+              </span>
+              <span>
+                {r.caught} of {r.listed} caught{r.lead !== null ? `, median ${r.lead} ${r.lead === 1 ? 'day' : 'days'} early` : ''}
+              </span>
+              {r.perCatch !== null && <span class="catch__per">{fmtInt(Math.round(r.perCatch))} per catch</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {cvss && ours && cvss.caught > ours.caught && (
+        <p class="catch__fine">
+          CVSS 7 or more caught more of them ({cvss.caught} against {ours.caught}) because it flags {fmtPct(cvss.flagged / Math.max(1, cvss.watched))} of every CVE. Alerts per catch is the
+          cost of that.
+        </p>
+      )}
     </div>
   );
 }
@@ -174,6 +254,9 @@ export default function Surge() {
   const kev = useData(stats.status === 'ready' ? data.kev : null);
   // Only The Surge reads surge.json (about 18 KB gzip). Older data has none: the chart then hides its filters.
   const surge = useData(stats.status === 'ready' ? data.surge : null);
+  // The live log, for 04 (about 30 KB gzip). Before it existed the section is left out.
+  const receipts = useData(stats.status === 'ready' ? data.receipts : null);
+  const forward = receipts.status === 'ready' && receipts.data.forward.eligible > 0 ? receipts.data.forward : null;
   const daily = useMemo<readonly DayRow[]>(() => {
     if (stats.status !== 'ready') return [];
     return signal.status === 'ready' ? dailyAt(stats.data.daily, signal.data, k) : stats.data.daily;
@@ -210,9 +293,36 @@ export default function Surge() {
               <RiskGap rows={risk} />
             </Section>
           )}
-          {lagYears.length > 0 && (
+          {meta.status === 'ready' && (
             <Section
               n="03"
+              kicker="What reaches you"
+              id="triage-h"
+              title={`From ${fmtInt(meta.data.counts.window_published)} to ${fmtInt(meta.data.counts.window_by_tier.exploited)}`}
+              sub={`The last ${meta.data.window.days} days of CVEs, tier by tier at the default evidence bar (${meta.data.knob_default}). The flow is illustrative; the figures are the real ones.`}
+            >
+              <Triage meta={meta.data} />
+            </Section>
+          )}
+          {forward && (
+            <Section
+              n="04"
+              kicker="The receipts"
+              id="catch-h"
+              title="Same catch, fewer alarms"
+              sub={
+                <>
+                  The live log since {fmtDate(forward.since.slice(0, 10))}: of every CVE it watched ({fmtInt(forward.volume[0]?.n ?? 0)}), how many each method flagged, and how many of the{' '}
+                  {forward.eligible} CVEs CISA then added to KEV it had flagged first. <a href={href('receipts')}>Every one of them, with dates</a>.
+                </>
+              }
+            >
+              <Catch forward={forward} />
+            </Section>
+          )}
+          {lagYears.length > 0 && (
+            <Section
+              n="05"
               kicker="How fast CISA lists"
               id="lag-h"
               title="Time to KEV"
@@ -227,7 +337,7 @@ export default function Surge() {
               <KevLagChart years={lagYears} />
             </Section>
           )}
-          <Section n="04" kicker="Right now" id="daily-h" title="The last 30 days" sub={`Grey is every CVE published that day; lit is what cleared your evidence bar (${k}). Square-root scale, so the few stay visible.`}>
+          <Section n="06" kicker="Right now" id="daily-h" title="The last 30 days" sub={`Grey is every CVE published that day; lit is what cleared your evidence bar (${k}). Square-root scale, so the few stay visible.`}>
             <figure class="chart">
               <DailyChart days={daily} kev={kevDays} kevReady={kev.status === 'ready'} partialLast={partialDay} knob={k} />
               {takeaway && <figcaption class="chart__take">{takeaway}</figcaption>}
@@ -235,7 +345,7 @@ export default function Surge() {
             </figure>
           </Section>
           <div class="surge__grid">
-            <Section n="05" kicker="Who files it" id="cna-h" title="Who publishes the window" aside={<span class="panel__sub">top {cnas.length} CNAs</span>}>
+            <Section n="07" kicker="Who files it" id="cna-h" title="Who publishes the window" aside={<span class="panel__sub">top {cnas.length} CNAs</span>}>
               <div class="tablewrap">
                 <table class="table">
                   <thead>
@@ -276,7 +386,7 @@ export default function Surge() {
               )}
             </Section>
             <Section
-              n="06"
+              n="08"
               kicker="Found with AI"
               id="ai-h"
               title="AI-credited discoveries"

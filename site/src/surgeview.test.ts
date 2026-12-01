@@ -20,6 +20,7 @@ import {
   withPreset,
   xTicks,
   zoomTo,
+  milestones,
   type View,
 } from './surgeview';
 
@@ -58,6 +59,9 @@ function surgeFile(): SurgeFile {
 const surge = surgeFile();
 const q = (s: string) => readView(new URLSearchParams(s));
 
+/** The plain line over every year: what the range and series tests measure against. */
+const ALL: View = { ...DEFAULT_VIEW, preset: 'all' };
+
 describe('view <-> URL', () => {
   it('the default view has a clean URL', () => {
     expect(viewSearch(DEFAULT_VIEW)).toBe('');
@@ -71,6 +75,9 @@ describe('view <-> URL', () => {
     expect(v).toMatchObject({ from: '2024-01', to: '2026-11', group: 'quarter', count: 'reserved', sev: ['critical', 'high'], stack: true, cnaOnly: null, cnaOut: ['wordfence', 'patchstack'], kev: true, log: true, compare: true, lines: ['kevpub'] });
     expect(viewSearch(v)).toBe(s);
     expect(viewSearch(q('range=24m'))).toBe('?range=24m');
+    // The default is the plain total over five years: every year is the range that gets named.
+    expect(viewSearch(q('range=all'))).toBe('?range=all');
+    expect(q('')).toMatchObject({ stack: false, source: false, preset: '5y' });
     expect(viewSearch(q('lines=none'))).toBe('?lines=none');
   });
 
@@ -94,28 +101,28 @@ describe('view <-> URL', () => {
 
 describe('range and grouping', () => {
   it('presets count back from the latest month, the partial one included', () => {
-    expect(viewRange(monthly, { ...DEFAULT_VIEW, preset: '12m' })).toEqual({ a: N - 12, b: N - 1, custom: false });
-    expect(viewRange(monthly, DEFAULT_VIEW)).toEqual({ a: 0, b: N - 1, custom: false });
+    expect(viewRange(monthly, { ...ALL, preset: '12m' })).toEqual({ a: N - 12, b: N - 1, custom: false });
+    expect(viewRange(monthly, ALL)).toEqual({ a: 0, b: N - 1, custom: false });
   });
 
   it('a custom range is clamped and widened to whole quarters or years', () => {
-    expect(viewRange(monthly, { ...DEFAULT_VIEW, from: '1990-01', to: '2030-01' })).toMatchObject({ a: 0, b: N - 1, custom: true });
-    const r = viewRange(monthly, { ...DEFAULT_VIEW, from: '2024-02', to: '2025-05', group: 'quarter' });
+    expect(viewRange(monthly, { ...ALL, from: '1990-01', to: '2030-01' })).toMatchObject({ a: 0, b: N - 1, custom: true });
+    const r = viewRange(monthly, { ...ALL, from: '2024-02', to: '2025-05', group: 'quarter' });
     expect([monthly[r.a].month, monthly[r.b].month]).toEqual(['2024-01', '2025-06']);
-    const y = viewRange(monthly, { ...DEFAULT_VIEW, from: '2024-02', to: '2026-03', group: 'year' });
+    const y = viewRange(monthly, { ...ALL, from: '2024-02', to: '2026-03', group: 'year' });
     expect([monthly[y.a].month, monthly[y.b].month]).toEqual(['2024-01', '2026-11']);
   });
 
   it('a range end wholly outside the data is junk: dropped, and with both gone the preset shows', () => {
-    // to=1990-05 is dropped on read, from=2030-01 is past the data: the default view, not one month.
-    expect(viewRange(monthly, q('from=2030-01&to=1990-05'))).toEqual({ a: 0, b: N - 1, custom: false });
+    // to=1990-05 is dropped on read, from=2030-01 is past the data: the default view (five years), not one month.
+    expect(viewRange(monthly, q('from=2030-01&to=1990-05'))).toEqual({ a: N - 60, b: N - 1, custom: false });
     expect(viewRange(monthly, q('range=12m&from=2030-01'))).toEqual({ a: N - 12, b: N - 1, custom: false });
-    expect(viewRange(monthly, { ...DEFAULT_VIEW, from: '2027-01', to: '2030-01' })).toMatchObject({ custom: false });
-    expect(viewRange(monthly, { ...DEFAULT_VIEW, to: '1998-05' })).toMatchObject({ custom: false });
+    expect(viewRange(monthly, { ...ALL, from: '2027-01', to: '2030-01' })).toMatchObject({ custom: false });
+    expect(viewRange(monthly, { ...ALL, to: '1998-05' })).toMatchObject({ custom: false });
     // An end past the data with a real start is clamped, as before.
     expect(viewRange(monthly, q('from=2025-06&to=2030-01'))).toMatchObject({ a: N - 18, b: N - 1, custom: true });
     // The latest month itself is still a fine start.
-    expect(viewRange(monthly, { ...DEFAULT_VIEW, from: '2026-11' })).toEqual({ a: N - 1, b: N - 1, custom: true });
+    expect(viewRange(monthly, { ...ALL, from: '2026-11' })).toEqual({ a: N - 1, b: N - 1, custom: true });
   });
 
   it('the busiest period counts the one still filling once it is already the highest', () => {
@@ -128,39 +135,39 @@ describe('range and grouping', () => {
     expect(busiestPoint(y)).toMatchObject({ key: '2026', partial: true });
     // A tie goes to the earlier, complete period.
     expect(busiestPoint([{ key: 'a', value: 5 }, { key: 'b', value: 5 }])).toMatchObject({ key: 'a' });
-    const m = buildSeries(monthly, surge, { ...DEFAULT_VIEW, preset: '12m' }, AT).points;
+    const m = buildSeries(monthly, surge, { ...ALL, preset: '12m' }, AT).points;
     expect(busiestPoint(m)).toMatchObject({ key: '2026-01', partial: false });
     expect(busiestPoint(m.slice(-1))).toBeNull();
     expect(busiestPoint([{ value: 0 }, { value: 0 }])).toBeNull();
   });
 
   it('sums months into quarters and years and marks the partial period', () => {
-    const s = buildSeries(monthly, surge, { ...DEFAULT_VIEW, preset: '24m', group: 'quarter' }, AT);
+    const s = buildSeries(monthly, surge, { ...ALL, preset: '24m', group: 'quarter' }, AT);
     expect(s.points.map((p) => p.key).slice(-2)).toEqual(['2026-Q3', '2026-Q4']);
     const q3 = s.points[s.points.length - 2];
     expect(q3).toMatchObject({ label: 'Q3 2026', first: '2026-07', last: '2026-09', partial: false, value: 3 * 160, kevadd: 3, ai: 9 });
     expect(s.points[s.points.length - 1]).toMatchObject({ first: '2026-10', last: '2026-11', partial: true, value: 320 });
-    const y = buildSeries(monthly, surge, { ...DEFAULT_VIEW, group: 'year' }, AT);
+    const y = buildSeries(monthly, surge, { ...ALL, group: 'year' }, AT);
     expect(y.points).toHaveLength(28);
     expect(y.points[0]).toMatchObject({ key: '1999', label: '1999', value: 1200, prev: null });
     expect(y.points[27]).toMatchObject({ key: '2026', partial: true, value: 11 * 160 });
   });
 
   it('compares with the same period a year earlier, the partial month at the same point', () => {
-    const s = buildSeries(monthly, surge, { ...DEFAULT_VIEW, preset: '12m' }, AT);
+    const s = buildSeries(monthly, surge, { ...ALL, preset: '12m' }, AT);
     const last = s.points[s.points.length - 1];
     expect(last.prev).toBeCloseTo(150 * ((14.5 * 24) / 24 / 30), 5);
     expect(s.points[0].prev).toBe(140);
     expect(pointChange(s.points[0])).toBeCloseTo(150 / 140 - 1, 6);
-    const yr = buildSeries(monthly, surge, { ...DEFAULT_VIEW, group: 'year' }, AT).points[27];
+    const yr = buildSeries(monthly, surge, { ...ALL, group: 'year' }, AT).points[27];
     expect(yr.prev).toBeCloseTo(10 * 150 + 150 * (14.5 / 30), 5);
     // Reserved counts keep growing for weeks: no comparison for its partial month.
-    expect(buildSeries(monthly, surge, { ...DEFAULT_VIEW, preset: '12m', count: 'reserved' }, AT).points[11].prev).toBeNull();
+    expect(buildSeries(monthly, surge, { ...ALL, preset: '12m', count: 'reserved' }, AT).points[11].prev).toBeNull();
   });
 });
 
 describe('filters', () => {
-  const at = (v: Partial<View>) => buildSeries(monthly, surge, { ...DEFAULT_VIEW, preset: '12m', ...v }, AT);
+  const at = (v: Partial<View>) => buildSeries(monthly, surge, { ...ALL, preset: '12m', ...v }, AT);
 
   it('unfiltered, the count is stats.json published; bands come from surge.json', () => {
     const s = at({ stack: true });
@@ -177,7 +184,7 @@ describe('filters', () => {
     expect(at({ cnaOut: ['wordfence', 'linux'] }).points[0]).toMatchObject({ value: 120, bands: [10, 10, 10, 10, 80] });
     expect(at({ cnaOnly: 'linux' }).points[0]).toMatchObject({ value: 10, bands: [0, 10, 0, 0, 0] });
     // Before a CNA's first month it has none.
-    expect(buildSeries(monthly, surge, { ...DEFAULT_VIEW, from: '2020-01', to: '2020-01', cnaOnly: 'linux' }, AT).points[0].value).toBe(0);
+    expect(buildSeries(monthly, surge, { ...ALL, from: '2020-01', to: '2020-01', cnaOnly: 'linux' }, AT).points[0].value).toBe(0);
     // A CNA surge.json does not list is ignored.
     expect(at({ cnaOut: ['apple'] }).narrowed).toBe(false);
   });
@@ -193,7 +200,7 @@ describe('filters', () => {
   });
 
   it('a filtered comparison is filtered the same way', () => {
-    const s = buildSeries(monthly, surge, { ...DEFAULT_VIEW, from: '2026-01', to: '2026-01', cnaOnly: 'linux' }, AT);
+    const s = buildSeries(monthly, surge, { ...ALL, from: '2026-01', to: '2026-01', cnaOnly: 'linux' }, AT);
     expect(s.points[0]).toMatchObject({ value: 10, prev: 10 });
     const k = at({ kev: true });
     expect(k.points[11].prev).toBeCloseTo(1 * (14.5 / 30), 5);
@@ -201,7 +208,7 @@ describe('filters', () => {
 
   it('without a usable surge.json the filters are off and the count stays whole', () => {
     for (const file of [null, { ...surge, severity: surge.severity.slice(0, -1) }, { ...surge, start: '2000-01' }]) {
-      const s = buildSeries(monthly, file, { ...DEFAULT_VIEW, preset: '12m', sev: ['critical'], kev: true }, AT);
+      const s = buildSeries(monthly, file, { ...ALL, preset: '12m', sev: ['critical'], kev: true }, AT);
       expect(s).toMatchObject({ filtersReady: false, narrowed: false });
       expect(s.points[0]).toMatchObject({ value: 150, bands: null, kevpub: null });
     }
@@ -215,23 +222,23 @@ describe('filters', () => {
   });
 
   it('lines that count every CVE hide while a filter narrows the count', () => {
-    expect(visibleOverlays({ ...DEFAULT_VIEW, lines: ['kevpub', 'kevadd', 'ai'] }, at({}))).toEqual(['kevpub', 'kevadd', 'ai']);
-    expect(visibleOverlays({ ...DEFAULT_VIEW, lines: ['kevpub', 'kevadd', 'ai'] }, at({ sev: ['low'] }))).toEqual(['kevpub']);
-    expect(visibleOverlays({ ...DEFAULT_VIEW, kev: true, lines: ['kevpub', 'kevadd'] }, at({ kev: true }))).toEqual([]);
+    expect(visibleOverlays({ ...ALL, lines: ['kevpub', 'kevadd', 'ai'] }, at({}))).toEqual(['kevpub', 'kevadd', 'ai']);
+    expect(visibleOverlays({ ...ALL, lines: ['kevpub', 'kevadd', 'ai'] }, at({ sev: ['low'] }))).toEqual(['kevpub']);
+    expect(visibleOverlays({ ...ALL, kev: true, lines: ['kevpub', 'kevadd'] }, at({ kev: true }))).toEqual([]);
   });
 
   it('says what the filters do', () => {
     const idx = filterIndex(surge);
-    expect(filterWords({ ...DEFAULT_VIEW, sev: ['critical', 'high'], cnaOut: ['wordfence', 'linux'], kev: true }, idx)).toBe('Critical and High; excluding the Linux kernel and Wordfence; in CISA KEV only');
-    expect(filterWords({ ...DEFAULT_VIEW, cnaOnly: 'linux' }, idx)).toBe('from Linux kernel only');
-    expect(filterWords(DEFAULT_VIEW, idx)).toBe('');
-    expect(filterWords({ ...DEFAULT_VIEW, sev: ['low'] }, null)).toBe('');
+    expect(filterWords({ ...ALL, sev: ['critical', 'high'], cnaOut: ['wordfence', 'linux'], kev: true }, idx)).toBe('Critical and High; excluding the Linux kernel and Wordfence; in CISA KEV only');
+    expect(filterWords({ ...ALL, cnaOnly: 'linux' }, idx)).toBe('from Linux kernel only');
+    expect(filterWords(ALL, idx)).toBe('');
+    expect(filterWords({ ...ALL, sev: ['low'] }, null)).toBe('');
   });
 });
 
 describe('CSV', () => {
   it('has exactly the columns and rows on screen', () => {
-    const v: View = { ...DEFAULT_VIEW, preset: '12m', group: 'quarter', stack: true, sev: ['critical', 'high'], compare: true, lines: ['kevpub', 'ai'] };
+    const v: View = { ...ALL, preset: '12m', group: 'quarter', stack: true, sev: ['critical', 'high'], compare: true, lines: ['kevpub', 'ai'] };
     const s = buildSeries(monthly, surge, v, AT);
     const csv = toCsv(s.points, csvColumns(v, s));
     const rows = csv.trim().split('\r\n');
@@ -242,17 +249,17 @@ describe('CSV', () => {
   });
 
   it('unfiltered, lists the count and the default lines', () => {
-    const s = buildSeries(monthly, surge, { ...DEFAULT_VIEW, preset: '12m' }, AT);
-    const rows = toCsv(s.points, csvColumns(DEFAULT_VIEW, s)).split('\r\n');
+    const s = buildSeries(monthly, surge, { ...ALL, preset: '12m' }, AT);
+    const rows = toCsv(s.points, csvColumns(ALL, s)).split('\r\n');
     expect(rows[0]).toBe('period,first_month,last_month,partial,published,added_to_kev,ai_credited');
     expect(rows[1]).toBe('2025-12,2025-12,2025-12,no,150,1,3');
-    expect(exportName(s.points, DEFAULT_VIEW, 'csv')).toBe('cverdict-cves-2025-12-to-2026-11.csv');
-    expect(exportName(s.points, { ...DEFAULT_VIEW, group: 'year' }, 'png')).toBe('cverdict-cves-2025-12-to-2026-11-year.png');
+    expect(exportName(s.points, ALL, 'csv')).toBe('cverdict-cves-2025-12-to-2026-11.csv');
+    expect(exportName(s.points, { ...ALL, group: 'year' }, 'png')).toBe('cverdict-cves-2025-12-to-2026-11-year.png');
   });
 });
 
 describe('xTicks', () => {
-  const pts = (group: 'month' | 'quarter' | 'year', v: Partial<View> = {}) => buildSeries(monthly, surge, { ...DEFAULT_VIEW, group, ...v }, AT).points;
+  const pts = (group: 'month' | 'quarter' | 'year', v: Partial<View> = {}) => buildSeries(monthly, surge, { ...ALL, group, ...v }, AT).points;
 
   it('labels years on long ranges and months on short ones, never touching', () => {
     const all = xTicks(pts('month'), 'month', 1000);
@@ -274,5 +281,48 @@ describe('xTicks', () => {
     }
     expect(xTicks(pts('quarter', { preset: '12m' }), 'quarter', 800)[0].label).toBe('Q4 2025');
     expect(xTicks([], 'month', 100)).toEqual([]);
+  });
+});
+
+describe('by source', () => {
+  const at = (v: Partial<View>) => buildSeries(monthly, surge, { ...ALL, ...v }, AT);
+
+  it('takes the biggest publishers of the last 12 months, WordPress CNAs as one, biggest first', () => {
+    expect(at({ source: true }).sources.map((g) => g.key)).toEqual(['wordpress', 'linux', 'mitre']);
+  });
+
+  it('splits each month into everything else and those sources, summing to the total', () => {
+    const p = at({ source: true }).points.at(-2)!;
+    expect(p.sources).toEqual([p.value - 31, 20, 10, 1]);
+    // Before Wordfence and Linux published, only mitre has a layer.
+    const early = at({ source: true }).points[0];
+    expect(early.sources).toEqual([early.value - 1, 0, 0, 1]);
+  });
+
+  it('follows the filters: an excluded CNA adds nothing, and severity narrows every layer', () => {
+    expect(at({ source: true, cnaOut: ['wordfence'] }).points.at(-2)!.sources![1]).toBe(0);
+    expect(at({ source: true, sev: ['high'] }).points.at(-2)!.sources).toEqual([10, 0, 10, 0]);
+  });
+
+  it('round-trips through the URL and the CSV, never with severity at the same time', () => {
+    const v = q('view=source');
+    expect([v.source, v.stack]).toEqual([true, false]);
+    expect(viewQuery(v).view).toBe('source');
+    const s = buildSeries(monthly, surge, v, AT);
+    expect(csvColumns(v, s).map((c) => c.head)).toEqual(expect.arrayContaining(['other_cnas', 'wordpress', 'linux', 'mitre']));
+  });
+});
+
+describe('milestones', () => {
+  it('reads the CNAs first months from surge.json, and adds the KEV launch', () => {
+    const first = shiftMonth('1999-01', N - 24);
+    expect(milestones(surge, filterIndex(surge))).toEqual(
+      [
+        { month: '2021-11', label: 'CISA KEV launches' },
+        { month: first, label: 'WordPress CNAs start' },
+        { month: first, label: 'Linux kernel becomes a CNA' },
+      ].sort((a, b) => (a.month < b.month ? -1 : 1)),
+    );
+    expect(milestones(null, null)).toEqual([{ month: '2021-11', label: 'CISA KEV launches' }]);
   });
 });

@@ -37,6 +37,8 @@ export function Spark({ monthly, generatedAt, lit, height = 72 }: { monthly: rea
           </defs>
           <path class="spark__area" d={`${line}L${x(rows.length - 1)} ${H}L${x(0)} ${H}Z`} fill="url(#spark-fill)" />
           <path class="spark__line" d={line} pathLength={1} />
+          {/* The scan head: rides the line as it draws, then fades (CSS offset-path). */}
+          <circle class="spark__head" r={3} style={`offset-path: path('${line}')`} />
           {dots.map(({ r, i }) => (
             <circle key={r.month} class="spark__dot" cx={x(i)} cy={y(r.published)} r={3.5} />
           ))}
