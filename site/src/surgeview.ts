@@ -29,6 +29,18 @@ export const BAND_LABELS: Readonly<Record<SeverityBand, string>> = { critical: '
 export const WORDPRESS_CNAS: readonly string[] = ['wordfence', 'wpscan', 'patchstack'];
 export const KERNEL_CNAS: readonly string[] = ['linux'];
 
+/** "By source": this many of the biggest publishers get their own layer; the rest is "Everything else". */
+export const SOURCE_TOP = 4;
+export const OTHER_SOURCE_LABEL = 'Everything else';
+
+/** A layer of "By source": one CNA, or the WordPress plugin CNAs together. */
+export interface SourceGroup {
+  key: string;
+  label: string;
+  /** CNA indexes in surge.json. */
+  cnas: number[];
+}
+
 export interface View {
   /** Used when `from` and `to` are both null. */
   preset: Preset;
@@ -41,6 +53,8 @@ export interface View {
   sev: SeverityBand[];
   /** Stack the bands instead of drawing one line. */
   stack: boolean;
+  /** Stack by source (SOURCES) instead. Never both: a view sets at most one. */
+  source: boolean;
   /** Only this CNA (lower case), or null. */
   cnaOnly: string | null;
   /** Leave these CNAs out (lower case). Ignored while cnaOnly is set. */
@@ -62,6 +76,7 @@ export const DEFAULT_VIEW: View = {
   count: 'published',
   sev: [],
   stack: false,
+  source: false,
   cnaOnly: null,
   cnaOut: [],
   kev: false,
@@ -93,6 +108,7 @@ export function readView(q: URLSearchParams): View {
   v.sev = SEVERITY_BANDS.filter((b) => sev.includes(b));
   if (v.sev.length === SEVERITY_BANDS.length) v.sev = [];
   v.stack = q.get('view') === 'severity';
+  v.source = q.get('view') === 'source';
   for (const raw of (q.get('cna') ?? '').toLowerCase().split(',')) {
     const part = raw.trim();
     const out = part.startsWith('-');
@@ -123,7 +139,7 @@ export function viewQuery(v: View): Record<(typeof VIEW_KEYS)[number], string | 
     group: v.group === 'month' ? null : v.group,
     count: v.count === 'published' ? null : v.count,
     sev: v.sev.length && v.sev.length < SEVERITY_BANDS.length ? SEVERITY_BANDS.filter((b) => v.sev.includes(b)).join(',') : null,
-    view: v.stack ? 'severity' : null,
+    view: v.stack ? 'severity' : v.source ? 'source' : null,
     cna,
     kev: v.kev ? '1' : null,
     scale: v.log ? 'log' : null,
@@ -201,6 +217,34 @@ export function monthBands(surge: SurgeFile, idx: FilterIndex, i: number, sel: {
     if (r) for (let b = 0; b < out.length; b++) out[b] = Math.max(0, out[b] - r[b]);
   }
   return out;
+}
+
+/** Moments that shaped the curve, for markers on the flood chart. */
+export interface Milestone {
+  month: string;
+  label: string;
+}
+
+/** CISA published the KEV catalog with BOD 22-01 on 3 November 2021. */
+export const KEV_LAUNCH = '2021-11';
+
+/**
+ * The first month the WordPress plugin CNAs and the Linux kernel CNA published, read from
+ * surge.json (so they cannot drift from the data), and the KEV launch. Oldest first.
+ */
+export function milestones(surge: SurgeFile | null, idx: FilterIndex | null): Milestone[] {
+  const out: Milestone[] = [{ month: KEV_LAUNCH, label: 'CISA KEV launches' }];
+  if (surge && idx) {
+    const firstOf = (keys: readonly string[]) => {
+      const froms = keys.map((k) => idx.byKey.get(k)).filter((c): c is number => c !== undefined).map((c) => surge.cnas[c].from);
+      return froms.length ? shiftMonth(surge.start, Math.min(...froms)) : null;
+    };
+    const wp = firstOf(WORDPRESS_CNAS);
+    const kernel = firstOf(KERNEL_CNAS);
+    if (wp) out.push({ month: wp, label: 'WordPress CNAs start' });
+    if (kernel) out.push({ month: kernel, label: 'Linux kernel becomes a CNA' });
+  }
+  return out.sort((a, b) => (a.month < b.month ? -1 : 1));
 }
 
 // ── range and grouping ──
@@ -298,6 +342,8 @@ export interface Point {
   value: number;
   /** Severity split of `value`, in SEVERITY_BANDS order (zero for bands the filter leaves out). Null without surge.json or for Reserved. */
   bands: number[] | null;
+  /** Split of `value` by source: everything else, then Series.sources in order. Null without surge.json or for Reserved. */
+  sources: number[] | null;
   /** In CISA KEV, by publication month, with the same CNA and severity filters. Null without surge.json. */
   kevpub: number | null;
   /** Added to CISA KEV that period (by listing month); never filtered. */
@@ -320,6 +366,8 @@ export interface Series {
   filtersReady: boolean;
   /** The view narrows the count with filters that apply right now. */
   narrowed: boolean;
+  /** The "By source" layers above "Everything else", biggest first (empty without surge.json). */
+  sources: SourceGroup[];
 }
 
 export function buildSeries(monthly: readonly Month[], surgeFile: SurgeFile | null | undefined, v: View, generatedAt: string): Series {
@@ -335,16 +383,22 @@ export function buildSeries(monthly: readonly Month[], surgeFile: SurgeFile | nu
   const sum = (a: readonly number[]) => a.reduce((x, y) => x + y, 0);
 
   // Per month values, computed once.
-  const cache = new Map<number, { value: number; bands: number[] | null; kevpub: number | null }>();
+  const cache = new Map<number, { value: number; bands: number[] | null; sources: number[] | null; kevpub: number | null }>();
+  // The biggest publishers of the last 12 complete months, and the CNAs of each that the filters let through.
+  const groups = surge && idx ? sourceGroups(surge, idx, progress.partial ? lastIdx - 1 : lastIdx) : [];
+  const allowed = (c: number) => (sel.only !== null ? sel.only === c : !sel.out.includes(c));
+  const sourceCnas = groups.map((g) => g.cnas.filter(allowed));
   const monthAt = (i: number) => {
     let c = cache.get(i);
     if (c) return c;
     const m = monthly[i];
     if (!usePublishedSplit) {
-      c = { value: v.count === 'reserved' ? m.reserved : m.published, bands: null, kevpub: surge && idx ? sum(keep(monthBands(surge, idx, i, sel, true))) : null };
+      c = { value: v.count === 'reserved' ? m.reserved : m.published, bands: null, sources: null, kevpub: surge && idx ? sum(keep(monthBands(surge, idx, i, sel, true))) : null };
     } else {
       const bands = keep(monthBands(surge, idx, i, sel, v.kev));
-      c = { value: narrowed ? sum(bands) : m.published, bands, kevpub: sum(keep(monthBands(surge, idx, i, sel, true))) };
+      const value = narrowed ? sum(bands) : m.published;
+      const named = sourceCnas.map((cs) => cs.reduce((a, cn) => a + sum(keep(monthBands(surge, idx, i, { only: cn, out: [] }, v.kev))), 0));
+      c = { value, bands, sources: [Math.max(0, value - sum(named)), ...named], kevpub: sum(keep(monthBands(surge, idx, i, sel, true))) };
     }
     cache.set(i, c);
     return c;
@@ -356,13 +410,14 @@ export function buildSeries(monthly: readonly Month[], surgeFile: SurgeFile | nu
     const key = bucketKey(m.month, v.group);
     let p = points[points.length - 1];
     if (!p || p.key !== key) {
-      p = { key, label: bucketLabel(key, v.group), first: m.month, last: m.month, partial: false, value: 0, bands: null, kevpub: null, kevadd: 0, ai: 0, rejected: 0, prev: 0 };
+      p = { key, label: bucketLabel(key, v.group), first: m.month, last: m.month, partial: false, value: 0, bands: null, sources: null, kevpub: null, kevadd: 0, ai: 0, rejected: 0, prev: 0 };
       points.push(p);
     }
     const c = monthAt(i);
     p.last = m.month;
     p.value += c.value;
     if (c.bands) p.bands = (p.bands ?? ZERO()).map((n, b) => n + c.bands![b]);
+    if (c.sources) p.sources = (p.sources ?? c.sources.map(() => 0)).map((n, k) => n + c.sources![k]);
     if (c.kevpub !== null) p.kevpub = (p.kevpub ?? 0) + c.kevpub;
     p.kevadd += m.kev_added;
     p.ai += m.ai;
@@ -379,7 +434,30 @@ export function buildSeries(monthly: readonly Month[], surgeFile: SurgeFile | nu
       }
     }
   }
-  return { points, range, progress, filtersReady: surge !== null, narrowed };
+  return { points, range, progress, filtersReady: surge !== null, narrowed, sources: groups };
+}
+
+/**
+ * The SOURCE_TOP biggest publishers over the 12 months up to month index `lastComplete`: each CNA on
+ * its own, the WordPress plugin CNAs as one. Biggest first.
+ */
+export function sourceGroups(surge: SurgeFile, idx: FilterIndex, lastComplete: number): SourceGroup[] {
+  const wp = WORDPRESS_CNAS.map((k) => idx.byKey.get(k)).filter((c): c is number => c !== undefined);
+  const candidates: SourceGroup[] = wp.length ? [{ key: 'wordpress', label: 'WordPress plugins', cnas: wp }] : [];
+  idx.cnas.forEach((c, i) => {
+    if (!wp.includes(i)) candidates.push({ key: c.key, label: c.label, cnas: [i] });
+  });
+  const volume = (g: SourceGroup) => {
+    let t = 0;
+    for (const c of g.cnas) for (let i = lastComplete - 11; i <= lastComplete; i++) for (const n of cnaRow(surge, c, i) ?? []) t += n;
+    return t;
+  };
+  return candidates
+    .map((g) => ({ g, v: volume(g) }))
+    .filter((x) => x.v > 0)
+    .sort((a, b) => b.v - a.v)
+    .slice(0, SOURCE_TOP)
+    .map((x) => x.g);
 }
 
 /** now / then - 1 for a point, or null without a year-earlier value above zero. */
@@ -435,15 +513,16 @@ const csvCell = (v: number | string | null): string => {
 };
 
 /** The columns on screen, in the order the legend shows them. */
-export function csvColumns(v: View, s: Pick<Series, 'narrowed' | 'filtersReady'>): CsvColumn[] {
+export function csvColumns(v: View, s: Pick<Series, 'narrowed' | 'filtersReady'> & Partial<Pick<Series, 'sources'>>): CsvColumn[] {
   const cols: CsvColumn[] = [
     { head: 'period', get: (p) => p.key },
     { head: 'first_month', get: (p) => p.first },
     { head: 'last_month', get: (p) => p.last },
     { head: 'partial', get: (p) => (p.partial ? 'yes' : 'no') },
   ];
-  const stacked = v.stack && v.count === 'published' && s.filtersReady;
-  if (stacked) for (const [b, band] of SEVERITY_BANDS.entries()) if (!v.sev.length || v.sev.includes(band)) cols.push({ head: band, get: (p) => p.bands?.[b] ?? null });
+  const split = v.count === 'published' && s.filtersReady;
+  if (split && v.stack) for (const [b, band] of SEVERITY_BANDS.entries()) if (!v.sev.length || v.sev.includes(band)) cols.push({ head: band, get: (p) => p.bands?.[b] ?? null });
+  if (split && v.source) for (const [k, key] of ['other_cnas', ...(s.sources ?? []).map((g) => g.key)].entries()) cols.push({ head: key, get: (p) => p.sources?.[k] ?? null });
   cols.push({ head: v.count, get: (p) => p.value });
   if (v.compare) cols.push({ head: `${v.count}_year_earlier`, get: (p) => p.prev });
   for (const o of visibleOverlays(v, s)) cols.push({ head: o === 'kevpub' ? 'in_kev_by_publication' : o === 'kevadd' ? 'added_to_kev' : 'ai_credited', get: (p) => (o === 'kevpub' ? p.kevpub : o === 'kevadd' ? p.kevadd : p.ai) });

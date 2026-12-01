@@ -20,6 +20,7 @@ import {
   withPreset,
   xTicks,
   zoomTo,
+  milestones,
   type View,
 } from './surgeview';
 
@@ -274,5 +275,48 @@ describe('xTicks', () => {
     }
     expect(xTicks(pts('quarter', { preset: '12m' }), 'quarter', 800)[0].label).toBe('Q4 2025');
     expect(xTicks([], 'month', 100)).toEqual([]);
+  });
+});
+
+describe('by source', () => {
+  const at = (v: Partial<View>) => buildSeries(monthly, surge, { ...DEFAULT_VIEW, ...v }, AT);
+
+  it('takes the biggest publishers of the last 12 months, WordPress CNAs as one, biggest first', () => {
+    expect(at({ source: true }).sources.map((g) => g.key)).toEqual(['wordpress', 'linux', 'mitre']);
+  });
+
+  it('splits each month into everything else and those sources, summing to the total', () => {
+    const p = at({ source: true }).points.at(-2)!;
+    expect(p.sources).toEqual([p.value - 31, 20, 10, 1]);
+    // Before Wordfence and Linux published, only mitre has a layer.
+    const early = at({ source: true }).points[0];
+    expect(early.sources).toEqual([early.value - 1, 0, 0, 1]);
+  });
+
+  it('follows the filters: an excluded CNA adds nothing, and severity narrows every layer', () => {
+    expect(at({ source: true, cnaOut: ['wordfence'] }).points.at(-2)!.sources![1]).toBe(0);
+    expect(at({ source: true, sev: ['high'] }).points.at(-2)!.sources).toEqual([10, 0, 10, 0]);
+  });
+
+  it('round-trips through the URL and the CSV, never with severity at the same time', () => {
+    const v = q('view=source');
+    expect([v.source, v.stack]).toEqual([true, false]);
+    expect(viewQuery(v).view).toBe('source');
+    const s = buildSeries(monthly, surge, v, AT);
+    expect(csvColumns(v, s).map((c) => c.head)).toEqual(expect.arrayContaining(['other_cnas', 'wordpress', 'linux', 'mitre']));
+  });
+});
+
+describe('milestones', () => {
+  it('reads the CNAs first months from surge.json, and adds the KEV launch', () => {
+    const first = shiftMonth('1999-01', N - 24);
+    expect(milestones(surge, filterIndex(surge))).toEqual(
+      [
+        { month: '2021-11', label: 'CISA KEV launches' },
+        { month: first, label: 'WordPress CNAs start' },
+        { month: first, label: 'Linux kernel becomes a CNA' },
+      ].sort((a, b) => (a.month < b.month ? -1 : 1)),
+    );
+    expect(milestones(null, null)).toEqual([{ month: '2021-11', label: 'CISA KEV launches' }]);
   });
 });
