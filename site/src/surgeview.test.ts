@@ -60,7 +60,7 @@ const surge = surgeFile();
 const q = (s: string) => readView(new URLSearchParams(s));
 
 /** The plain line over every year: what the range and series tests measure against. */
-const ALL: View = { ...DEFAULT_VIEW, preset: 'all', stack: false };
+const ALL: View = { ...DEFAULT_VIEW, preset: 'all' };
 
 describe('view <-> URL', () => {
   it('the default view has a clean URL', () => {
@@ -70,14 +70,14 @@ describe('view <-> URL', () => {
   });
 
   it('round-trips every control', () => {
-    const s = '?from=2024-01&to=2026-11&group=quarter&count=reserved&sev=critical,high&cna=-wordfence,-patchstack&kev=1&scale=log&compare=1&lines=kevpub';
+    const s = '?from=2024-01&to=2026-11&group=quarter&count=reserved&sev=critical,high&view=severity&cna=-wordfence,-patchstack&kev=1&scale=log&compare=1&lines=kevpub';
     const v = q(s.slice(1));
     expect(v).toMatchObject({ from: '2024-01', to: '2026-11', group: 'quarter', count: 'reserved', sev: ['critical', 'high'], stack: true, cnaOnly: null, cnaOut: ['wordfence', 'patchstack'], kev: true, log: true, compare: true, lines: ['kevpub'] });
     expect(viewSearch(v)).toBe(s);
     expect(viewSearch(q('range=24m'))).toBe('?range=24m');
-    // The default is five years by severity: all years and the plain line are the ones named.
-    expect(viewSearch(q('range=all&view=total'))).toBe('?range=all&view=total');
-    expect(q('view=total')).toMatchObject({ stack: false, source: false, preset: '5y' });
+    // The default is the plain total over five years: every year is the range that gets named.
+    expect(viewSearch(q('range=all'))).toBe('?range=all');
+    expect(q('')).toMatchObject({ stack: false, source: false, preset: '5y' });
     expect(viewSearch(q('lines=none'))).toBe('?lines=none');
   });
 

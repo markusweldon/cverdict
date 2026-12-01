@@ -68,7 +68,7 @@ export interface View {
 
 export const DEFAULT_LINES: readonly Overlay[] = ['kevadd', 'ai'];
 
-/** The chart opens on the last five years, stacked by severity: where the surge is, and what it is made of. */
+/** The chart opens on the plain total over the last five years: where the surge is, before the old flat years. */
 export const DEFAULT_VIEW: View = {
   preset: '5y',
   from: null,
@@ -76,7 +76,7 @@ export const DEFAULT_VIEW: View = {
   group: 'month',
   count: 'published',
   sev: [],
-  stack: true,
+  stack: false,
   source: false,
   cnaOnly: null,
   cnaOut: [],
@@ -108,10 +108,8 @@ export function readView(q: URLSearchParams): View {
   const sev = (q.get('sev') ?? '').toLowerCase().split(',');
   v.sev = SEVERITY_BANDS.filter((b) => sev.includes(b));
   if (v.sev.length === SEVERITY_BANDS.length) v.sev = [];
-  // No view parameter is the default (severity); "total" is the plain line.
-  const shown = q.get('view');
-  v.source = shown === 'source';
-  v.stack = !v.source && shown !== 'total';
+  v.stack = q.get('view') === 'severity';
+  v.source = q.get('view') === 'source';
   for (const raw of (q.get('cna') ?? '').toLowerCase().split(',')) {
     const part = raw.trim();
     const out = part.startsWith('-');
@@ -142,7 +140,7 @@ export function viewQuery(v: View): Record<(typeof VIEW_KEYS)[number], string | 
     group: v.group === 'month' ? null : v.group,
     count: v.count === 'published' ? null : v.count,
     sev: v.sev.length && v.sev.length < SEVERITY_BANDS.length ? SEVERITY_BANDS.filter((b) => v.sev.includes(b)).join(',') : null,
-    view: v.source ? 'source' : v.stack ? null : 'total',
+    view: v.stack ? 'severity' : v.source ? 'source' : null,
     cna,
     kev: v.kev ? '1' : null,
     scale: v.log ? 'log' : null,

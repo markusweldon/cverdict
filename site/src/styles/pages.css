@@ -3535,8 +3535,8 @@ circle.dc__kev {
 }
 
 /*
- * Severity (CVSS): the usual scanner scheme, from deep crimson to lavender, none in grey. Crimson and
- * not KEV red, orange-red and amber and not the tier orange and yellow, so the KEV lines stay apart.
+ * Severity (CVSS): one blue ramp, deepest for Critical, grey for none. Never red, orange or yellow,
+ * which mean Exploited, Likely next and Watch across the site, and clear of the violet AI line.
  */
 .s-sev {
   color: var(--sev);
@@ -3545,35 +3545,35 @@ circle.dc__kev {
 }
 
 .s-sev--critical {
-  --sev: #c0264d;
+  --sev: #2f6bff;
 }
 
 .s-sev--high {
-  --sev: #f0663a;
+  --sev: #5b91ff;
 }
 
 .s-sev--medium {
-  --sev: #e7a83e;
+  --sev: #8db3ff;
 }
 
 .s-sev--low {
-  --sev: #8f9bd8;
+  --sev: #c3d6ff;
 }
 
 .s-sev--none {
   --sev: color-mix(in srgb, var(--text) 22%, var(--surface));
 }
 
-:root[data-theme='light'] .s-sev--critical { --sev: #a3123a; }
-:root[data-theme='light'] .s-sev--high { --sev: #d4471b; }
-:root[data-theme='light'] .s-sev--medium { --sev: #b97a0f; }
-:root[data-theme='light'] .s-sev--low { --sev: #5f6bb8; }
+:root[data-theme='light'] .s-sev--critical { --sev: #1e3fae; }
+:root[data-theme='light'] .s-sev--high { --sev: #2f63e8; }
+:root[data-theme='light'] .s-sev--medium { --sev: #6f98f5; }
+:root[data-theme='light'] .s-sev--low { --sev: #adc6fb; }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .s-sev--critical { --sev: #a3123a; }
-  :root:not([data-theme]) .s-sev--high { --sev: #d4471b; }
-  :root:not([data-theme]) .s-sev--medium { --sev: #b97a0f; }
-  :root:not([data-theme]) .s-sev--low { --sev: #5f6bb8; }
+  :root:not([data-theme]) .s-sev--critical { --sev: #1e3fae; }
+  :root:not([data-theme]) .s-sev--high { --sev: #2f63e8; }
+  :root:not([data-theme]) .s-sev--medium { --sev: #6f98f5; }
+  :root:not([data-theme]) .s-sev--low { --sev: #adc6fb; }
 }
 
 .mc__band {
