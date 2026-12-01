@@ -16,10 +16,10 @@ import { dailyAt, dailyTakeaway, kevByDay, lastDayPartial, type DayRow } from '.
 import { cnaName, fmtInt, fmtMonth, fmtPct } from '../format';
 import { chartYears } from '../kevlag';
 import { useCountUp, useData, useReveal, useTitle } from '../hooks';
-import { SPARK_MONTHS, Spark } from '../components/Spark';
+import { Spark, sparkRows } from '../components/Spark';
 import { href } from '../router';
 import { knob, useStore } from '../state';
-import { LEDE_FALLBACK, busiestComplete, growth, kevGrowth, ledeText, riskRows, shiftMonth, windowLabel } from '../surge';
+import { LEDE_FALLBACK, busiestComplete, growth, kevGrowth, ledeText, riskRows, windowLabel } from '../surge';
 
 function DailyTable({ days, kev, kevReady, partialLast }: { days: readonly DayRow[]; kev: ReadonlyMap<string, number>; kevReady: boolean; partialLast: boolean }) {
   return (
@@ -108,6 +108,7 @@ function Hero({ stats, ytd }: { stats: StatsFile; ytd: number }) {
   const kevYear = m.filter((x) => x.month.startsWith(`${year}-`)).reduce((a, x) => a + x.kev_added, 0);
   const g = growth(m, stats.generated_at);
   const kg = kevGrowth(m, g);
+  const spark = sparkRows(m, stats.generated_at);
   const tiles: { label: string; value: number; format: (v: number) => string; note: string }[] = [
     { label: `${year} so far`, value: ytd, format: fmtInt, note: prevSame > 0 ? `${ytd >= prevSame ? '+' : ''}${fmtPct(ytd / prevSame - 1)} vs the same days of ${year - 1}` : '' },
     { label: 'Busiest month ever', value: peak.published, format: fmtInt, note: fmtMonth(peak.month) },
@@ -132,11 +133,13 @@ function Hero({ stats, ytd }: { stats: StatsFile; ytd: number }) {
               </>
             )}
           </p>
-          <Spark monthly={stats.monthly} lit={g} />
-          <p class="sh__axis mono" aria-hidden="true">
-            <span>{fmtMonth(shiftMonth(last.month, 1 - Math.min(SPARK_MONTHS, m.length)))}</span>
-            <span>{fmtMonth(last.month)}</span>
-          </p>
+          <Spark monthly={stats.monthly} generatedAt={stats.generated_at} lit={g} />
+          {spark.length > 1 && (
+            <p class="sh__axis mono" aria-hidden="true">
+              <span>{fmtMonth(spark[0].month)}</span>
+              <span>{fmtMonth(spark[spark.length - 1].month)}</span>
+            </p>
+          )}
         </div>
       )}
       <ul class="tiles sh__tiles">

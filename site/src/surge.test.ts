@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LEDE_FALLBACK, busiestComplete, growth, kevGrowth, ledeText, monthProgress, onPace, riskRows, riskTakeaway, shiftMonth, windowLabel, type MonthRow } from './surge';
+import { SPARK_MONTHS, sparkRows } from './components/Spark';
 
 /** Consecutive months from `start`, one published count each. */
 const months = (start: string, counts: number[]): MonthRow[] => counts.map((published, i) => ({ month: shiftMonth(start, i), published }));
@@ -183,5 +184,22 @@ describe('the risk chart', () => {
     expect(kevGrowth(monthly, g)).toEqual({ now: 24, before: 20, ratio: 1.2 });
     expect(kevGrowth(monthly, null)).toBeNull();
     expect(kevGrowth(months(2026, 3000, 12), g)).toBeNull();
+  });
+});
+
+describe('sparkRows', () => {
+  // 40 months, the last one December 2026 with only its first hours of data.
+  const monthly = Array.from({ length: 40 }, (_, i) => ({ month: shiftMonth('2023-09', i), published: 1000 + i }));
+  monthly[monthly.length - 1].published = 12;
+
+  it('leaves out the month generated_at falls in, so a new month never reads as a collapse', () => {
+    const rows = sparkRows(monthly, '2026-12-01T04:00:00Z');
+    expect(rows[rows.length - 1].month).toBe('2026-11');
+    expect(rows).toHaveLength(SPARK_MONTHS);
+    expect(rows[0].month).toBe('2023-12');
+  });
+
+  it('keeps the last month once it is complete', () => {
+    expect(sparkRows(monthly, '2027-01-01T04:00:00Z').at(-1)?.month).toBe('2026-12');
   });
 });

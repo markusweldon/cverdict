@@ -432,7 +432,7 @@ function TrendsCard({ stats, on }: { stats: StatsFile | null; on: boolean }) {
           <p class="tour__text">
             CVEs in {windowLabel(g.start, g.end)} against a year earlier.{kg ? ` KEV additions: ${kg.ratio.toFixed(1)}×.` : ''}
           </p>
-          {on && <Spark monthly={stats.monthly} lit={g} height={52} />}
+          {on && <Spark monthly={stats.monthly} generatedAt={stats.generated_at} lit={g} height={52} />}
         </>
       ) : (
         <p class="tour__text">CVE volume since 1999, and why most of it is not risk.</p>

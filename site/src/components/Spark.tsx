@@ -1,14 +1,24 @@
 /**
  * CVEs per month over the last three years as a line with a soft fill, the months of `lit` marked
  * with dots. It draws itself in once (CSS), in pixels so the dots stay round at any width.
+ * Complete months only: the month `generatedAt` falls in is left out, or on its first days it would
+ * read as a collapse (sparkRows).
  */
 import { useWidth } from '../hooks';
+import { completeMonths } from '../surge';
 
 export const SPARK_MONTHS = 36;
 
-export function Spark({ monthly, lit, height = 72 }: { monthly: readonly { month: string; published: number }[]; lit: { start: string; end: string } | null; height?: number }) {
+type SparkRow = { month: string; published: number };
+
+/** The months a spark draws: the last SPARK_MONTHS complete ones. */
+export function sparkRows<T extends SparkRow>(monthly: readonly T[], generatedAt: string): readonly T[] {
+  return completeMonths(monthly, generatedAt).slice(-SPARK_MONTHS);
+}
+
+export function Spark({ monthly, generatedAt, lit, height = 72 }: { monthly: readonly SparkRow[]; generatedAt: string; lit: { start: string; end: string } | null; height?: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
-  const rows = monthly.slice(-SPARK_MONTHS);
+  const rows = sparkRows(monthly, generatedAt);
   const H = height;
   const max = Math.max(1, ...rows.map((r) => r.published));
   const x = (i: number) => 4 + (rows.length > 1 ? (i * (W - 8)) / (rows.length - 1) : (W - 8) / 2);
