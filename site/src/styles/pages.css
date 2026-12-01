@@ -3534,7 +3534,10 @@ circle.dc__kev {
   opacity: 0.35;
 }
 
-/* Severity: one neutral ramp from the text colour, so it never reads as a tier or as KEV red. */
+/*
+ * Severity (CVSS): the usual scanner scheme, from deep crimson to lavender, none in grey. Crimson and
+ * not KEV red, orange-red and amber and not the tier orange and yellow, so the KEV lines stay apart.
+ */
 .s-sev {
   color: var(--sev);
   stroke: var(--sev);
@@ -3542,23 +3545,35 @@ circle.dc__kev {
 }
 
 .s-sev--critical {
-  --sev: color-mix(in srgb, var(--text) 92%, var(--surface));
+  --sev: #c0264d;
 }
 
 .s-sev--high {
-  --sev: color-mix(in srgb, var(--text) 68%, var(--surface));
+  --sev: #f0663a;
 }
 
 .s-sev--medium {
-  --sev: color-mix(in srgb, var(--text) 47%, var(--surface));
+  --sev: #e7a83e;
 }
 
 .s-sev--low {
-  --sev: color-mix(in srgb, var(--text) 30%, var(--surface));
+  --sev: #8f9bd8;
 }
 
 .s-sev--none {
-  --sev: color-mix(in srgb, var(--text) 16%, var(--surface));
+  --sev: color-mix(in srgb, var(--text) 22%, var(--surface));
+}
+
+:root[data-theme='light'] .s-sev--critical { --sev: #a3123a; }
+:root[data-theme='light'] .s-sev--high { --sev: #d4471b; }
+:root[data-theme='light'] .s-sev--medium { --sev: #b97a0f; }
+:root[data-theme='light'] .s-sev--low { --sev: #5f6bb8; }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .s-sev--critical { --sev: #a3123a; }
+  :root:not([data-theme]) .s-sev--high { --sev: #d4471b; }
+  :root:not([data-theme]) .s-sev--medium { --sev: #b97a0f; }
+  :root:not([data-theme]) .s-sev--low { --sev: #5f6bb8; }
 }
 
 .mc__band {

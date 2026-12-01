@@ -38,6 +38,7 @@ import {
   type Overlay,
   type Point,
   type View,
+  DEFAULT_VIEW,
   OTHER_SOURCE_LABEL,
   milestones,
 } from '../surgeview';
@@ -147,7 +148,7 @@ export function MonthlyChart({ monthly, generatedAt, surge: surgeProp }: Monthly
   const svgRef = useRef<SVGSVGElement>(null);
   const down = useRef<{ x: number; y: number; type: string; i: number; dragging: boolean } | null>(null);
   const suppressClick = useRef(false);
-  const beforeZoom = useRef<View['preset']>('all');
+  const beforeZoom = useRef<View['preset']>(DEFAULT_VIEW.preset);
 
   // A new series (a filter, a range) can be shorter: drop a pick that no longer exists.
   useEffect(() => {

@@ -68,14 +68,15 @@ export interface View {
 
 export const DEFAULT_LINES: readonly Overlay[] = ['kevadd', 'ai'];
 
+/** The chart opens on the last five years, stacked by severity: where the surge is, and what it is made of. */
 export const DEFAULT_VIEW: View = {
-  preset: 'all',
+  preset: '5y',
   from: null,
   to: null,
   group: 'month',
   count: 'published',
   sev: [],
-  stack: false,
+  stack: true,
   source: false,
   cnaOnly: null,
   cnaOut: [],
@@ -107,8 +108,10 @@ export function readView(q: URLSearchParams): View {
   const sev = (q.get('sev') ?? '').toLowerCase().split(',');
   v.sev = SEVERITY_BANDS.filter((b) => sev.includes(b));
   if (v.sev.length === SEVERITY_BANDS.length) v.sev = [];
-  v.stack = q.get('view') === 'severity';
-  v.source = q.get('view') === 'source';
+  // No view parameter is the default (severity); "total" is the plain line.
+  const shown = q.get('view');
+  v.source = shown === 'source';
+  v.stack = !v.source && shown !== 'total';
   for (const raw of (q.get('cna') ?? '').toLowerCase().split(',')) {
     const part = raw.trim();
     const out = part.startsWith('-');
@@ -133,13 +136,13 @@ export function viewQuery(v: View): Record<(typeof VIEW_KEYS)[number], string | 
   const sameLines = v.lines.length === DEFAULT_LINES.length && DEFAULT_LINES.every((o) => v.lines.includes(o));
   const cna = v.cnaOnly ? v.cnaOnly : v.cnaOut.length ? v.cnaOut.map((c) => `-${c}`).join(',') : null;
   return {
-    range: !custom && v.preset !== 'all' ? v.preset : null,
+    range: !custom && v.preset !== DEFAULT_VIEW.preset ? v.preset : null,
     from: v.from,
     to: v.to,
     group: v.group === 'month' ? null : v.group,
     count: v.count === 'published' ? null : v.count,
     sev: v.sev.length && v.sev.length < SEVERITY_BANDS.length ? SEVERITY_BANDS.filter((b) => v.sev.includes(b)).join(',') : null,
-    view: v.stack ? 'severity' : v.source ? 'source' : null,
+    view: v.source ? 'source' : v.stack ? null : 'total',
     cna,
     kev: v.kev ? '1' : null,
     scale: v.log ? 'log' : null,
