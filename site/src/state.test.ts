@@ -101,15 +101,15 @@ describe('createStorage', () => {
   it('prefixes keys and survives storage that throws', () => {
     const map = new Map<string, string>();
     const ok = createStorage(() => ({ getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => void map.set(k, v) }) as unknown as Storage, '/repo/');
-    ok.set('theme', 'light');
-    expect(map.get('/repo/theme')).toBe('light');
-    expect(ok.get('theme')).toBe('light');
+    ok.set('knob', '60');
+    expect(map.get('/repo/knob')).toBe('60');
+    expect(ok.get('knob')).toBe('60');
 
     const broken = createStorage(() => {
       throw new DOMException('denied', 'SecurityError');
     }, '/');
-    expect(broken.get('theme')).toBeNull();
-    expect(() => broken.set('theme', 'dark')).not.toThrow();
+    expect(broken.get('knob')).toBeNull();
+    expect(() => broken.set('knob', '50')).not.toThrow();
   });
 });
 

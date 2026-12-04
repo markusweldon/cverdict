@@ -7,9 +7,9 @@ import { dataStatusTip, fmtAge, fmtDateTime } from '../format';
 import { useData, useNow } from '../hooks';
 import { data } from '../data';
 import { href, type Route } from '../router';
-import { overlay, theme, toggleTheme, useStore } from '../state';
+import { overlay, useStore } from '../state';
 import { Dialog } from './Dialog';
-import { IconMoon, IconSearch, IconSource, IconSun, IconX, Mark } from './icons';
+import { IconSearch, IconSource, IconX, Mark } from './icons';
 
 export const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
@@ -144,7 +144,6 @@ function DataStatus() {
 }
 
 export function Header({ route }: { route: Route }) {
-  const mode = useStore(theme);
   const [sheet, setSheet] = useState(false);
   useEffect(() => setSheet(false), [route.name]);
   const el = useRef<HTMLElement>(null);
@@ -202,9 +201,6 @@ export function Header({ route }: { route: Route }) {
             <IconSearch size={14} />
             <span class="searchbtn__text">Search</span>
             <kbd class="kbd">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
-          </button>
-          <button type="button" class="iconbtn" onClick={toggleTheme} aria-label={mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} data-tip={mode === 'dark' ? 'Light theme' : 'Dark theme'}>
-            {mode === 'dark' ? <IconSun /> : <IconMoon />}
           </button>
           <a class="iconbtn top__gh" href={REPO_URL} target="_blank" rel="noopener noreferrer nofollow" aria-label="Source code on GitHub (opens in a new tab)" data-tip="Source & data on GitHub">
             <IconSource />

@@ -1,4 +1,4 @@
-/* Design tokens. Dark is the default; light applies via data-theme or, before JS runs, the OS setting. */
+/* Design tokens. The site is dark only, like openfix.dev: one palette, no theme switch. */
 
 :root {
   color-scheme: dark;
@@ -64,82 +64,9 @@
   --b-accent: color-mix(in srgb, var(--accent) 40%, transparent);
   --b-ai: color-mix(in srgb, var(--ai) 40%, transparent);
 
-  /* Tier text on its own tint; the light theme darkens it to pass AA. */
+  /* Tier text on its own tint. */
   --ink-exploited: var(--exploited);
   --ink-likely: var(--likely);
   --ink-watch: var(--watch);
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --raised: #f4f4f2;
-  --border: #e4e4e0;
-  --border-strong: #d3d3ce;
-  --text: #16181c;
-  --muted: #5b616b;
-  --faint: #686e78;
-  --faint-ui: #8a919c;
-  --accent: #4d7c0f;
-  --on-accent: #ffffff;
-  --exploited: #d92d20;
-  --likely: #c2410c;
-  --watch: #a16207;
-  --quiet: #9ca3af;
-  --ai: #6d28d9;
-  --ok: #15803d;
-  --wf-quiet: #d5d8dd;
-  --wf-watch: #e3cf94;
-  --wf-hover: rgb(0 0 0 / 0.04);
-  --wf-pulse: #a8071a;
-  --wf-pulse-halo: rgb(214 24 40 / 0.6);
-  --wf-ping: rgb(196 14 34 / 0.95);
-  --knob-hi: #ffffff;
-  --knob-lo: #e9e9e5;
-  --glass: rgb(250 250 249 / 0.82);
-  --shadow-pop: 0 24px 56px -18px rgb(22 24 28 / 0.28), 0 2px 8px rgb(22 24 28 / 0.08);
-  --scan: rgb(0 0 0 / 0.02);
-  --grain-opacity: 0.05;
-  --ink-exploited: color-mix(in srgb, var(--exploited) 82%, var(--text));
-  --ink-likely: color-mix(in srgb, var(--likely) 82%, var(--text));
-  --ink-watch: color-mix(in srgb, var(--watch) 82%, var(--text));
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --bg: #fafaf9;
-    --surface: #ffffff;
-    --raised: #f4f4f2;
-    --border: #e4e4e0;
-    --border-strong: #d3d3ce;
-    --text: #16181c;
-    --muted: #5b616b;
-    --faint: #686e78;
-    --faint-ui: #8a919c;
-    --accent: #4d7c0f;
-    --on-accent: #ffffff;
-    --exploited: #d92d20;
-    --likely: #c2410c;
-    --watch: #a16207;
-    --quiet: #9ca3af;
-    --ai: #6d28d9;
-    --ok: #15803d;
-    --wf-quiet: #d5d8dd;
-    --wf-watch: #e3cf94;
-    --wf-hover: rgb(0 0 0 / 0.04);
-    --wf-pulse: #a8071a;
-    --wf-pulse-halo: rgb(214 24 40 / 0.6);
-    --wf-ping: rgb(196 14 34 / 0.95);
-    --knob-hi: #ffffff;
-    --knob-lo: #e9e9e5;
-    --glass: rgb(250 250 249 / 0.82);
-    --shadow-pop: 0 24px 56px -18px rgb(22 24 28 / 0.28), 0 2px 8px rgb(22 24 28 / 0.08);
-    --scan: rgb(0 0 0 / 0.02);
-    --grain-opacity: 0.05;
-    --ink-exploited: color-mix(in srgb, var(--exploited) 82%, var(--text));
-    --ink-likely: color-mix(in srgb, var(--likely) 82%, var(--text));
-    --ink-watch: color-mix(in srgb, var(--watch) 82%, var(--text));
-  }
-}

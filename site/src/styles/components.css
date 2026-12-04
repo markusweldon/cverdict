@@ -837,11 +837,6 @@ a.chip:hover {
   color: var(--accent);
 }
 
-/* Light: the accent on its own tint is under 4.5:1; darken the text only. */
-:root[data-theme='light'] .row__flag--new {
-  color: color-mix(in srgb, var(--accent) 82%, var(--text));
-}
-
 .row__title {
   overflow: hidden;
   display: -webkit-box;

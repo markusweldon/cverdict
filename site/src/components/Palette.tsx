@@ -8,10 +8,10 @@ import { matches, terms, tierAt } from '../filters';
 import { fmtInt, vendorProduct } from '../format';
 import { useData } from '../hooks';
 import { cveHref, href, navigate } from '../router';
-import { closeOverlay, knob, normalizeName, overlay, toast, toggleTheme, toggleWatch, useStore, watchlist } from '../state';
+import { closeOverlay, knob, normalizeName, overlay, toast, toggleWatch, useStore, watchlist } from '../state';
 import { copyText } from '../ticket';
 import { Dialog } from './Dialog';
-import { IconArrowRight, IconEye, IconKeyboard, IconLayers, IconLink, IconMoon, IconRefresh, IconSearch } from './icons';
+import { IconArrowRight, IconEye, IconKeyboard, IconLayers, IconLink, IconRefresh, IconSearch } from './icons';
 import { TierPill } from './Tier';
 
 interface Item {
@@ -80,7 +80,6 @@ function buildItems(q: string, rows: readonly Row[]): Item[] {
     if (!ts.length || ts.every((t) => `${label} ${hint}`.toLowerCase().includes(t))) out.push({ id: `page-${path}`, group: 'Page', label, hint, icon: <IconArrowRight size={14} />, run: go(path) });
   }
   const actions: Item[] = [
-    { id: 'theme', group: 'Action', label: 'Toggle light / dark theme', icon: <IconMoon size={14} />, run: toggleTheme },
     { id: 'help', group: 'Action', label: 'Keyboard shortcuts', hint: '?', icon: <IconKeyboard size={14} />, run: () => overlay.set('help') },
     { id: 'copy', group: 'Action', label: 'Copy link to this page', icon: <IconLink size={14} />, run: () => void copyText(window.location.href).then((ok) => toast(ok ? 'Link copied' : 'Could not copy', ok ? 'ok' : 'error')) },
     { id: 'knob', group: 'Action', label: `Reset the evidence bar to Balanced (${KNOB_DEFAULT})`, icon: <IconRefresh size={14} />, run: () => knob.set(KNOB_DEFAULT) },

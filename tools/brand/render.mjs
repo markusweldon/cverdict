@@ -42,11 +42,13 @@ if (preview) {
   mkdirSync(preview, { recursive: true });
   const github = { dark: '#0d1117', light: '#ffffff' };
   for (const f of readdirSync(ASSETS).filter((n) => n.endsWith('.svg'))) {
-    const theme = f.includes('-light') ? 'light' : 'dark';
     // 880 px is about the width of a README on github.com; the narrow variants are for phones,
-    // where the README is about 358 px wide.
+    // where the README is about 358 px wide. Every image is dark, on its own card: check it on both
+    // of GitHub's page colours.
     const narrow = f.includes('-narrow-');
-    await shot(f, join(preview, f.replace(/\.svg$/, '.png')), { scale: narrow ? 3 : 2, bg: github[theme], width: narrow ? 358 : f.startsWith('logo') ? 440 : 880 });
+    for (const page of ['dark', 'light']) {
+      await shot(f, join(preview, f.replace(/\.svg$/, `.on-${page}.png`)), { scale: narrow ? 3 : 2, bg: github[page], width: narrow ? 358 : f.startsWith('logo') ? 440 : 880 });
+    }
   }
   console.log(`previews in ${preview}`);
 }

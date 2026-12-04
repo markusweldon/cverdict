@@ -799,17 +799,13 @@
   margin-left: auto;
 }
 
-/* On the verdict's tint, the clock uses the darker tier ink (and a darker label in light) for AA. */
+/* On the verdict's tint, the clock uses the tier ink. */
 .verdict .countdown.is-soon .countdown__time {
   color: var(--ink-likely);
 }
 
 .verdict .countdown.is-overdue .countdown__time {
   color: var(--ink-exploited);
-}
-
-:root[data-theme='light'] .verdict .countdown__label {
-  color: var(--muted);
 }
 
 .cve__grid {
@@ -2149,10 +2145,6 @@ circle.dc__kev {
   color: var(--ok);
 }
 
-:root[data-theme='light'] .source__state--fresh {
-  color: color-mix(in srgb, var(--ok) 82%, var(--text));
-}
-
 .source__state--stale {
   background: var(--t-watch);
   color: var(--ink-watch);
@@ -3090,10 +3082,6 @@ circle.dc__kev {
   outline: none;
 }
 
-:root[data-theme='light'] .input:focus {
-  border-color: var(--accent);
-}
-
 .check__hint {
   margin: 0;
   font-size: 12.5px;
@@ -3168,10 +3156,6 @@ circle.dc__kev {
 
 .check__paste:focus {
   border-color: var(--b-accent);
-}
-
-:root[data-theme='light'] .check__paste:focus {
-  border-color: var(--accent);
 }
 
 .check__controls {
@@ -3562,18 +3546,6 @@ circle.dc__kev {
 
 .s-sev--none {
   --sev: color-mix(in srgb, var(--text) 22%, var(--surface));
-}
-
-:root[data-theme='light'] .s-sev--critical { --sev: #1e3fae; }
-:root[data-theme='light'] .s-sev--high { --sev: #2f63e8; }
-:root[data-theme='light'] .s-sev--medium { --sev: #6f98f5; }
-:root[data-theme='light'] .s-sev--low { --sev: #adc6fb; }
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .s-sev--critical { --sev: #1e3fae; }
-  :root:not([data-theme]) .s-sev--high { --sev: #2f63e8; }
-  :root:not([data-theme]) .s-sev--medium { --sev: #6f98f5; }
-  :root:not([data-theme]) .s-sev--low { --sev: #adc6fb; }
 }
 
 .mc__band {
@@ -5619,18 +5591,6 @@ circle.dc__kev {
 
 .s-src--3 {
   --src: #f5a524;
-}
-
-:root[data-theme='light'] .s-src--0 { --src: #0d9488; }
-:root[data-theme='light'] .s-src--1 { --src: #2563eb; }
-:root[data-theme='light'] .s-src--2 { --src: #db2777; }
-:root[data-theme='light'] .s-src--3 { --src: #b45309; }
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .s-src--0 { --src: #0d9488; }
-  :root:not([data-theme]) .s-src--1 { --src: #2563eb; }
-  :root:not([data-theme]) .s-src--2 { --src: #db2777; }
-  :root:not([data-theme]) .s-src--3 { --src: #b45309; }
 }
 
 .chart__line.s-src {

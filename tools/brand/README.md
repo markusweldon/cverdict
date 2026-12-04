@@ -6,7 +6,7 @@ hand-edit the files in `docs/assets/`; change a script and run it again.
 
 | Command | Writes | Needs |
 | --- | --- | --- |
-| `npm run brand` | `docs/assets/*-dark.svg`, `*-light.svg`, `social-preview.svg` | nothing beyond `npm ci`; reads the live data branch, and OWASP NodeGoat's lockfile at a pinned commit for `check-terminal-*` |
+| `npm run brand` | `docs/assets/*-dark.svg`, `social-preview.svg` | nothing beyond `npm ci`; reads the live data branch, and OWASP NodeGoat's lockfile at a pinned commit for `check-terminal-*` |
 | `npm run brand -- --data <dir>` | the same, from a local data tree (`site/public/data`, a pipeline `--out`) | |
 | `node tools/brand/render.mjs` | `docs/assets/social-preview.png` (1280x640) | Playwright with Chromium |
 | `node tools/brand/render.mjs --preview <dir>` | also every SVG as a 2x PNG on GitHub's light and dark page colours, to check by eye | Playwright |
@@ -29,12 +29,11 @@ used.
 - **Real numbers only.** Every count comes from `meta.json`, `stats.json`, `receipts.json`,
   `batches.json` or a CVE shard, and every image names the run it shows. Points and thresholds come
   from `shared/model.ts`, `shared/contract.ts` and `site/src/state.ts`.
-- **The site's look.** Colours are read from `site/src/styles/tokens.css` (dark from `:root`,
-  light from `:root[data-theme='light']`), icons from `site/src/components/icons.tsx`, and the mark
+- **The site's look.** Colours are read from `site/src/styles/tokens.css` (`:root`), icons from `site/src/components/icons.tsx`, and the mark
   is the site's: a flat noise floor with one signal spike rising out of it.
-- **Both GitHub themes.** Every diagram comes in a dark and a light version, shown with `<picture>`
-  and `prefers-color-scheme`, so it sits on the page in the reader's theme, as the site does. The
-  screenshots and the GIF show the dark theme, the site's default.
+- **Dark only, on its own card.** The site is dark only (like openfix.dev), and so is every image:
+  each sits on its own rounded dark card, so it reads the same on GitHub's light and dark pages.
+  The screenshots and the GIFs are dark too.
 - **Phones too.** The hero (`signal-*`) and the scoring card also come in a 540-wide
   `*-narrow-*` version that `<picture>` shows below 600 px, so their text stays readable on
   GitHub's mobile layout. The other diagrams scale down; their alt text carries every number.

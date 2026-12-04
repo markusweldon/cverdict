@@ -16,7 +16,6 @@ import { fmtDate, fmtInt, HOUR_MS, DAY_MS, plural } from '../format';
 import { prefersReducedMotion } from '../hooks';
 import { EDGE_FADE, freshPerBin, freshSegs, haloSpots, mergeRects, mixColor, parseColor, parseRgba, PULSE_FRAME_MS, pulseLevel, pulsePhase, pulseRegions, RING_W, ringAt, ringRegions, ringSpots, type Rect, type Rgb, type Rgba, type Ring, type Spot, type Tick } from '../pulse';
 import { navigate } from '../router';
-import { theme, useStore } from '../state';
 import { TIER_META } from '../tiers';
 import { IconArrowRight } from './icons';
 
@@ -211,7 +210,6 @@ export function Waterfall({ counts, start, annotations = [], height = 176, summa
   const [active, setActive] = useState<number | null>(null);
   const [via, setVia] = useState<Via>('mouse');
   const [progress, setProgress] = useState(() => (prefersReducedMotion() ? 1 : 0));
-  const mode = useStore(theme);
   const interactive = dayHref !== undefined;
   const [dpr, setDpr] = useState(deviceRatio);
   const frame = useRef<Frame | null>(null);
@@ -284,7 +282,7 @@ export function Waterfall({ counts, start, annotations = [], height = 176, summa
       labels.push({ item: a, x: i * colW + barW / 2, w: Math.ceil(ctx.measureText(a.parts.map((p) => p.text).join(' + ')).width) });
     }
     return placeLabels(labels, width).map(({ item, left, right }) => ({ a: item, left, right }));
-  }, [annotations, bins.length, per, width, start, mode]);
+  }, [annotations, bins.length, per, width, start]);
 
   // A picked column wins over a marked hour.
   const marked = active ?? (mark !== null && mark >= 0 && mark < counts.length ? Math.floor(mark / per) : null);
@@ -398,7 +396,7 @@ export function Waterfall({ counts, start, annotations = [], height = 176, summa
       ctx.fillRect(cross.x, cross.y, 1, cross.h);
     }
     pulseSync.current?.();
-  }, [bins, freshBins, width, height, marked, progress, mode, counts.length, start, dpr]);
+  }, [bins, freshBins, width, height, marked, progress, counts.length, start, dpr]);
 
   // Newly exploited ticks ping: slowly, all together, only while the chart is on screen in a visible
   // tab and motion is welcome. A timer paints about 20 frames a second into small regions only.

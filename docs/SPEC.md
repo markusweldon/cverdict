@@ -348,16 +348,16 @@ Unknown → 404 view. Update `document.title` per route.
 Watchlist (vendors/products) in `localStorage` (try/catch) and `?watch=`; watched items always show, whatever the evidence bar.
 "Since your last visit" badge from `localStorage` timestamp. Respect `prefers-reduced-motion`.
 
-**Visual direction**: "SDR console meets Linear". Dark by default with a light theme toggle (and
-`prefers-color-scheme`). Tokens (dark / light):
+**Visual direction**: "SDR console meets Linear". Dark only, as on openfix.dev: one palette, no theme
+switch. Tokens:
 
-| token | dark | light |
-|---|---|---|
-| bg / surface / raised / border | `#0A0B0D` / `#111317` / `#171A1F` / `#23272E` | `#FAFAF9` / `#FFFFFF` / `#F4F4F2` / `#E4E4E0` |
-| text / muted / faint | `#E6E8EB` / `#8A919C` / `#5B616B` | `#16181C` / `#5B616B` / `#8A919C` |
-| accent (signal) | `#C6F432` | `#4D7C0F` |
-| exploited / likely / watch / quiet | `#FF4D4F` / `#FF8A3D` / `#F5C542` / `#3A3F47` | `#D92D20` / `#C2410C` / `#A16207` / `#9CA3AF` |
-| ai / ok | `#8B7CFF` / `#3DD68C` | `#6D28D9` / `#15803D` |
+| token | value |
+|---|---|
+| bg / surface / raised / border | `#0A0B0D` / `#111317` / `#171A1F` / `#23272E` |
+| text / muted / faint | `#E6E8EB` / `#8A919C` / `#5B616B` |
+| accent (signal) | `#C6F432` |
+| exploited / likely / watch / quiet | `#FF4D4F` / `#FF8A3D` / `#F5C542` / `#3A3F47` |
+| ai / ok | `#8B7CFF` / `#3DD68C` |
 
 Geist Mono with tabular numerals for IDs, numbers and scores; Geist Sans for UI. Chips: 1px border on a 10–14% tint,
 icon + text (never colour alone). Subtle grain/scanline texture on the hero, soft glow on passed items. Motion: count-up
