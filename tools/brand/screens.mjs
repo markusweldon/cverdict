@@ -81,6 +81,10 @@ async function still(name, y) {
   }, top);
   // Sections on The Surge animate in once scrolled to: let them finish.
   await page.waitForTimeout(1400);
+  // The explainer loops (the MCP chat typing, the API terminal printing) would be caught mid-cycle:
+  // a still shows them finished. The style lasts until the next navigation, so GIFs still move.
+  // The blinking cursor after a section kicker is hidden too.
+  await page.addStyleTag({ content: '.tour__typed, .tour__bubble--tool, .term__typed, .term__body > .term__line { animation: none !important; } .sect__cursor { display: none !important; }' });
   const png = join(TMP, `${name}.png`);
   await page.screenshot({ path: png, clip: { ...CROP, y: top - scroll } });
   webp(png, join(SCREENS, `${name}.webp`));
