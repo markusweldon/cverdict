@@ -58,11 +58,13 @@
 
 /* "CVE" bold, "rdict" regular: the wordmark in the header and the footer. */
 .wordmark {
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .wordmark__strong {
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .status {
@@ -221,7 +223,7 @@
 
 .grouplabel__name {
   color: var(--text);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -483,7 +485,7 @@ html:has(.dialog--sheet[open]) {
   border-radius: var(--r-xs);
   background: var(--t-quiet);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -821,7 +823,7 @@ a.chip:hover {
   gap: 3px;
   flex: none;
   font-size: 10.5px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1534,7 +1536,7 @@ a.chip:hover {
 .palette__group {
   padding: 10px 10px 4px;
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1643,7 +1645,7 @@ a.chip:hover {
 .help__title {
   margin-bottom: 8px;
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -1912,7 +1914,7 @@ a.chip:hover {
   grid-row: 1;
   margin-bottom: 4px;
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -2024,7 +2026,7 @@ a.chip:hover {
 
 .countdown__label {
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 9.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2155,7 +2157,7 @@ a.chip:hover {
 
 .change__new {
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 10px;
   text-transform: uppercase;
 }
@@ -2199,7 +2201,7 @@ a.chip:hover {
 
 .filters__label {
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 10.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2457,7 +2459,7 @@ a.chip:hover {
 .ledger__title {
   margin-bottom: 8px;
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -2578,7 +2580,7 @@ a.chip:hover {
 
 .ticker__label {
   color: var(--faint);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 10.5px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
