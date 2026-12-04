@@ -11,7 +11,8 @@
  * image says which run it shows. The colours are the site's, read from site/src/styles/tokens.css,
  * and the icons are the site's own (site/src/components/icons.tsx).
  *
- * Each image comes in a dark and a light version for <picture> in the README. The SVGs embed Geist
+ * Each image is dark only, like the site, on its own dark card so it reads the same on GitHub's light
+ * and dark pages (as openfix.dev's do). The SVGs embed Geist
  * and Geist Mono (SIL OFL 1.1, from @fontsource-variable) as data URIs and contain no scripts, no
  * external references and no foreignObject, so they render the same inside GitHub's image sandbox.
  * tools/brand/render.mjs turns social-preview.svg into the PNG for the repository settings.
@@ -72,7 +73,7 @@ const batches = await load<BatchesFile>('batches.json');
 // Brand tokens (site/src/styles/tokens.css)
 // ------------------------------------------------------------------------------------------------
 
-type ThemeName = 'dark' | 'light';
+type ThemeName = 'dark';
 interface Theme {
   name: ThemeName;
   bg: string;
@@ -94,7 +95,7 @@ interface Theme {
   ok: string;
   wfQuiet: string;
   wfWatch: string;
-  /** Tier text colours: the tier colour, darkened in the light theme to pass AA, as on the site. */
+  /** Tier text colours, as on the site. */
   ink: Record<Tier, string>;
   glow: number;
 }
@@ -120,12 +121,12 @@ function mix(a: string, b: string, p: number): string {
 
 const CSS = readFileSync(join(ROOT, 'site/src/styles/tokens.css'), 'utf8');
 function theme(name: ThemeName): Theme {
-  const t = tokenBlock(CSS, name === 'dark' ? ':root {' : ":root[data-theme='light']");
+  const t = tokenBlock(CSS, ':root {');
   const need = (k: string) => {
     if (!t[k]) throw new Error(`tokens.css (${name}) has no --${k}`);
     return t[k];
   };
-  const ink = (k: Tier) => (name === 'light' && k !== 'quiet' ? mix(need(k), need('text'), 0.82) : k === 'quiet' ? need('muted') : need(k));
+  const ink = (k: Tier) => (k === 'quiet' ? need('muted') : need(k));
   return {
     name,
     bg: need('bg'),
@@ -151,11 +152,11 @@ function theme(name: ThemeName): Theme {
     glow: name === 'dark' ? 0.11 : 0.07,
   };
 }
-const THEMES: Theme[] = [theme('dark'), theme('light')];
+const THEMES: Theme[] = [theme('dark')];
 /** A tier colour as a fill tint on the card, like the site's --t-* tokens. */
-const tint = (T: Theme, c: string, p = 0.12) => mix(c, T.name === 'dark' ? T.bg : T.surface, p);
-const card = (T: Theme) => (T.name === 'dark' ? T.bg : T.bg);
-const panel = (T: Theme) => (T.name === 'dark' ? T.surface : T.surface);
+const tint = (T: Theme, c: string, p = 0.12) => mix(c, T.bg, p);
+const card = (T: Theme) => T.bg;
+const panel = (T: Theme) => T.surface;
 
 // ------------------------------------------------------------------------------------------------
 // Fonts and text
@@ -277,7 +278,7 @@ function mark(x: number, y: number, size: number, color: string): string {
 }
 /** An icon on a tinted rounded tile. */
 function iconTile(T: Theme, name: string, x: number, y: number, size: number, color: string): string {
-  return rect(x, y, size, size, Math.round(size / 4), tint(T, color, T.name === 'dark' ? 0.14 : 0.1), mix(color, panel(T), 0.35)) + icon(name, x + size * 0.22, y + size * 0.22, size * 0.56, color, 1.6);
+  return rect(x, y, size, size, Math.round(size / 4), tint(T, color, 0.14), mix(color, panel(T), 0.35)) + icon(name, x + size * 0.22, y + size * 0.22, size * 0.56, color, 1.6);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -301,10 +302,10 @@ function svgDoc(w: number, h: number, title: string, desc: string, body: string,
 
 /** The card every diagram sits on: the site's background, a hairline border, a faint dot grid and a lime glow. */
 function frame(T: Theme, w: number, h: number, id: string): string {
-  const dot = T.name === 'dark' ? '#ffffff' : '#000000';
+  const dot = '#ffffff';
   return (
     `<defs>` +
-    `<pattern id="${id}-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="${dot}" opacity="${T.name === 'dark' ? 0.06 : 0.07}"/></pattern>` +
+    `<pattern id="${id}-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="${dot}" opacity="0.06"/></pattern>` +
     `<radialGradient id="${id}-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(${w * 0.08} 0) scale(${w * 0.55} ${h * 0.7})"><stop offset="0" stop-color="${T.accent}" stop-opacity="${T.glow}"/><stop offset="1" stop-color="${T.accent}" stop-opacity="0"/></radialGradient>` +
     `<clipPath id="${id}-clip"><rect width="${w}" height="${h}" rx="20"/></clipPath>` +
     `</defs>` +
@@ -471,7 +472,7 @@ function howItWorks(T: Theme): string {
     b += arrow(x, gy + gh + 6, x, py - 8, T.faintUi);
   }
   const ph = 176;
-  b += rect(48, py, W - 96, ph, 14, tint(T, T.accent, T.name === 'dark' ? 0.05 : 0.04), mix(T.accent, panel(T), 0.4));
+  b += rect(48, py, W - 96, ph, 14, tint(T, T.accent, 0.05), mix(T.accent, panel(T), 0.4));
   b += `<circle cx="72" cy="${py + 29}" r="5" fill="${T.accent}"/><circle cx="72" cy="${py + 29}" r="10" fill="none" stroke="${T.accent}" opacity="0.35"/>`;
   b += runs(90, py + 35, [
     { s: 'pipeline/', o: { size: 16, font: 'mono', weight: 600, fill: T.text } },
@@ -653,7 +654,7 @@ function architecture(T: Theme): string {
   const colBottom = cy + Math.max(pH, sH, rH);
   const by = colBottom + 50;
   const bh = 84;
-  b += rect(48, by, W - 96, bh, 14, tint(T, T.accent, T.name === 'dark' ? 0.05 : 0.04), mix(T.accent, panel(T), 0.4));
+  b += rect(48, by, W - 96, bh, 14, tint(T, T.accent, 0.05), mix(T.accent, panel(T), 0.4));
   b += iconTile(T, 'Source', 66, by + 18, 48, T.accent);
   b += runs(130, by + 38, [
     { s: 'scripts/publish-data-branch.sh', o: { size: 16, font: 'mono', weight: 600, fill: T.text } },
@@ -752,12 +753,12 @@ function scoring(T: Theme, ex: CveDetail, narrow = false): string {
   if (narrow) {
     const tail = wrap(`${ruleParts[1].s}${ruleParts[2].s}`, W - 2 * M - 48, 16);
     eh = 46 + tail.length * 22;
-    b += rect(M, ey, W - 2 * M, eh, 12, tint(T, T.exploited, T.name === 'dark' ? 0.12 : 0.08), mix(T.exploited, panel(T), 0.45));
+    b += rect(M, ey, W - 2 * M, eh, 12, tint(T, T.exploited, 0.12), mix(T.exploited, panel(T), 0.45));
     b += icon('Flame', M + 16, ey + 17, 20, T.ink.exploited, 1.6);
     b += text(M + 46, ey + 33, 'Confirmed exploitation', { size: 17, weight: 600, fill: T.ink.exploited });
     b += lines(M + 46, ey + 58, tail, 22, { size: 16, fill: T.text });
   } else {
-    b += rect(M, ey, W - 2 * M, eh, 12, tint(T, T.exploited, T.name === 'dark' ? 0.12 : 0.08), mix(T.exploited, panel(T), 0.45));
+    b += rect(M, ey, W - 2 * M, eh, 12, tint(T, T.exploited, 0.12), mix(T.exploited, panel(T), 0.45));
     b += icon('Flame', 66, ey + 19, 20, T.ink.exploited, 1.6);
     b += runs(96, ey + 35, ruleParts);
   }
@@ -778,11 +779,11 @@ function scoring(T: Theme, ex: CveDetail, narrow = false): string {
   ];
   for (const [a, z, t] of bands) {
     const c = t === 'quiet' ? T.faintUi : T[t];
-    b += rect(xs(a) + 1, sy, xs(z) - xs(a) - 2, bandH, 6, tint(T, c, T.name === 'dark' ? 0.2 : 0.16), mix(c, panel(T), 0.55));
+    b += rect(xs(a) + 1, sy, xs(z) - xs(a) - 2, bandH, 6, tint(T, c, 0.2), mix(c, panel(T), 0.55));
     b += text(xs(a) + (narrow ? 10 : 14), sy + 26, TIER_NAME[t], { size: narrow ? 15 : 16, weight: 600, fill: t === 'quiet' ? T.muted : T.ink[t] });
   }
   // exploited floor zone
-  b += `<defs><pattern id="${id}-hatch-${T.name}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="8" fill="${T.exploited}" opacity="${T.name === 'dark' ? 0.5 : 0.35}"/></pattern></defs>`;
+  b += `<defs><pattern id="${id}-hatch-${T.name}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="8" fill="${T.exploited}" opacity="0.5"/></pattern></defs>`;
   b += rect(xs(EXPLOITED_FLOOR), sy, xs(100) - xs(EXPLOITED_FLOOR) - 1, bandH, 6, `url(#${id}-hatch-${T.name})`, T.exploited);
   // Wide: the label sits left of the hatch. Narrow: there is no room, so it sits above the hatch.
   if (narrow) b += text(xs(100), sy - 10, `Exploited ${EXPLOITED_FLOOR}+`, { size: 15, weight: 600, fill: T.ink.exploited, anchor: 'end' });
@@ -828,7 +829,7 @@ function scoring(T: Theme, ex: CveDetail, narrow = false): string {
     const x = xs(cx);
     const w = xs(cx + s.pts) - x;
     b += rect(x + 1, by, w - 2, bh, 5, s.color, undefined, `opacity="${i === 0 ? 0.9 : 0.85}"`);
-    b += text(x + w / 2, by + 23, signed(s.pts).replace('+', i === 0 ? '' : '+'), { size: narrow ? 14 : 15, font: 'mono', weight: 600, fill: T.name === 'dark' ? '#0a0b0d' : '#ffffff', anchor: 'middle' });
+    b += text(x + w / 2, by + 23, signed(s.pts).replace('+', i === 0 ? '' : '+'), { size: narrow ? 14 : 15, font: 'mono', weight: 600, fill: '#0a0b0d', anchor: 'middle' });
     cx += s.pts;
   });
   let ly: number;
@@ -879,7 +880,7 @@ function scoring(T: Theme, ex: CveDetail, narrow = false): string {
     const x = M + (i % tCols) * (tw + 16);
     const y = ty + Math.floor(i / tCols) * (th + 16);
     const c = r.t === 'quiet' ? T.muted : T.ink[r.t];
-    b += rect(x, y, tw, th, 12, tint(T, r.t === 'quiet' ? T.muted : T[r.t], T.name === 'dark' ? 0.1 : 0.07), mix(r.t === 'quiet' ? T.faintUi : T[r.t], panel(T), 0.4));
+    b += rect(x, y, tw, th, 12, tint(T, r.t === 'quiet' ? T.muted : T[r.t], 0.1), mix(r.t === 'quiet' ? T.faintUi : T[r.t], panel(T), 0.4));
     b += icon(r.iconName, x + 18, y + 20, 18, c, 1.6);
     b += text(x + 44, y + 35, TIER_NAME[r.t], { size: 18, weight: 600, fill: c });
     b += text(x + 18, y + 64, r.head, { size: 15.5, weight: 600, fill: T.text });
@@ -994,10 +995,10 @@ function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts:
       spots.push({ cx, cy: (top + bottom) / 2, half: (bottom - top) / 2 });
     }
   });
-  const glow = opts.glow ?? (T.name === 'dark' ? 3 : 2);
+  const glow = opts.glow ?? 3;
   const dash = `stroke-width="${r1(barW)}" stroke-dasharray="${WF_SEG} ${WF_PITCH - WF_SEG}" fill="none"`;
   let b = `<defs><filter id="${opts.id}-lit" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="${glow}" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-  b += `<radialGradient id="${opts.id}-halo"><stop offset="0" stop-color="${T.exploited}" stop-opacity="${T.name === 'dark' ? 0.5 : 0.32}"/><stop offset="0.3" stop-color="${T.exploited}" stop-opacity="${T.name === 'dark' ? 0.36 : 0.23}"/><stop offset="0.65" stop-color="${T.exploited}" stop-opacity="${T.name === 'dark' ? 0.14 : 0.09}"/><stop offset="1" stop-color="${T.exploited}" stop-opacity="0"/></radialGradient></defs>`;
+  b += `<radialGradient id="${opts.id}-halo"><stop offset="0" stop-color="${T.exploited}" stop-opacity="0.5"/><stop offset="0.3" stop-color="${T.exploited}" stop-opacity="0.36"/><stop offset="0.65" stop-color="${T.exploited}" stop-opacity="0.14"/><stop offset="1" stop-color="${T.exploited}" stop-opacity="0"/></radialGradient></defs>`;
   b += `<rect x="${x0}" y="${base + 1}" width="${w}" height="1" fill="${T.border}"/>`;
   // One ring per group of neighbouring columns, as the site draws them.
   const rings: { cx: number; cy: number; half: number }[] = [];
@@ -1134,7 +1135,7 @@ function signal(T: Theme, narrow = false): string {
   b += icon('ArrowRight', M + pw + (narrow ? 12 : 22), y - big / 2, arrowS, T.faint, 1.5);
   const sx = M + pw + (narrow ? 48 : 80);
   b += `<defs><filter id="${id}-lime" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="${narrow ? 10 : 14}"/></filter></defs>`;
-  if (T.name === 'dark') b += text(sx, y, pass, { size: bigPass, weight: 700, fill: T.accent, ls: -3, opacity: 0.45 }).replace('<text ', `<text filter="url(#${id}-lime)" `);
+  b += text(sx, y, pass, { size: bigPass, weight: 700, fill: T.accent, ls: -3, opacity: 0.45 }).replace('<text ', `<text filter="url(#${id}-lime)" `);
   b += text(sx, y, pass, { size: bigPass, weight: 700, fill: T.accent, ls: -3 });
   b += text(M, y + (narrow ? 28 : 34), 'new CVEs published', { size: narrow ? 16 : 18, fill: T.muted });
   b += text(sx, y + (narrow ? 28 : 34), 'worth your time', { size: narrow ? 16 : 18, fill: T.text, weight: 500 });
@@ -1262,7 +1263,7 @@ function receiptsCard(T: Theme): string {
       b += text(x + colW - 24, y, p.label(m.key), { size: 15.5, font: 'mono', weight: isUs ? 600 : 500, fill: isUs ? T.text : T.muted, anchor: 'end' });
       b += rect(x + 24, y + 12, trackW, 14, 7, tint(T, T.muted, 0.12));
       const w = Math.max(4, trackW * share);
-      b += rect(x + 24, y + 12, w, 14, 7, isUs ? T.accent : T.name === 'dark' ? '#5b616b' : '#9ca3af');
+      b += rect(x + 24, y + 12, w, 14, 7, isUs ? T.accent : '#5b616b');
     });
   });
 
@@ -1272,7 +1273,7 @@ function receiptsCard(T: Theme): string {
   const live = (k: string) => fwd.methods.find((m) => m.method === k);
   const cv = live('cverdict');
   const lh = 92;
-  b += rect(48, ly, W - 96, lh, 14, tint(T, T.accent, T.name === 'dark' ? 0.05 : 0.04), mix(T.accent, panel(T), 0.4));
+  b += rect(48, ly, W - 96, lh, 14, tint(T, T.accent, 0.05), mix(T.accent, panel(T), 0.4));
   b += `<circle cx="74" cy="${ly + 33}" r="5" fill="${T.ok}"/>`;
   b += runs(90, ly + 39, [
     { s: 'The live record ', o: { size: 17, weight: 600, fill: T.text } },
@@ -1434,8 +1435,8 @@ function terminal(T: Theme, demo: Awaited<ReturnType<typeof demoCheck>>): string
     for (const part of l.s ? wrap(l.s.trimStart(), textW - indent * size * 0.6, size, 'mono') : ['']) rows.push({ ...l, s: part, indent });
   }
   const h = 44 + rows.length * lh + 24;
-  const termBg = T.name === 'dark' ? '#07080a' : '#111317';
-  b += rect(x0, y0, w, h, 12, termBg, T.name === 'dark' ? T.border : '#23272e');
+  const termBg = '#07080a';
+  b += rect(x0, y0, w, h, 12, termBg, T.border);
   ['#ff5f57', '#febc2e', '#28c840'].forEach((c, k) => (b += `<circle cx="${x0 + 22 + k * 18}" cy="${y0 + 20}" r="5.5" fill="${c}" opacity="0.85"/>`));
   b += text(x0 + w / 2, y0 + 25, `~/${DEMO.repo}`, { size: 13, font: 'mono', fill: '#8a919c', anchor: 'middle' });
   // The terminal stays dark in both themes, as terminals do; tier colours are the dark theme's.

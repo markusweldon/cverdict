@@ -1,27 +1,29 @@
-/* Design tokens. Dark is the default; light applies via data-theme or, before JS runs, the OS setting. */
+/* Design tokens. The site is dark only, like openfix.dev: one palette, no theme switch. */
 
 :root {
   color-scheme: dark;
-  --bg: #0a0b0d;
-  --surface: #111317;
-  --raised: #171a1f;
-  --border: #23272e;
-  --border-strong: #30353d;
-  --text: #e6e8eb;
-  --muted: #8a919c;
+  /* openfix.dev's Ink family: a navy-tinted black, and its text greys. */
+  --bg: #0a0e16;
+  --surface: #0f141f;
+  --raised: #151c2a;
+  --border: #1d2638;
+  --border-strong: #2a3449;
+  --text: #f2f5fa;
+  --muted: #a9b3c4;
   /* --faint is for small text (≥ 4.5:1 on every surface); --faint-ui for hairlines, ticks and fills. */
-  --faint: #7d848f;
-  --faint-ui: #5b616b;
+  --faint: #8590a3;
+  --faint-ui: #5a6478;
   --accent: #c6f432;
-  --on-accent: #0a0b0d;
+  --on-accent: #0a0e16;
   --exploited: #ff4d4f;
   --likely: #ff8a3d;
   --watch: #f5c542;
-  --quiet: #3a3f47;
-  --ai: #8b7cff;
+  --quiet: #343c4e;
+  /* openfix.dev's violet, which means "a model did this" there too. */
+  --ai: #bfa2ff;
   --ok: #3dd68c;
 
-  --wf-quiet: #2f343b;
+  --wf-quiet: #2a3142;
   --wf-watch: #6b5f3a;
   --wf-hover: rgb(255 255 255 / 0.045);
   /* Exploited-tick pulse at its peak: the tick red, a soft halo behind the column and the ring
@@ -29,21 +31,25 @@
   --wf-pulse: #ff9a9a;
   --wf-pulse-halo: rgb(255 77 79 / 0.85);
   --wf-ping: rgb(255 92 94 / 0.9);
-  --knob-hi: #2b3038;
-  --knob-lo: #111317;
-  --glass: rgb(10 11 13 / 0.78);
+  --knob-hi: #263046;
+  --knob-lo: #0f141f;
+  --glass: rgb(10 14 22 / 0.78);
   --shadow-pop: 0 24px 56px -16px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.35);
   --scan: rgb(255 255 255 / 0.018);
   --grain-opacity: 0.07;
 
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Shared with openfix.dev: headings, and the small uppercase labels (fonts.css). */
+  --font-display: 'Space Grotesk', var(--font-sans);
+  --font-label: 'JetBrains Mono', var(--font-mono);
   /* Text from a user's file (the Check page): system fonts only, so no web font subset is fetched for it. */
   --font-mono-system: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --r-xs: 4px;
   --r-sm: 6px;
-  --r: 8px;
-  --r-lg: 12px;
+  --r: 10px;
+  /* Rounder cards, as on openfix.dev. */
+  --r-lg: 14px;
   --header-h: 56px;
   --container: 1248px;
   --gutter: clamp(16px, 3vw, 32px);
@@ -64,82 +70,9 @@
   --b-accent: color-mix(in srgb, var(--accent) 40%, transparent);
   --b-ai: color-mix(in srgb, var(--ai) 40%, transparent);
 
-  /* Tier text on its own tint; the light theme darkens it to pass AA. */
+  /* Tier text on its own tint. */
   --ink-exploited: var(--exploited);
   --ink-likely: var(--likely);
   --ink-watch: var(--watch);
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --raised: #f4f4f2;
-  --border: #e4e4e0;
-  --border-strong: #d3d3ce;
-  --text: #16181c;
-  --muted: #5b616b;
-  --faint: #686e78;
-  --faint-ui: #8a919c;
-  --accent: #4d7c0f;
-  --on-accent: #ffffff;
-  --exploited: #d92d20;
-  --likely: #c2410c;
-  --watch: #a16207;
-  --quiet: #9ca3af;
-  --ai: #6d28d9;
-  --ok: #15803d;
-  --wf-quiet: #d5d8dd;
-  --wf-watch: #e3cf94;
-  --wf-hover: rgb(0 0 0 / 0.04);
-  --wf-pulse: #a8071a;
-  --wf-pulse-halo: rgb(214 24 40 / 0.6);
-  --wf-ping: rgb(196 14 34 / 0.95);
-  --knob-hi: #ffffff;
-  --knob-lo: #e9e9e5;
-  --glass: rgb(250 250 249 / 0.82);
-  --shadow-pop: 0 24px 56px -18px rgb(22 24 28 / 0.28), 0 2px 8px rgb(22 24 28 / 0.08);
-  --scan: rgb(0 0 0 / 0.02);
-  --grain-opacity: 0.05;
-  --ink-exploited: color-mix(in srgb, var(--exploited) 82%, var(--text));
-  --ink-likely: color-mix(in srgb, var(--likely) 82%, var(--text));
-  --ink-watch: color-mix(in srgb, var(--watch) 82%, var(--text));
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --bg: #fafaf9;
-    --surface: #ffffff;
-    --raised: #f4f4f2;
-    --border: #e4e4e0;
-    --border-strong: #d3d3ce;
-    --text: #16181c;
-    --muted: #5b616b;
-    --faint: #686e78;
-    --faint-ui: #8a919c;
-    --accent: #4d7c0f;
-    --on-accent: #ffffff;
-    --exploited: #d92d20;
-    --likely: #c2410c;
-    --watch: #a16207;
-    --quiet: #9ca3af;
-    --ai: #6d28d9;
-    --ok: #15803d;
-    --wf-quiet: #d5d8dd;
-    --wf-watch: #e3cf94;
-    --wf-hover: rgb(0 0 0 / 0.04);
-    --wf-pulse: #a8071a;
-    --wf-pulse-halo: rgb(214 24 40 / 0.6);
-    --wf-ping: rgb(196 14 34 / 0.95);
-    --knob-hi: #ffffff;
-    --knob-lo: #e9e9e5;
-    --glass: rgb(250 250 249 / 0.82);
-    --shadow-pop: 0 24px 56px -18px rgb(22 24 28 / 0.28), 0 2px 8px rgb(22 24 28 / 0.08);
-    --scan: rgb(0 0 0 / 0.02);
-    --grain-opacity: 0.05;
-    --ink-exploited: color-mix(in srgb, var(--exploited) 82%, var(--text));
-    --ink-likely: color-mix(in srgb, var(--likely) 82%, var(--text));
-    --ink-watch: color-mix(in srgb, var(--watch) 82%, var(--text));
-  }
-}

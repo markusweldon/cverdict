@@ -49,9 +49,9 @@ export async function downloadPng(svg: SVGSVGElement, text: PngText, name: strin
   const h = svg.height.baseVal.value;
   const root = getComputedStyle(document.documentElement);
   const color = (v: string, fallback: string) => root.getPropertyValue(v).trim() || fallback;
-  const bg = color('--surface', '#111317');
-  const fg = color('--text', '#e6e8eb');
-  const muted = color('--muted', '#8a919c');
+  const bg = color('--surface', '#0f141f');
+  const fg = color('--text', '#f2f5fa');
+  const muted = color('--muted', '#a9b3c4');
   const pad = 20;
   const head = 64;
   const foot = 28;

@@ -1,6 +1,6 @@
 /**
  * App-wide state: tiny observable stores plus the per-viewer conveniences kept in localStorage
- * (watchlist, theme, last visit). Every storage access is guarded: private windows and blocked
+ * (watchlist, last visit). Every storage access is guarded: private windows and blocked
  * storage must never break the page.
  */
 import { useEffect, useState } from 'preact/hooks';
@@ -141,32 +141,6 @@ export function toggleWatch(name: string): boolean {
   const watched = !watchlist.get().includes(n);
   watchlist.set((list) => (watched ? [...list, n] : list.filter((x) => x !== n)));
   return watched;
-}
-
-// ── theme ──
-
-export type Theme = 'dark' | 'light';
-
-function initialTheme(): Theme {
-  if (!browser) return 'dark';
-  const attr = document.documentElement.dataset.theme;
-  if (attr === 'dark' || attr === 'light') return attr;
-  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-}
-
-const THEME_BG: Readonly<Record<Theme, string>> = { dark: '#0A0B0D', light: '#FAFAF9' };
-
-export const theme = createStore<Theme>(initialTheme());
-theme.subscribe((t) => {
-  document.documentElement.dataset.theme = t;
-  for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) m.content = THEME_BG[t];
-});
-
-/** An explicit choice is remembered; until then the site follows the OS setting. */
-export function toggleTheme(): void {
-  const next: Theme = theme.get() === 'dark' ? 'light' : 'dark';
-  storage.set('theme', next);
-  theme.set(next);
 }
 
 // ── "since your last visit" ──

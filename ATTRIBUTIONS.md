@@ -296,6 +296,12 @@ Authors, are licensed under the [SIL Open Font License, Version 1.1](https://ope
 They are bundled from the `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`
 packages, which include the full license text.
 
+[Space Grotesk](https://github.com/floriankarsten/space-grotesk), Copyright 2020 The Space Grotesk
+Project Authors, and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), Copyright 2020
+The JetBrains Mono Project Authors, are licensed under the SIL Open Font License, Version 1.1. The
+site uses them for headings and labels, the same files as openfix.dev; `site/src/fonts/` holds them
+with their full license texts.
+
 ## MCP server libraries
 
 The single-file MCP server (`mcp/dist/cverdict-mcp.mjs`, the `cverdict-mcp` package) bundles the

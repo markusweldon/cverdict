@@ -85,17 +85,6 @@ export const IconSearch = (p: IconProps) => (
     <path d="m10.4 10.4 3.6 3.6" />
   </Svg>
 );
-export const IconSun = (p: IconProps) => (
-  <Svg {...p}>
-    <circle cx="8" cy="8" r="2.9" />
-    <path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9" />
-  </Svg>
-);
-export const IconMoon = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M13.3 9.6A5.6 5.6 0 1 1 6.4 2.7a4.6 4.6 0 0 0 6.9 6.9Z" />
-  </Svg>
-);
 export const IconSource = (p: IconProps) => (
   <Svg {...p}>
     <circle cx="4.5" cy="3.75" r="1.5" />
@@ -250,7 +239,7 @@ export const IconCommand = (p: IconProps) => (
 /** The brand mark: a flat noise floor with one signal spike rising out of it. */
 export const Mark = ({ size = 20, class: cls }: IconProps) => (
   <svg class={`mark${cls ? ` ${cls}` : ''}`} width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-    <path d="M3 22.5h7.2l1.6-2.2 1.6 2.2h1.4L19 5.5l3.2 17h6.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="19" cy="5.5" r="2.2" fill="currentColor" />
+    <path class="mark__line" d="M3 22.5h7.2l1.6-2.2 1.6 2.2h1.4L19 5.5l3.2 17h6.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength={1} />
+    <circle class="mark__dot" cx="19" cy="5.5" r="2.2" fill="currentColor" />
   </svg>
 );
