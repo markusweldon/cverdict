@@ -146,6 +146,14 @@ function DataStatus() {
 export function Header({ route }: { route: Route }) {
   const [sheet, setSheet] = useState(false);
   useEffect(() => setSheet(false), [route.name]);
+  // Clear over the backdrop at the top of the page, frosted glass once the page scrolls under it.
+  const [scrolled, setScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 4);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 4);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
   const el = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
   // On narrow screens the nav is a scrolling row, so the current page can sit off-screen.
@@ -174,7 +182,7 @@ export function Header({ route }: { route: Route }) {
     };
   }, []);
   return (
-    <header class="top" ref={el}>
+    <header class={`top${scrolled ? ' is-scrolled' : ''}`} ref={el}>
       <a class="skip" href="#main">
         Skip to content
       </a>

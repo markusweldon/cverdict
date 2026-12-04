@@ -1,5 +1,4 @@
 /** Today: the noise meter, evidence bar, waterfall, signal feed, batches, KEV Clock and what changed. */
-import { Ambient } from '../components/Ambient';
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { KNOB_DEFAULT, SIGNAL_MIN_SCORE, type Batch, type Meta, type Row, type Tier } from '../../../shared/contract';
@@ -129,7 +128,6 @@ function Hero({ meta, counts, level }: { meta: Meta; counts: TierCounts; level: 
   const passed = counts.exploited + counts.likely;
   return (
     <section class="hero" aria-labelledby="hero-h">
-      <Ambient />
       <p class="eyebrow">
         Last {meta.window.days} days · {fmtDate(meta.window.from)} – {fmtDate(meta.window.to)}
       </p>

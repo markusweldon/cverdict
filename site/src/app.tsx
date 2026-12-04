@@ -1,4 +1,5 @@
 /** App shell: routes (Today eager, the rest lazy), global keyboard, focus and scroll management. */
+import { Ambient } from './components/Ambient';
 import type { ComponentType } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { Footer, Header } from './components/Chrome';
@@ -21,6 +22,9 @@ interface Lazy<P> {
 }
 
 /** Code-split page: renders a skeleton until its chunk arrives; preload() warms it up. */
+/** The front-door pages get openfix.dev's ambient backdrop behind their top. */
+const BACKDROP: ReadonlySet<Route['name']> = new Set(['today', 'surge', 'check', 'mcp']);
+
 function lazyPage<P extends object>(load: () => Promise<{ default: ComponentType<P> }>): Lazy<P> {
   let Page: ComponentType<P> | null = null;
   let pending: Promise<void> | null = null;
@@ -246,6 +250,7 @@ export function App() {
   );
   return (
     <>
+      {BACKDROP.has(route.name) && <Ambient page />}
       <Header route={route} />
       <UpdateBanner />
       <main id="main" class="main" tabIndex={-1}>

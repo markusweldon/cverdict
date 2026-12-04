@@ -239,7 +239,7 @@ export const IconCommand = (p: IconProps) => (
 /** The brand mark: a flat noise floor with one signal spike rising out of it. */
 export const Mark = ({ size = 20, class: cls }: IconProps) => (
   <svg class={`mark${cls ? ` ${cls}` : ''}`} width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-    <path d="M3 22.5h7.2l1.6-2.2 1.6 2.2h1.4L19 5.5l3.2 17h6.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="19" cy="5.5" r="2.2" fill="currentColor" />
+    <path class="mark__line" d="M3 22.5h7.2l1.6-2.2 1.6 2.2h1.4L19 5.5l3.2 17h6.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength={1} />
+    <circle class="mark__dot" cx="19" cy="5.5" r="2.2" fill="currentColor" />
   </svg>
 );

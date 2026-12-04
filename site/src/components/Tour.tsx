@@ -517,7 +517,9 @@ function AgentsCard({ kev }: { kev: readonly KevEntry[] | null }) {
         <figure class="tour__chat" aria-label="Example: asking your agent about a CVE">
           <figcaption class="tour__chatlabel mono">Example · then ask your agent</figcaption>
           <p class="tour__bubble tour__bubble--you">
-            Should I patch <span class="mono">{pick.id}</span>?
+            <span class="tour__typed">
+              Should I patch <span class="mono">{pick.id}</span>?
+            </span>
           </p>
           <div class="tour__bubble tour__bubble--tool">
             <p class="tour__tool mono">get_verdict · today’s data</p>
@@ -579,7 +581,7 @@ function ApiCard() {
         </figcaption>
         <pre class="term__body mono">
           <span class="term__line">
-            <span class="term__prompt">$</span> curl -s {url.replace(/^https?:\/\//, '')}
+            <span class="term__prompt">$</span> <span class="term__typed">curl -s {url.replace(/^https?:\/\//, '')}</span>
           </span>
           {m ? (
             <>

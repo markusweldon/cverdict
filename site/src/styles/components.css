@@ -6,7 +6,16 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+
+/* Frosted glass once the page scrolls under it, as on openfix.dev. */
+.top.is-scrolled {
+  border-bottom-color: var(--border);
   background: var(--glass);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   backdrop-filter: blur(14px) saturate(150%);

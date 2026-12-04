@@ -7,7 +7,6 @@
 import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import type { ForwardReceipts, Meta, StatsFile } from '../../../shared/contract';
-import { Ambient } from '../components/Ambient';
 import { DailyChart } from '../components/DailyChart';
 import { Decode } from '../components/Decode';
 import { FunnelFlow } from '../components/FunnelFlow';
@@ -124,7 +123,6 @@ function Hero({ stats, ytd }: { stats: StatsFile; ytd: number }) {
     <div class="sh">
       {g && (
         <div class="sh__hero">
-          <Ambient />
           <p class="sh__label">{windowLabel(g.start, g.end)}</p>
           <p class="sh__big">
             <Decode text={g.ratio.toFixed(1)} delay={150} />
