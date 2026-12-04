@@ -167,15 +167,25 @@ const FONT_SANS = fontFile('@fontsource-variable/geist', 'geist-latin-wght-norma
 const FONT_MONO = fontFile('@fontsource-variable/geist-mono', 'geist-mono-latin-wght-normal.woff2');
 const SANS = "CVSans, Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 const MONO = "CVMono, 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+// The brand faces shared with openfix.dev (the site's own files): Space Grotesk for titles and the
+// wordmark, JetBrains Mono for the uppercase labels. Static 500 and 700 only.
+const brandFont = (file: string) => readFileSync(join(ROOT, 'site/src/fonts', file)).toString('base64');
+const FONT_DISPLAY = { 500: brandFont('space-grotesk-latin-500-normal.woff2'), 700: brandFont('space-grotesk-latin-700-normal.woff2') };
+const FONT_LABEL = { 500: brandFont('jetbrains-mono-latin-500-normal.woff2'), 700: brandFont('jetbrains-mono-latin-700-normal.woff2') };
+const DISPLAY = "CVDisplay, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif";
+const LABEL = "CVLabel, 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
+const FAMILY: Readonly<Record<Font, string>> = { sans: SANS, mono: MONO, display: DISPLAY, label: LABEL };
 
 interface Metrics {
   unitsPerEm: number;
   sans: Record<string, Record<string, number>>;
   mono: Record<string, Record<string, number>>;
+  display: Record<string, Record<string, number>>;
+  label: Record<string, Record<string, number>>;
 }
 const METRICS = JSON.parse(readFileSync(join(HERE, 'metrics.json'), 'utf8')) as Metrics;
 
-type Font = 'sans' | 'mono';
+type Font = 'sans' | 'mono' | 'display' | 'label';
 function measure(s: string, size: number, font: Font = 'sans', weight = 400, ls = 0): number {
   const ws = Object.keys(METRICS[font]).map(Number);
   const w = ws.reduce((a, b) => (Math.abs(b - weight) < Math.abs(a - weight) ? b : a));
@@ -217,7 +227,7 @@ function text(x: number, y: number, s: string, o: TextOpts): string {
   const attrs = [
     `x="${r1(x)}"`,
     `y="${r1(y)}"`,
-    `font-family="${o.font === 'mono' ? MONO : SANS}"`,
+    `font-family="${FAMILY[o.font ?? 'sans']}"`,
     `font-size="${size}"`,
     `font-weight="${o.weight ?? 400}"`,
     `fill="${o.fill}"`,
@@ -246,9 +256,9 @@ function runs(x: number, y: number, parts: { s: string; o: TextOpts }[]): string
 function lines(x: number, y: number, ls: string[], lh: number, o: TextOpts): string {
   return ls.map((l, i) => text(x, y + i * lh, l, o)).join('');
 }
-/** Monospace uppercase label, the site's eyebrow style. */
+/** Monospace uppercase label, the site's eyebrow style (JetBrains Mono, as on the site and openfix.dev). */
 const eyebrow = (x: number, y: number, s: string, fill: string, anchor: TextOpts['anchor'] = 'start', size = 13) =>
-  text(x, y, s.toUpperCase(), { size, font: 'mono', weight: 500, fill, ls: 1.6, anchor });
+  text(x, y, s.toUpperCase(), { size, font: 'label', weight: 500, fill, ls: 1.6, anchor });
 
 const rect = (x: number, y: number, w: number, h: number, rx: number, fill: string, stroke?: string, extra = '') =>
   `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="${fill}"${stroke ? ` stroke="${stroke}"` : ''}${extra ? ` ${extra}` : ''}/>`;
@@ -262,7 +272,7 @@ const ICONS: Record<string, { body: string; fill: boolean }> = {};
 for (const m of ICON_SRC.matchAll(/export const Icon(\w+) = \(p: IconProps\) => \(\s*<Svg \{\.\.\.p\}( fill)?>([\s\S]*?)<\/Svg>/g)) {
   ICONS[m[1]] = { fill: Boolean(m[2]), body: m[3].replace(/\s+/g, ' ').trim() };
 }
-const MARK = /<path d="(M3 22\.5[^"]+)"/.exec(ICON_SRC)?.[1];
+const MARK = /<path (?:class="[^"]*" )?d="(M3 22\.5[^"]+)"/.exec(ICON_SRC)?.[1];
 if (!MARK) throw new Error('icons.tsx: brand mark path not found');
 
 function icon(name: string, x: number, y: number, size: number, color: string, width = 1.5): string {
@@ -287,9 +297,19 @@ function iconTile(T: Theme, name: string, x: number, y: number, size: number, co
 
 function svgDoc(w: number, h: number, title: string, desc: string, body: string, opts: { transparent?: boolean } = {}): string {
   const usesMono = body.includes('CVMono');
+  // The brand faces are static files: embed only the weights this image sets in that family.
+  const used = (family: string, w: number) =>
+    new RegExp(`font-family="${family}[^"]*"[^>]*font-weight="${w}"|font-family="${family}[^"]*"[^>]*>(?:<tspan[^>]*>[^<]*</tspan>)*<tspan font-weight="${w}"`).test(body);
+  const statics = (family: string, files: Record<number, string>) =>
+    [500, 700]
+      .filter((w) => used(family, w))
+      .map((w) => `@font-face{font-family:${family};src:url(data:font/woff2;base64,${files[w]}) format('woff2');font-weight:${w};font-style:normal}`)
+      .join('');
   const fonts =
     `@font-face{font-family:CVSans;src:url(data:font/woff2;base64,${FONT_SANS}) format('woff2');font-weight:100 900;font-style:normal}` +
-    (usesMono ? `@font-face{font-family:CVMono;src:url(data:font/woff2;base64,${FONT_MONO}) format('woff2');font-weight:100 900;font-style:normal}` : '');
+    (usesMono ? `@font-face{font-family:CVMono;src:url(data:font/woff2;base64,${FONT_MONO}) format('woff2');font-weight:100 900;font-style:normal}` : '') +
+    statics('CVDisplay', FONT_DISPLAY) +
+    statics('CVLabel', FONT_LABEL);
   void opts;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t d">` +
@@ -317,8 +337,8 @@ function frame(T: Theme, w: number, h: number, id: string): string {
 /** Eyebrow, title and subtitle at the top left of a card. Returns the svg and the y below it. */
 function heading(T: Theme, x: number, y: number, eb: string, title: string, sub?: string, maxW = 900, titleSize = 32): [string, number] {
   let out = eyebrow(x, y, eb, T.faint);
-  const tl = wrap(title, maxW, titleSize, 'sans', 600);
-  out += lines(x, y + 40, tl, Math.round(titleSize * 1.25), { size: titleSize, weight: 600, fill: T.text, ls: -0.4 });
+  const tl = wrap(title, maxW, titleSize, 'display', 700);
+  out += lines(x, y + 40, tl, Math.round(titleSize * 1.25), { size: titleSize, weight: 700, font: 'display', fill: T.text, ls: -0.6 });
   let yy = y + 40 + (tl.length - 1) * Math.round(titleSize * 1.25);
   if (sub) {
     const ls = wrap(sub, maxW, 18);
@@ -398,9 +418,9 @@ const range = ([a, b]: [number, number]) => `${signed(a)} to ${signed(b)}`;
 /** The wordmark: one <text>, the first part bold, so the browser sets the join. */
 function wordmark(x: number, y: number, size: number, fill: string, ls: number): [string, number] {
   const [a, b] = BRAND.wordmark;
-  const w = measure(a, size, 'sans', 600, ls) + ls + measure(b, size, 'sans', 400, ls);
+  const w = measure(a, size, 'display', 700, ls) + ls + measure(b, size, 'display', 500, ls);
   return [
-    `<text x="${r1(x)}" y="${r1(y)}" font-family="${SANS}" font-size="${size}" fill="${fill}" letter-spacing="${ls}"><tspan font-weight="600">${esc(a)}</tspan><tspan font-weight="400">${esc(b)}</tspan></text>`,
+    `<text x="${r1(x)}" y="${r1(y)}" font-family="${DISPLAY}" font-size="${size}" fill="${fill}" letter-spacing="${ls}"><tspan font-weight="700">${esc(a)}</tspan><tspan font-weight="500">${esc(b)}</tspan></text>`,
     w,
   ];
 }
@@ -455,7 +475,7 @@ function howItWorks(T: Theme): string {
     const x = 48 + i * (gw + 16);
     b += rect(x, gy, gw, gh, 12, panel(T), T.border);
     b += iconTile(T, g.icon, x + 16, gy + 16, 28, g.color);
-    b += text(x + 54, gy + 36, g.title, { size: 17, weight: 600, fill: T.text });
+    b += text(x + 54, gy + 36, g.title, { size: 17, weight: 700, font: 'display', fill: T.text });
     g.items.forEach(([name, val], j) => {
       const y = gy + 76 + j * rowH;
       const note = val === null;
@@ -494,7 +514,7 @@ function howItWorks(T: Theme): string {
     const y = py + 58;
     b += rect(x, y, sw, 96, 10, panel(T), T.border);
     b += text(x + 16, y + 28, `0${i + 1}`, { size: 13, font: 'mono', weight: 600, fill: T.accent });
-    b += text(x + 44, y + 28, name, { size: 18, weight: 600, fill: T.text });
+    b += text(x + 44, y + 28, name, { size: 18, weight: 700, font: 'display', fill: T.text });
     b += lines(x + 16, y + 56, wrap(sub, sw - 28, 15), 20, { size: 15, fill: T.muted });
     if (i < 4) b += arrow(x + sw + 6, y + 48, x + sw + gap - 6, y + 48, T.accent, 1.6);
   });
@@ -829,7 +849,7 @@ function scoring(T: Theme, ex: CveDetail, narrow = false): string {
     const x = xs(cx);
     const w = xs(cx + s.pts) - x;
     b += rect(x + 1, by, w - 2, bh, 5, s.color, undefined, `opacity="${i === 0 ? 0.9 : 0.85}"`);
-    b += text(x + w / 2, by + 23, signed(s.pts).replace('+', i === 0 ? '' : '+'), { size: narrow ? 14 : 15, font: 'mono', weight: 600, fill: '#0a0b0d', anchor: 'middle' });
+    b += text(x + w / 2, by + 23, signed(s.pts).replace('+', i === 0 ? '' : '+'), { size: narrow ? 14 : 15, font: 'mono', weight: 600, fill: T.bg, anchor: 'middle' });
     cx += s.pts;
   });
   let ly: number;
@@ -1192,7 +1212,7 @@ function signal(T: Theme, narrow = false): string {
   const plotW = W - 2 * M;
   const probe = waterfall(T, M, 0, plotW, wh, { id });
   let ty = narrow ? by + 44 + 28 + 58 : by + 104;
-  b += text(M, ty, 'Signal waterfall', { size: 18, weight: 600, fill: T.text });
+  b += text(M, ty, 'Signal waterfall', { size: 18, weight: 700, font: 'display', fill: T.text });
   if (!narrow) b += waterfallLegend(T, W - M, ty, probe.fresh);
   const capLines = wrap(caption(probe.slotHours), plotW, narrow ? 14.5 : 15);
   b += lines(M, ty + 26, capLines, 20, { size: narrow ? 14.5 : 15, fill: T.muted });
@@ -1252,7 +1272,7 @@ function receiptsCard(T: Theme): string {
     const x = 48 + pi * (colW + 40);
     const ph = 300;
     b += rect(x, py, colW, ph, 14, panel(T), T.border);
-    b += text(x + 24, py + 40, p.title, { size: 19, weight: 600, fill: T.text });
+    b += text(x + 24, py + 40, p.title, { size: 19, weight: 700, font: 'display', fill: T.text });
     b += text(x + 24, py + 66, p.sub, { size: 15, fill: T.faint });
     methods.forEach((m, i) => {
       const y = py + 112 + i * 64;
@@ -1263,7 +1283,7 @@ function receiptsCard(T: Theme): string {
       b += text(x + colW - 24, y, p.label(m.key), { size: 15.5, font: 'mono', weight: isUs ? 600 : 500, fill: isUs ? T.text : T.muted, anchor: 'end' });
       b += rect(x + 24, y + 12, trackW, 14, 7, tint(T, T.muted, 0.12));
       const w = Math.max(4, trackW * share);
-      b += rect(x + 24, y + 12, w, 14, 7, isUs ? T.accent : '#5b616b');
+      b += rect(x + 24, y + 12, w, 14, 7, isUs ? T.accent : T.faintUi);
     });
   });
 
@@ -1324,7 +1344,7 @@ function surfaces(T: Theme): string {
     const y = gy + Math.floor(i / cols) * (ch + gap);
     b += rect(x, y, cw, ch, 12, panel(T), T.border);
     b += iconTile(T, it.iconName, x + 18, y + 18, 36, it.color);
-    b += text(x + 66, y + 34, it.name, { size: 18, weight: 600, fill: T.text });
+    b += text(x + 66, y + 34, it.name, { size: 18, weight: 700, font: 'display', fill: T.text });
     b += text(x + 66, y + 54, it.route, { size: 13.5, font: 'mono', fill: T.faint });
     b += lines(x + 18, y + 90, wrap(it.body, cw - 34, 15), 20, { size: 15, fill: T.muted });
   });
@@ -1344,8 +1364,8 @@ function socialPreview(): string {
   let b = frame(T, W, H, 'og').replace(/rx="20"/g, 'rx="0"');
   b += mark(80, 74, 88, T.accent);
   b += wordmark(190, 140, 72, T.text, -1.5)[0];
-  b += text(80, 250, 'Every CVE gets a verdict.', { size: 56, weight: 600, fill: T.text, ls: -1 });
-  b += text(80, 318, 'Every verdict comes with receipts.', { size: 56, weight: 600, fill: T.accent, ls: -1 });
+  b += text(80, 250, 'Every CVE gets a verdict.', { size: 56, weight: 700, font: 'display', fill: T.text, ls: -1.4 });
+  b += text(80, 318, 'Every verdict comes with receipts.', { size: 56, weight: 700, font: 'display', fill: T.accent, ls: -1.4 });
   b += text(80, 372, 'Open-source CVE triage from CISA KEV, EPSS and public exploit feeds.', { size: 26, fill: T.muted });
   let x = 80;
   for (const t of ['exploited', 'likely', 'watch', 'quiet'] as Tier[]) {
@@ -1435,7 +1455,7 @@ function terminal(T: Theme, demo: Awaited<ReturnType<typeof demoCheck>>): string
     for (const part of l.s ? wrap(l.s.trimStart(), textW - indent * size * 0.6, size, 'mono') : ['']) rows.push({ ...l, s: part, indent });
   }
   const h = 44 + rows.length * lh + 24;
-  const termBg = '#07080a';
+  const termBg = '#070a10';
   b += rect(x0, y0, w, h, 12, termBg, T.border);
   ['#ff5f57', '#febc2e', '#28c840'].forEach((c, k) => (b += `<circle cx="${x0 + 22 + k * 18}" cy="${y0 + 20}" r="5.5" fill="${c}" opacity="0.85"/>`));
   b += text(x0 + w / 2, y0 + 25, `~/${DEMO.repo}`, { size: 13, font: 'mono', fill: '#8a919c', anchor: 'middle' });
