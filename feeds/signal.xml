@@ -1,0 +1,1353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>https://cverdict-psi.vercel.app/feeds/signal.xml</id>
+<title type="text">CVErdict · exploited and likely-next CVEs</title>
+<subtitle type="text">Every CVE gets a verdict. Every verdict comes with receipts.</subtitle>
+<link rel="self" type="application/atom+xml" href="https://cverdict.dev/feeds/signal.xml"/>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/"/>
+<updated>2026-12-04T20:16:49.165Z</updated>
+<author><name>CVErdict</name><uri>https://github.com/markusweldon/cverdict</uri></author>
+<generator uri="https://github.com/markusweldon/cverdict">cverdict-pipeline</generator>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-126111/likely</id>
+<title type="text">CVE-2026-126111 · dotCMS dotCMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-126111"/>
+<updated>2026-12-04T20:16:49.165Z</updated>
+<published>2026-12-04T20:16:49.165Z</published>
+<category term="likely"/>
+<category term="dotCMS"/>
+<summary type="text">Likely next · score 50/100. Critical 9.0 · network (v4.0); Fast lane: network, CVSS 9.0, no SSVC yet, product in KEV; Product in KEV (×1): dotCMS; Part of DotCMS patch day · Dec 4 (107)</summary>
+<content type="text">Code execution through XSLT extension functions in the Velocity XSLT tool
+
+Missing secure processing in the XSLT transformer of the Velocity $xslttool view tool in dotCMS allows a back-end user who can author Velocity code that is allowed to call the tool (the Scripting Developer role, with scripting enabled through ENABLE_SCRIPTING) to call Java methods from an XSLT stylesheet and so execute arbitrary code on the server as the dotCMS service user. Whether the code runs depends on the Java runtime&apos;s default for XSLT extension functions: it is exploitable with a default configuration on releases that run on Java 21 or earlier, which includes every 25.07.10 LTS release and mainline releases through 26.06.02-01. Mainline releases 26.06.04-01 through 26.10.29-01 run on Java 25, which blocks extension functions by default, and are exploitable only when the JVM is started with extension functions enabled. Fixed in 26.11.02-01 and later: the tool&apos;s XSLT transformer now always enables secure processing, which disables extension functions regardless of the Java…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-126106/likely</id>
+<title type="text">CVE-2026-126106 · dotCMS dotCMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-126106"/>
+<updated>2026-12-04T20:16:37.737Z</updated>
+<published>2026-12-04T20:16:37.737Z</published>
+<category term="likely"/>
+<category term="dotCMS"/>
+<summary type="text">Likely next · score 50/100. Critical 9.2 · network (v4.0); Fast lane: network, CVSS 9.2, no SSVC yet, product in KEV; Product in KEV (×1): dotCMS; Part of DotCMS patch day · Dec 4 (107)</summary>
+<content type="text">Authentication bypass for single sign-on provisioned accounts
+
+An authentication bypass in the native password check (LoginFactory.passwordMatch) in dotCMS versions before 26.11.09-01 allowed a login to succeed when the supplied password equalled the account&apos;s stored password value, for any account whose stored value was not in the current secure hash format. Accounts created through SAML single sign-on, and LDAP or CAS directory accounts on some configurations, were stored with such values. An unauthenticated attacker who knew a directory account&apos;s login name, or who obtained the stored password value of a SAML-provisioned account, could sign in as that user through the native login, the REST authentication API and other password-checking paths, including as an administrator when the account held administrative roles. Default installations that use only local accounts with hashed passwords had no affected accounts.
+
+Fixed in 26.11.09-01 and later. Passwords are now compared only through the hash verifier, reserved placeholder values are…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-126099/likely</id>
+<title type="text">CVE-2026-126099 · dotCMS dotCMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-126099"/>
+<updated>2026-12-04T20:16:12.259Z</updated>
+<published>2026-12-04T20:16:12.259Z</published>
+<category term="likely"/>
+<category term="dotCMS"/>
+<summary type="text">Likely next · score 50/100. Critical 9.4 · network (v4.0); Fast lane: network, CVSS 9.4, no SSVC yet, product in KEV; Product in KEV (×1): dotCMS; Part of DotCMS patch day · Dec 4 (107)</summary>
+<content type="text">Velocity sandbox escape to RCE through servlet container objects by a template author
+
+The Velocity template sandbox (SecureIntrospectorImpl) in dotCMS through 26.11.03-01, and in the 25.07 LTS line, did not stop templates from reaching servlet container internals through the request and session objects. A back-end user who can edit templates, containers or widgets, without the CMS Administrator or Scripting Developer role, could use a container object to create an embedded script interpreter and run arbitrary Java code and operating system commands on the server. The original chain is blocked from 26.10.19-01; the remaining routes to the container objects are closed in 26.11.06-03 and later, where templates can no longer unwrap the request, response or session or call methods on servlet container, script interpreter, CDI, EL or JSP types.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-115991/likely</id>
+<title type="text">CVE-2026-115991 · dotCMS dotCMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-115991"/>
+<updated>2026-12-04T19:40:14.622Z</updated>
+<published>2026-12-04T19:40:14.622Z</published>
+<category term="likely"/>
+<category term="dotCMS"/>
+<summary type="text">Likely next · score 50/100. Critical 9.2 · network (v4.0); Fast lane: network, CVSS 9.2, no SSVC yet, product in KEV; Product in KEV (×1): dotCMS; Part of DotCMS patch day · Dec 4 (107)</summary>
+<content type="text">Content lock-check endpoints expose the lock holder&apos;s account details
+
+Exposure of sensitive information in the content lock-check endpoints (PUT /api/content/canLock and GET /api/v1/content/_canlock) in dotCMS versions before 26.10.23-02, and 25.07.10 LTS before v23, allows anyone who can read a piece of content, including anonymous visitors under the default configuration, to obtain the full account record of the user who holds the lock on that content, including the email address, password hash and pending password reset data. When a privileged user such as an administrator has publicly readable content locked, an unauthenticated attacker can take over that account. A related flaw in the forgot-password endpoint (POST /api/v1/forgotpassword) disclosed user email addresses and confirmed which user IDs exist when login by user ID is enabled. Fixed in 26.10.23-02 and later: the lock-check endpoints return only the lock owner&apos;s display name, and only to back-end users, and the forgot-password endpoint gives the same response to every valid request.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-115977/likely</id>
+<title type="text">CVE-2026-115977 · dotCMS dotCMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-115977"/>
+<updated>2026-12-04T19:10:04.382Z</updated>
+<published>2026-12-04T19:10:04.382Z</published>
+<category term="likely"/>
+<category term="dotCMS"/>
+<summary type="text">Likely next · score 50/100. Critical 9.2 · network (v4.0); Fast lane: network, CVSS 9.2, no SSVC yet, product in KEV; Product in KEV (×1): dotCMS; Part of DotCMS patch day · Dec 4 (107)</summary>
+<content type="text">SAML login accepts unsigned or unvalidated assertions
+
+Improper verification of SAML responses in the bundled dotSAML plugin in dotCMS versions prior to 26.10.22-01, and 25.07.10 LTS prior to v24, allows an unauthenticated remote attacker to sign in as any user, including an administrator, on sites where SAML authentication is configured. The SAML app&apos;s default Validation Type was &quot;None&quot;, which skipped signature verification of the SAML response and assertion, and the service provider did not enforce the audience, validity window, destination, subject confirmation (recipient and InResponseTo) and one-time-use checks required by the SAML 2.0 Web Browser SSO profile. SAML is not enabled by default. Fixed in 26.10.22-01 and later, and in 25.07.10 LTS v24. Signed responses are now required by default (a stored &quot;None&quot; is treated as Response and Assertion and the option is removed), and every response is checked for issuer, audience, destination, recipient, InResponseTo, validity window and replay, with an allow-list of signature algorithms.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-115523/likely</id>
+<title type="text">CVE-2026-115523 · dotCMS dotCMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-115523"/>
+<updated>2026-12-04T19:09:47.368Z</updated>
+<published>2026-12-04T19:09:47.368Z</published>
+<category term="likely"/>
+<category term="dotCMS"/>
+<summary type="text">Likely next · score 50/100. Critical 9.4 · network (v4.0); Fast lane: network, CVSS 9.4, no SSVC yet, product in KEV; Product in KEV (×1): dotCMS; Part of DotCMS patch day · Dec 4 (107)</summary>
+<content type="text">RCE via push publishing by a low-privilege backend user
+
+Improper authorization in the legacy push-publishing endpoint and environment management actions, combined with missing file name validation in the push-publish bundle receiver, in dotCMS versions from at least 4.1.0 up to 26.10.13-01 (25.07.10 LTS before v22) allows an authenticated back-end user with only publishing-queue or maintenance tool access, without administrator rights, to register a push-publishing endpoint with an authentication key of their choosing and use it to write files outside the bundle directory on the receiving server. This leads to remote code execution as the dotCMS service account. Fixed in 26.10.19-01 and later, and in 25.07.10 LTS v22. Creating or changing push-publishing endpoints and environments now requires an administrator or access to the Configuration tool, and the bundle receiver accepts only a plain bundle file name inside the bundles directory.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-64884/likely</id>
+<title type="text">CVE-2026-64884 · dotCMS dotCMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-64884"/>
+<updated>2026-12-04T19:09:38.597Z</updated>
+<published>2026-12-04T19:09:38.597Z</published>
+<category term="likely"/>
+<category term="dotCMS"/>
+<summary type="text">Likely next · score 50/100. Critical 9.4 · network (v4.0); Fast lane: network, CVSS 9.4, no SSVC yet, product in KEV; Product in KEV (×1): dotCMS; Part of DotCMS patch day · Dec 4 (107)</summary>
+<content type="text">Velocity sandbox escape to RCE by a non-admin backend user
+
+An incomplete restricted-class check in the Velocity template sandbox (SecureIntrospectorImpl) in dotCMS versions before 26.09.23-01 (25.07.10 LTS before v21) allows an authenticated back-end user who can run Velocity scripts, without administrator rights, to call methods on file-system, I/O stream and network-resource objects. The user can read and write any file the dotCMS service account can access, including signing keys and stored secrets, and execute operating-system commands on the server. This issue is distinct from SI-74. Fixed in 26.09.23-01 and later, and in 25.07.10 LTS v21. The sandbox now denies method calls on the file, path, stream, channel, file-system, URL and URI type families, including their subclasses and platform implementations.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-64883/likely</id>
+<title type="text">CVE-2026-64883 · dotCMS dotCMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-64883"/>
+<updated>2026-12-04T19:09:35.842Z</updated>
+<published>2026-12-04T19:09:35.842Z</published>
+<category term="likely"/>
+<category term="dotCMS"/>
+<summary type="text">Likely next · score 50/100. Critical 9.4 · network (v4.0); Fast lane: network, CVSS 9.4, no SSVC yet, product in KEV; Product in KEV (×1): dotCMS; Part of DotCMS patch day · Dec 4 (107)</summary>
+<content type="text">RCE via WebDAV path traversal by any authenticated user
+
+Path traversal in the WebDAV interface (DotWebdavHelper and the WebDAV temporary-file COPY and MOVE handling) in dotCMS versions before 26.10.19-01 (25.07.10 LTS before v21) allows any authenticated user, including a front-end-only account, to read and write files outside the WebDAV temporary directory with the privileges of the dotCMS service account. This exposes sensitive files such as signing keys and allows remote code execution, because plugins written to the OSGi upload folder are installed automatically. Fixed in 26.10.19-01 and later, and in 25.07.10 LTS v21. WebDAV temporary storage now uses its own directory, every temporary path is confined to it, and names used to create, copy or move temporary files must be a single path segment.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-21606/likely</id>
+<title type="text">CVE-2026-21606 · Atlassian Jira Software Data Center · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-21606"/>
+<updated>2026-12-04T10:17:16.000Z</updated>
+<published>2026-11-17T18:00:00.529Z</published>
+<category term="likely"/>
+<category term="atlassian"/>
+<summary type="text">Likely next · score 54/100. Nuclei template (http · high) · added Dec 4: scannable at scale; Vendor in KEV (×14): Atlassian; CISA SSVC: automatable; High 8.7 · network (v4.0)</summary>
+<content type="text">This High severity Path Traversal (Arbitrary Read/Write) vulnerability known as CVE-2026-21606 was introduced in versions 10.3.26 and 11.3.12.
+
+This Path Traversal (Arbitrary Read/Write) vulnerability, with a CVSS Score of 8.7 and a CVSS Vector of CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N allows an unauthenticated attacker to disclose protected resources outside declared resource directories, which has high impact to confidentiality, no impact to integrity, no impact to availability, and requires no user interaction.
+
+Atlassian recommends that Jira Software Data Center customers upgrade to the latest version. If you are unable to do so, upgrade your instance to one of the specified supported fixed versions:
+
+Jira Software Data Center 11.3: Upgrade to a release greater than or equal to 11.3.13
+Jira Software Data Center 10.3: Upgrade to a release greater than or equal to 10.3.27
+
+See the release notes…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-126752/likely</id>
+<title type="text">CVE-2026-126752 · dagu-org Dagu · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-126752"/>
+<updated>2026-12-04T09:09:41.000Z</updated>
+<published>2026-11-18T15:34:56.020Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (http · critical) · added Dec 4: scannable at scale; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Dagu 1.23.0 &lt; 2.0.0 Unauthenticated RCE via /api/v2/dag-runs
+
+Dagu 1.23.0 before 2.0.0 defaults auth.mode to none, allowing unauthenticated attackers to execute OS commands through the /api/v2/dag-runs endpoint. Attackers can send a POST request with an inline spec defining steps containing arbitrary shell commands to achieve remote code execution. Exploitation evidence was first observed by the Shadowserver Foundation on 2026-03-11.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-135273/likely</id>
+<title type="text">CVE-2026-135273 · wpdirectorykit WP Directory Kit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-135273"/>
+<updated>2026-12-04T08:10:01.000Z</updated>
+<published>2026-12-02T11:30:12.522Z</published>
+<category term="likely"/>
+<category term="Wordfence"/>
+<summary type="text">Likely next · score 40/100. Nuclei template (http · high) · added Dec 4: scannable at scale; CISA SSVC: automatable; High 7.5 · network (v3.1); Part of Wordfence bulk release · Dec 2 (80)</summary>
+<content type="text">WP Directory Kit &lt;= 1.6.3 - Unauthenticated SQL Injection via &apos;post_id&apos; Parameter
+
+The WP Directory Kit plugin for WordPress is vulnerable to SQL Injection via the &apos;post_id&apos; parameter of the &apos;map_infowindow&apos; action of the &apos;wdk_public_action&apos; AJAX handler in versions up to, and including, 1.6.3 This is due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query — $_POST[&apos;post_id&apos;] is stripslashed, passed through a tag-stripping filter that performs no SQL escaping, promoted to the global $wdk_listing_id inside wdk_listing_card(), and then concatenated raw (no quotes, no cast, no $wpdb-&gt;prepare()) into the WHERE clause of the Similar Listings widget query that is executed via $wpdb-&gt;query(). This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-139934/exploited</id>
+<title type="text">CVE-2026-139934 · Microsoft Azure API Management (APIM) · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-139934"/>
+<updated>2026-12-04T00:00:00.000Z</updated>
+<published>2026-12-03T23:20:54.796Z</published>
+<category term="exploited"/>
+<category term="microsoft"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 4 · due Dec 7; Vendor CVSS: working exploit code exists (E:F); Critical 9.8 · network (v3.1); CISA SSVC: total technical impact</summary>
+<content type="text">Azure API Management Elevation of Privilege Vulnerability
+
+Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-80325/exploited</id>
+<title type="text">CVE-2026-80325 · Ping Identity PingIDM · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-80325"/>
+<updated>2026-12-04T00:00:00.000Z</updated>
+<published>2026-12-02T20:46:50.669Z</published>
+<category term="exploited"/>
+<category term="Ping Identity"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 4 · due Dec 7; Critical 9.3 · network (v4.0); Product in KEV (×1): Ping Identity PingIDM; CISA SSVC: total technical impact</summary>
+<content type="text">Incorrect Permission Assignment for Policy Objects
+
+Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-80326/exploited</id>
+<title type="text">CVE-2026-80326 · Ping Identity PingIDM · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-80326"/>
+<updated>2026-12-04T00:00:00.000Z</updated>
+<published>2026-12-02T20:48:10.053Z</published>
+<category term="exploited"/>
+<category term="Ping Identity"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 4 · due Dec 7; Critical 9.3 · network (v4.0); Product in KEV (×1): Ping Identity PingIDM; CISA SSVC: total technical impact</summary>
+<content type="text">Improper Preservation of Permissions for Managed Object Fields
+
+Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-143935/likely</id>
+<title type="text">CVE-2026-143935 · Edimax BR-6208AC · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-143935"/>
+<updated>2026-12-03T20:30:46.938Z</updated>
+<published>2026-12-03T20:15:10.469Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Dec 3; CISA SSVC: total technical impact; Vendor in KEV (×1): Edimax</summary>
+<content type="text">Edimax BR-6208AC Web-based Configuration formWlbasic os command injection
+
+A vulnerability has been found in Edimax BR-6208AC 1.03. This affects the function formWlbasic of the file /goform/formWlbasic of the component Web-based Configuration Interface. Such manipulation of the argument rootAPmac leads to os command injection. The attack may be launched remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-118148/likely</id>
+<title type="text">CVE-2026-118148 · Microsoft Windows 10 Version 1607 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-118148"/>
+<updated>2026-12-03T17:25:12.000Z</updated>
+<published>2026-11-10T18:24:43.000Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×392): Microsoft; High 8.8 · network (v3.1)</summary>
+<content type="text">Active Directory Domain Services Elevation of Privilege Vulnerability
+
+Incorrect authorization in Active Directory Domain Services allows an authorized attacker to elevate privileges over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-87887/exploited</id>
+<title type="text">CVE-2026-87887 · Acronis Acronis Backup plugin for cPanel &amp; WHM · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-87887"/>
+<updated>2026-12-03T14:18:45.408Z</updated>
+<published>2026-12-03T14:18:45.408Z</published>
+<category term="exploited"/>
+<category term="Acronis"/>
+<summary type="text">Exploited · score 98/100. CISA KEV · added Dec 3 · due Dec 17; Product in KEV (×1): Acronis Backup; CISA SSVC: automatable; High 7.5 · network (v3.0)</summary>
+<content type="text">Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel &amp; WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-133347/likely</id>
+<title type="text">CVE-2026-133347 · Joomla! Project Joomla! CMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133347"/>
+<updated>2026-12-03T13:00:07.000Z</updated>
+<published>2026-12-01T16:24:51.300Z</published>
+<category term="likely"/>
+<category term="Joomla"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.4 · network (v4.0); Vendor in KEV (×1): Joomla!; EPSS 0.84% · 59th pct · day 3, too new to trust</summary>
+<content type="text">Joomla! Core - [20261201] - Core - PHP object injection through file cache guard handling in Joomla 1.5.0-5.4.11, 6.0.0-6.2.1
+
+Joomla! Core - [20261201] - Core - PHP object injection through file cache guard handling in Joomla 1.5.0-5.4.11, 6.0.0-6.2.1 - The file cache storage removed every occurrence of its protection header from cached data instead of only the leading one, leading to PHP object injection vectors.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-93646/likely</id>
+<title type="text">CVE-2026-93646 · Zimbra Zimbra Collaboration Suite (ZCS) · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-93646"/>
+<updated>2026-12-03T12:03:28.052Z</updated>
+<published>2026-12-03T12:03:28.052Z</published>
+<category term="likely"/>
+<category term="rapid7"/>
+<summary type="text">Likely next · score 64/100. Critical 9.8 · network (v3.1); Fast lane: network, automatable, total impact, on an edge device; Product in KEV (×17): Synacor Zimbra Collaboration Suite (ZCS); CISA SSVC: total technical impact</summary>
+<content type="text">Zimbra Collaboration Suite OnlyOffice DocBuilder Authorization Bypass via Editor Session Token
+
+An authorization vulnerability in the OnlyOffice integration of Zimbra Collaboration Suite (ZCS) allows an editor-session JSON Web Token to authorize an arbitrary DocBuilder script. The service accepts the editor token under a shared signing key without checking that it grants access to DocBuilder. An ordinary mailbox user can obtain such a token from an accessible document, and an unauthenticated attacker can obtain one from an existing supported public Briefcase document. The exposed native file APIs permit access to files available to the Unix zimbra account and, on the affected bundled converter layout, arbitrary command execution as that account without victim interaction. ZCS 10.1.16 through 10.1.20 are affected. ZCS 10.1.21 blocks the demonstrated public DocBuilder route and hardens the converter directory, but does not change the underlying token-authorization logic.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-137330/likely</id>
+<title type="text">CVE-2026-137330 · vBulletin vBulletin · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-137330"/>
+<updated>2026-12-03T10:47:58.000Z</updated>
+<published>2026-12-02T16:29:40.764Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 72/100. 3 PoC repos (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); Product in KEV (×2): vBulletin; CISA SSVC: total technical impact</summary>
+<content type="text">vBulletin before 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 and 6.2.4 Patch Level 1 Unauthenticated RCE via PHP Object Injection (vBulletin2Shell)
+
+vBulletin before 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 and 6.2.4 Patch Level 1 contains a PHP object injection vulnerability in BBCode attachment settings parsed via the contententry_editor render endpoint. Unauthenticated attackers can send an [ATTACH=CONFIG] tag with a serialized object chain passed to unserialize() to call arbitrary PHP functions and execute operating system commands.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-126997/likely</id>
+<title type="text">CVE-2026-126997 · JeecgBoot · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-126997"/>
+<updated>2026-12-03T07:28:33.000Z</updated>
+<published>2026-11-12T14:30:26.335Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 32/100. Nuclei template (http · high) · added Dec 3: scannable at scale; CISA SSVC: automatable; Medium 6.9 · network (v4.0); CISA SSVC: partial technical impact</summary>
+<content type="text">JeecgBoot flow-run Endpoint a.class RestTemplate.exchange server-side request forgery
+
+A vulnerability was identified in JeecgBoot up to 3.9.6. This affects the function RestTemplate.exchange of the file org/jeecg/modules/airag/flow/c/a.class of the component flow-run Endpoint. The manipulation leads to server-side request forgery. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-136858/likely</id>
+<title type="text">CVE-2026-136858 · JetBrains TeamCity · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136858"/>
+<updated>2026-12-02T21:18:46.066Z</updated>
+<published>2026-12-02T21:18:46.066Z</published>
+<category term="likely"/>
+<category term="JetBrains"/>
+<summary type="text">Likely next · score 64/100. Critical 9.1 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×4): JetBrains TeamCity; CISA SSVC: total technical impact</summary>
+<content type="text">In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138391/likely</id>
+<title type="text">CVE-2026-138391 · D-Link DI-8100 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138391"/>
+<updated>2026-12-02T18:49:03.483Z</updated>
+<published>2026-11-30T06:00:47.236Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 2; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DI-8100 jhttpd httpd_do_recv heap-based overflow
+
+A vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the function httpd_do_recv of the file /usr/sbin/jhttpd. The manipulation leads to heap-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138355/likely</id>
+<title type="text">CVE-2026-138355 · D-Link R95 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138355"/>
+<updated>2026-12-02T18:34:32.394Z</updated>
+<published>2026-11-30T01:00:27.356Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 2; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R95 DHMAPI SOAP ssi SetTriggerPPPoEValidate os command injection
+
+A vulnerability has been found in D-Link R95 1.04B04Beta. This impacts the function SetTriggerPPPoEValidate of the file /bin/ssi of the component DHMAPI SOAP Handler. The manipulation of the argument Username leads to os command injection. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138290/likely</id>
+<title type="text">CVE-2026-138290 · D-Link DSL-2640B · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138290"/>
+<updated>2026-12-02T18:23:27.651Z</updated>
+<published>2026-11-29T17:15:12.649Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 2; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DSL-2640B IP Filter scinflt os command injection
+
+A vulnerability was determined in D-Link DSL-2640B 3.0.6.0.41. Affected is the function scoutflt/scinflt of the component IP Filter. Executing a manipulation of the argument srcAddr can lead to os command injection. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138278/likely</id>
+<title type="text">CVE-2026-138278 · D-Link DIR-X1860Z · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138278"/>
+<updated>2026-12-02T18:19:20.250Z</updated>
+<published>2026-11-29T14:15:20.056Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 2; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DIR-X1860Z routerd liblubus.so hexString2bin stack-based overflow
+
+A flaw has been found in D-Link DIR-X1860Z 1.0.7.260821.161908. This impacts the function hexString2bin of the file liblubus.so of the component routerd. Executing a manipulation of the argument key_index can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been published and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138227/likely</id>
+<title type="text">CVE-2026-138227 · D-Link R95 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138227"/>
+<updated>2026-12-02T18:12:27.999Z</updated>
+<published>2026-11-29T13:15:19.496Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 2; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R95 DHMAPI ssi SetTimeSettings os command injection
+
+A vulnerability was found in D-Link R95 1.04B04Beta. This affects the function SetTimeSettings of the file /bin/ssi of the component DHMAPI. Performing a manipulation of the argument TZLocation results in os command injection. Remote exploitation of the attack is possible. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138090/likely</id>
+<title type="text">CVE-2026-138090 · Tenda AC10U · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138090"/>
+<updated>2026-12-02T17:44:48.798Z</updated>
+<published>2026-11-28T22:45:11.785Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 2; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda AC10U ATE Service httpd ate_ifconfig_set os command injection
+
+A vulnerability was determined in Tenda AC10U 15.03.06.48. Affected by this issue is the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Executing a manipulation can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138082/likely</id>
+<title type="text">CVE-2026-138082 · Tenda AC10U · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138082"/>
+<updated>2026-12-02T17:41:23.380Z</updated>
+<published>2026-11-28T20:15:14.811Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 2; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda AC10U ATE Service httpd ate_ifconfig_set os command injection
+
+A vulnerability has been found in Tenda AC10U 15.03.06.48_multi_TDE01. This vulnerability affects the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Such manipulation leads to os command injection. The attack can be executed remotely. The exploit has been disclosed to the public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-100397/likely</id>
+<title type="text">CVE-2026-100397 · rucio rucio · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-100397"/>
+<updated>2026-12-02T15:15:07.000Z</updated>
+<published>2026-11-17T19:35:18.247Z</published>
+<category term="likely"/>
+<category term="GitHub_M"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (http · critical) · added Dec 2: scannable at scale; Critical 10.0 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Rucio: Improper Authentication via SSH Challenge Tokens
+
+Rucio is a scientific data management framework. From 1.14.0 until 35.9.1, 38.6.1, 40.4.2, and 41.1.1, validate_auth_token in lib/rucio/core/authentication.py does not distinguish short-lived SSH challenge nonces from authentication tokens stored in the same token table. An unauthenticated attacker can request /auth/ssh_challenge_token for an arbitrary account by supplying X-Rucio-Account, then present the returned X-Rucio-SSH-Challenge-Token as X-Rucio-Auth-Token to authenticate to other API endpoints as that account, including an administrative account. This issue is fixed in versions 35.9.1, 38.6.1, 40.4.2, and 41.1.1.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-122062/likely</id>
+<title type="text">CVE-2026-122062 · Pronamic Pay · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-122062"/>
+<updated>2026-12-02T13:03:06.000Z</updated>
+<published>2026-11-08T06:00:27.481Z</published>
+<category term="likely"/>
+<category term="WPScan"/>
+<summary type="text">Likely next · score 32/100. Nuclei template (http · medium) · added Dec 2: scannable at scale; CISA SSVC: automatable; No CNA score; CISA-ADP CVSS 5.3 used; Medium 5.3 · network (v3.1)</summary>
+<content type="text">Pronamic Pay &amp; Pronamic Pay doneren met Mollie - Unauthenticated Form Submission Disclosure via REST API
+
+The Pronamic Pay WordPress plugin before 11.1.0, Pronamic Pay doneren met Mollie WordPress plugin before 1.7.1 do not restrict access to stored form submissions through the REST API, allowing unauthenticated users to read the messages that visitors submitted through the bundled forms.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-129171/likely</id>
+<title type="text">CVE-2026-129171 · likaia NginxPulse · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-129171"/>
+<updated>2026-12-02T08:51:50.000Z</updated>
+<published>2026-11-13T17:21:48.310Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (http · critical) · added Dec 2: scannable at scale; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">NginxPulse 1.5.0 before 1.6.26 SQL Injection via /api/stats/:type
+
+NginxPulse 1.5.0 before 1.6.26 contains an unauthenticated sql injection vulnerability that allows remote attackers to append SQL via the id and locationType parameters of /api/stats/:type. Attackers can close the quoted table-name identifier and use error-based output to read database contents, and read or write server files via PostgreSQL superuser functions.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-124997/likely</id>
+<title type="text">CVE-2026-124997 · frogerme WP Remote Users Sync · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-124997"/>
+<updated>2026-12-02T06:25:53.000Z</updated>
+<published>2026-12-01T05:30:30.728Z</published>
+<category term="likely"/>
+<category term="Wordfence"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.8 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">WP Remote Users Sync &lt;= 2.3.0 - Unauthenticated Privilege Escalation via Account Takeover via Password Sync Action — cross-site user_login collision
+
+The WP Remote Users Sync plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in versions up to, and including, 2.3.0. The `handle_notification()` function in the Password sync action resolves the target user exclusively by login string via `get_user_by(&apos;login&apos;, $data[&apos;username&apos;])` and performs no cross-site identity attestation — such as email, numeric ID, or UUID mapping — and no role parity check before passing the peer-supplied password to `wp_set_password()`, meaning a signed low-privilege password-reset event is blindly applied to any higher-privileged local account that shares the same login name. This makes it possible for authenticated attackers with Subscriber-level access on the source site to overwrite the password hash of an Administrator account on the target peer site that shares the attacker&apos;s `user_login`, then authenticate as that Administrator to gain full administrative control of the target site. Exploitation requires both sites to be…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-107654/likely</id>
+<title type="text">CVE-2026-107654 · amentotechpvtltd One to one user Chat by WPGuppy · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-107654"/>
+<updated>2026-12-02T06:21:22.000Z</updated>
+<published>2026-11-21T11:30:58.924Z</published>
+<category term="likely"/>
+<category term="Wordfence"/>
+<summary type="text">Likely next · score 40/100. Nuclei template (http · high) · added Dec 2: scannable at scale; CISA SSVC: automatable; High 7.5 · network (v3.1); Part of Wordfence bulk release · Nov 21 (78)</summary>
+<content type="text">One to one user Chat by WPGuppy &lt;= 1.1.6 - Unauthenticated SQL Injection via &apos;userId&apos; Parameter
+
+The One to one user Chat by WPGuppy plugin for WordPress is vulnerable to generic SQL Injection via the &apos;userId&apos; parameter in all versions up to, and including, 1.1.6 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The plugin&apos;s permission callback is trivially bypassed because it validates a JWT that the plugin itself signs using an attacker-supplied value from the guppy_guest_account cookie, and the guest code path (userType=0) skips the get_userdata() check that would confirm the userId corresponds to a real WordPress user.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-134019/likely</id>
+<title type="text">CVE-2026-134019 · PyTables PyTables · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-134019"/>
+<updated>2026-12-02T02:14:08.000Z</updated>
+<published>2026-11-24T17:07:50.721Z</published>
+<category term="likely"/>
+<category term="GitHub_M"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.8 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">PyTables: Remote code execution via auto-unpickled HDF5 attributes
+
+PyTables is a Python package to manage extremely large amounts of data. In 3.11.1 and earlier, tables/attributeset.py treats a NumPy bytes scalar ending in a period as a pickled Python object and calls pickle.loads() when the attribute is accessed through AttributeSet.__getattr__ or AttributeSet.__getitem__. Opening an attacker-controlled HDF5 file and reading an affected metadata attribute can execute attacker-controlled code in the consumer’s process. No fixed version is available as of this review.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-118856/exploited</id>
+<title type="text">CVE-2026-118856 · Semtech AirLink OS · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-118856"/>
+<updated>2026-12-01T22:58:12.727Z</updated>
+<published>2026-12-01T22:58:12.727Z</published>
+<category term="exploited"/>
+<category term="Semtech"/>
+<summary type="text">Exploited · score 94/100. Vendor CVSS: exploitation reported (E:A); Critical 9.1 · network (v4.0); EPSS 0.25% · 17th pct · day 3, too new to trust; Never in KEV: Semtech</summary>
+<content type="text">AirLink OS trusts a compromised root certificate
+
+Semtech
+AOS trusts root certificates that chain to eight eMudhra intermediate
+certificate authority (CA) certificates whose private keys were generated with
+insufficient entropy and are publicly recoverable. An attacker able to intercept or redirect the
+router’s network traffic could impersonate servers used for software updates,
+telemetry, downloads, and container registry pulls, and interfere with those
+connections; on routers in AMM mode, the attacker could also access the router’s
+configuration. Software update packages
+are signed independently of the TLS connection, so an attacker impersonating an
+update server could block updates but could not install malicious software. Exploitation requires an adversary in the
+middle network position. The issue is fixed in AirLink OS 6.2.0 and backported to 6.1.0.39, which removes the root from the AMM CA bundle.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-85259/likely</id>
+<title type="text">CVE-2026-85259 · Google Gemini CLI · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-85259"/>
+<updated>2026-12-01T20:22:16.134Z</updated>
+<published>2026-12-01T20:22:16.134Z</published>
+<category term="likely"/>
+<category term="GoogleCloud"/>
+<summary type="text">Likely next · score 50/100. Critical 10.0 · network (v4.0); CISA SSVC: total technical impact; Vendor in KEV (×77): Google; CISA SSVC: automatable</summary>
+<content type="text">Unauthenticated Remote Code Execution and Credential Exfiltration in Gemini CLI GitHub Actions Triage Workflows
+
+A Code Injection vulnerability in automated triage workflows in Google Gemini CLI and run-gemini-cli GitHub Action versions prior to 2026-05-12 on GitHub Actions allows an unauthenticated remote attacker to execute arbitrary commands or read sensitive files using crafted GitHub issue inputs.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-128050/likely</id>
+<title type="text">CVE-2026-128050 · Nextgen Healthcare Mirth Connect · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-128050"/>
+<updated>2026-12-01T19:59:21.269Z</updated>
+<published>2026-12-01T19:59:21.269Z</published>
+<category term="likely"/>
+<category term="icscert"/>
+<summary type="text">Likely next · score 64/100. Critical 9.3 · network (v4.0); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×1): NextGen Healthcare Mirth Connect; CISA SSVC: total technical impact</summary>
+<content type="text">NextGen Healthcare Mirth Connect Use of Default Credentials
+
+If a new instance of Mirth Connect, Open Integration Engine, or BridgeLink is installed but remains default admin password is not changed and its API port is left exposed on the network, and the Role Based Access Control extension (Mirth Connect only) is not installed or configured to limit API privileges. A potential attacker could login to that server with the default admin credentials and create channels that execute arbitrary scripts that will run on that local machine.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-130841/likely</id>
+<title type="text">CVE-2026-130841 · ioBroker ioBroker.lovelace · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-130841"/>
+<updated>2026-12-01T19:51:04.000Z</updated>
+<published>2026-11-17T19:47:48.102Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 40/100. Nuclei template (http · high) · added Dec 1: scannable at scale; CISA SSVC: automatable; High 8.7 · network (v4.0); Part of VulnCheck bulk release · Nov 17 (150)</summary>
+<content type="text">ioBroker.lovelace before 7.0.0 Unauthenticated Path Traversal via cards Route
+
+ioBroker.lovelace before 7.0.0 contains a path traversal vulnerability in the onCards() request handler that allows unauthenticated remote attackers to read arbitrary files via unsanitized dot-dot segments. Attackers can send crafted requests to the /cards/_static_/, /hacsfiles/, or /local/custom_ui/ routes to read files including ioBroker configuration and stored credentials.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-130353/likely</id>
+<title type="text">CVE-2026-130353 · thorsten phpMyFAQ · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-130353"/>
+<updated>2026-12-01T19:50:28.000Z</updated>
+<published>2026-11-17T01:40:55.168Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 26/100. Nuclei template (http · medium) · added Dec 1: scannable at scale; CISA SSVC: automatable; Part of VulnCheck bulk release · Nov 17 (150); Medium 6.9 · network (v4.0)</summary>
+<content type="text">phpMyFAQ before 4.1.12 and 4.2.0-alpha before 4.2.0-RC.2 FAQ API Email Disclosure
+
+phpMyFAQ before 4.1.12 and 4.2.0-alpha before 4.2.0-RC.2 contains an information disclosure vulnerability in its public FAQ REST API that exposes author names and e-mail addresses to unauthenticated callers. Attackers can query the faq and paginated faqs endpoints to bulk-harvest e-mails and de-anonymise users who opted out of GDPR author visibility.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-136549/likely</id>
+<title type="text">CVE-2026-136549 · Tenda RX3 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136549"/>
+<updated>2026-12-01T15:15:35.617Z</updated>
+<published>2026-11-25T05:30:17.472Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 1; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda RX3 SetRemoteWebCfg formSetSafeWanWebMan command injection
+
+A security flaw has been discovered in Tenda RX3 16.03.13.11_multi. The impacted element is the function formSetSafeWanWebMan of the file /goform/SetRemoteWebCfg. The manipulation of the argument remoteIp results in command injection. The attack can be executed remotely. The exploit has been released to the public and may be used for attacks.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-123704/likely</id>
+<title type="text">CVE-2026-123704 · Security For WooCommerce · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-123704"/>
+<updated>2026-12-01T13:25:11.000Z</updated>
+<published>2026-11-11T06:00:15.626Z</published>
+<category term="likely"/>
+<category term="WPScan"/>
+<summary type="text">Likely next · score 32/100. Nuclei template (http · medium) · added Dec 1: scannable at scale; CISA SSVC: automatable; Part of WPScan bulk release · Nov 11 (65); No CNA score; CISA-ADP CVSS 5.3 used</summary>
+<content type="text">Security For WooCommerce &lt;= 1.0.16 - Unauthenticated Administrator Email Address Disclosure
+
+The Security For WooCommerce WordPress plugin through 1.0.16 does not restrict access to one of its REST API routes, allowing unauthenticated users to retrieve the email address of every administrator on the site.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-129020/likely</id>
+<title type="text">CVE-2026-129020 · ThimPress LearnPress · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-129020"/>
+<updated>2026-12-01T13:24:19.000Z</updated>
+<published>2026-11-17T22:31:14.993Z</published>
+<category term="likely"/>
+<category term="Patchstack"/>
+<summary type="text">Likely next · score 26/100. Nuclei template (http · medium) · added Dec 1: scannable at scale; CISA SSVC: automatable; Medium 5.3 · network (v3.1); CISA SSVC: partial technical impact</summary>
+<content type="text">WordPress LearnPress plugin &lt;= 4.4.13 - Broken Access Control vulnerability
+
+Missing Authorization vulnerability in ThimPress LearnPress learnpress allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects LearnPress: from n/a through 4.4.13.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-127148/likely</id>
+<title type="text">CVE-2026-127148 · CODESYS Control RTE (SL) · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-127148"/>
+<updated>2026-12-01T12:08:11.000Z</updated>
+<published>2026-11-30T08:33:04.053Z</published>
+<category term="likely"/>
+<category term="CERTVDE"/>
+<summary type="text">Likely next · score 56/100. 3 PoC repos (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Out-of-bounds Write in CODESYS Control
+
+The CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime system performs improper length checking when handling online service packets, resulting in an out-of-bounds write. By sending a specially crafted packet, an unauthenticated remote attacker can exploit this flaw to execute arbitrary code on the affected product.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-133349/exploited</id>
+<title type="text">CVE-2026-133349 · joomdonation.com EDocman extension for Joomla · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133349"/>
+<updated>2026-12-01T11:56:00.517Z</updated>
+<published>2026-12-01T11:56:00.517Z</published>
+<category term="exploited"/>
+<category term="Joomla"/>
+<summary type="text">Exploited · score 90/100. Vendor CVSS: exploitation reported (E:A); CISA SSVC: automatable; High 8.7 · network (v4.0); EPSS 0.71% · 54th pct · day 4, too new to trust</summary>
+<content type="text">Joomla Extension - joomdonation.com - Unauthenticated document creation and overwrite in EDocman &lt; 4.3
+
+Joomla Extension - joomdonation.com - Unauthenticated document creation and overwrite in EDocman &lt; 4.3 - The frontend document save task lacked authentication, authorization and token checks, allowing unauthenticated users to create documents and overwrite existing documents and their files.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-70094/likely</id>
+<title type="text">CVE-2026-70094 · Microsoft Visual Studio Code · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-70094"/>
+<updated>2026-12-01T09:57:12.000Z</updated>
+<published>2026-11-10T18:16:52.358Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×392): Microsoft; High 8.8 · network (v3.1)</summary>
+<content type="text">Visual Studio Code Remote Code Execution Vulnerability
+
+Untrusted search path in Visual Studio Code allows an unauthorized attacker to execute code over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-120780/likely</id>
+<title type="text">CVE-2026-120780 · Microsoft Visual Studio Code · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-120780"/>
+<updated>2026-12-01T09:36:25.000Z</updated>
+<published>2026-11-10T18:21:56.148Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×392): Microsoft; High 8.3 · network (v3.1)</summary>
+<content type="text">Visual Studio Code Remote Code Execution Vulnerability
+
+Improper access control in Visual Studio Code allows an unauthorized attacker to execute code over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-119985/likely</id>
+<title type="text">CVE-2026-119985 · Microsoft Visual Studio Code · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-119985"/>
+<updated>2026-12-01T09:31:54.000Z</updated>
+<published>2026-11-10T18:21:56.732Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×392): Microsoft; High 8.3 · network (v3.1)</summary>
+<content type="text">Visual Studio Code Remote Code Execution Vulnerability
+
+Incorrect authorization in Visual Studio Code allows an unauthorized attacker to execute code over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-119983/likely</id>
+<title type="text">CVE-2026-119983 · Microsoft Visual Studio Code · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-119983"/>
+<updated>2026-12-01T09:20:33.000Z</updated>
+<published>2026-11-10T18:23:53.381Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×392): Microsoft; High 8.8 · network (v3.1)</summary>
+<content type="text">Visual Studio Code Security Feature Bypass Vulnerability
+
+Server-side request forgery (ssrf) in Visual Studio Code allows an unauthorized attacker to bypass a security feature over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-114171/likely</id>
+<title type="text">CVE-2026-114171 · Microsoft Visual Studio Code · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-114171"/>
+<updated>2026-12-01T09:17:35.000Z</updated>
+<published>2026-11-10T18:22:25.327Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×392): Microsoft; High 8.8 · network (v3.1)</summary>
+<content type="text">Visual Studio Code Security Feature Bypass Vulnerability
+
+User interface (ui) misrepresentation of critical information in Visual Studio Code allows an unauthorized attacker to bypass a security feature over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-120782/likely</id>
+<title type="text">CVE-2026-120782 · Microsoft Visual Studio Code · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-120782"/>
+<updated>2026-12-01T09:12:40.000Z</updated>
+<published>2026-11-10T18:21:41.006Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×392): Microsoft; High 7.8 · local (v3.1)</summary>
+<content type="text">Visual Studio Code Security Feature Bypass Vulnerability
+
+Improper control of generation of code (&apos;code injection&apos;) in Visual Studio Code allows an unauthorized attacker to bypass a security feature locally.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-120779/likely</id>
+<title type="text">CVE-2026-120779 · Microsoft Visual Studio Code · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-120779"/>
+<updated>2026-12-01T09:08:15.000Z</updated>
+<published>2026-11-10T18:21:55.640Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 62/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.6 · network (v3.1); CISA SSVC: total technical impact; Vendor in KEV (×392): Microsoft</summary>
+<content type="text">Visual Studio Code Remote Code Execution Vulnerability
+
+Improper control of generation of code (&apos;code injection&apos;) in Visual Studio Code allows an unauthorized attacker to execute code over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-136823/likely</id>
+<title type="text">CVE-2026-136823 · D-Link R32 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136823"/>
+<updated>2026-12-01T04:08:27.965Z</updated>
+<published>2026-11-25T21:15:17.733Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 1; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R32 flupl self Endpoint httpd os command injection
+
+A vulnerability was found in D-Link R32 1.10B02. This affects an unknown function of the file /usr/bin/httpd of the component flupl self Endpoint. Performing a manipulation of the argument fpath results in os command injection. The attack can be initiated remotely. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138392/likely</id>
+<title type="text">CVE-2026-138392 · Tenda CP3 Pro · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138392"/>
+<updated>2026-11-30T20:22:29.638Z</updated>
+<published>2026-11-30T06:15:17.867Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda CP3 Pro Kylin OnConfigNetwork command injection
+
+A vulnerability was found in Tenda CP3 Pro 27.5.52.101. This affects the function CNetApp::OnConfigNetwork of the file /bin/Kylin. The manipulation results in command injection. The attack may be launched remotely.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138356/likely</id>
+<title type="text">CVE-2026-138356 · D-Link DMS-3130 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138356"/>
+<updated>2026-11-30T20:18:10.296Z</updated>
+<published>2026-11-30T01:15:13.807Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DMS-3130/DXS-3130 369_copyfile.lua os command injection
+
+A vulnerability was found in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected is an unknown function of the file application/webroot/lua/DataStore/369_copyfile.lua. The manipulation of the argument http_src_file results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138287/likely</id>
+<title type="text">CVE-2026-138287 · D-Link DSL-2640B · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138287"/>
+<updated>2026-11-30T20:11:18.322Z</updated>
+<published>2026-11-29T16:30:18.639Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DSL-2640B Endpoint portmapcfg.cmd cgiPortMapQrySwitch os command injection
+
+A flaw has been found in D-Link DSL-2640B 3.0.6.0.41. The impacted element is the function cgiPortMapQrySwitch of the file portmapcfg.cmd of the component Endpoint. This manipulation of the argument pmapCfgName causes os command injection. The attack can be initiated remotely. The exploit has been published and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138279/likely</id>
+<title type="text">CVE-2026-138279 · D-Link DIR-X1860Z · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138279"/>
+<updated>2026-11-30T20:09:56.088Z</updated>
+<published>2026-11-29T14:30:15.101Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DIR-X1860Z telnet os command injection
+
+A vulnerability has been found in D-Link DIR-X1860Z 1.0.7.260821.161908. Affected is an unknown function of the file /www/cgi-bin/telnet. The manipulation of the argument x leads to os command injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138274/likely</id>
+<title type="text">CVE-2026-138274 · Tenda W12 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138274"/>
+<updated>2026-11-30T20:09:00.799Z</updated>
+<published>2026-11-29T13:30:19.530Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda W12 Web Management httpd loginCheck improper authentication
+
+A weakness has been identified in Tenda W12 3.0.0.7. The affected element is the function loginCheck of the file /bin/httpd of the component Web Management Interface. This manipulation causes improper authentication. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138199/likely</id>
+<title type="text">CVE-2026-138199 · D-Link DIR-629 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138199"/>
+<updated>2026-11-30T20:06:52.212Z</updated>
+<published>2026-11-29T06:00:26.904Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DIR-629 DHCP Server dhcpserver.php dhcps4start os command injection
+
+A vulnerability was found in D-Link DIR-629 1.03.B01 CN. This affects the function dhcps4start of the file /etc/services/DHCPS/dhcpserver.php of the component DHCP Server. The manipulation of the argument domain results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-136822/likely</id>
+<title type="text">CVE-2026-136822 · D-Link R32 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136822"/>
+<updated>2026-11-30T19:51:44.118Z</updated>
+<published>2026-11-25T20:45:18.897Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R32 DHMAPI Action httpd SetDeviceSettings os command injection
+
+A vulnerability has been found in D-Link R32 1.10B02. The impacted element is the function SetDeviceSettings of the file /usr/bin/httpd of the component DHMAPI Action Handler. Such manipulation of the argument TZLocation leads to os command injection. It is possible to launch the attack remotely. The exploit has been disclosed to the public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138091/likely</id>
+<title type="text">CVE-2026-138091 · Tenda AC10U · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138091"/>
+<updated>2026-11-30T19:26:27.924Z</updated>
+<published>2026-11-28T23:00:25.100Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda AC10U Web UI telnet TendaTelnet missing authentication
+
+A vulnerability was identified in Tenda AC10U 15.03.06.48. This affects the function TendaTelnet of the file /goform/telnet of the component Web UI. The manipulation leads to missing authentication. The attack is possible to be carried out remotely. The exploit is publicly available and might be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-136550/likely</id>
+<title type="text">CVE-2026-136550 · Tenda RX3 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136550"/>
+<updated>2026-11-30T18:32:01.023Z</updated>
+<published>2026-11-25T05:45:18.522Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda RX3 AdvSetMacMtuWan fromAdvSetMacMtuWan command injection
+
+A weakness has been identified in Tenda RX3 16.03.13.11_multi. This affects the function fromAdvSetMacMtuWan of the file /goform/AdvSetMacMtuWan. This manipulation of the argument mac causes command injection. The attack is possible to be carried out remotely. The exploit has been made available to the public and could be used for attacks.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-129243/exploited</id>
+<title type="text">CVE-2026-129243 · geoserver geoserver · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-129243"/>
+<updated>2026-11-30T17:39:27.112Z</updated>
+<published>2026-11-30T17:39:27.112Z</published>
+<category term="exploited"/>
+<category term="GitHub_M"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Nov 27 · due Nov 30; Metasploit: exploit/multi/http/geoserver_wfs_hsqldb_unauth_rce (excellent); Product in KEV (×3): OSGeo GeoServer; CISA SSVC: automatable</summary>
+<content type="text">GeoServer: Service security rules bypassed with a prefixed service name such as x/WFS
+
+GeoServer is an open source server that allows users to share and edit geospatial data. Prior to &quot;org.geoserver:gs-ows&quot; versions 2.27.7, 2.28.6, and 3.0.2, a service parameter with a prefix, such as service=x/WFS, was resolved to the WFS service by the dispatcher, but service security checked the unresolved name x/WFS. No rule matched, so operations restricted in service security ran without a role check. The default configuration restricts CreateStoredQuery and DropStoredQuery to administrators, so anonymous users could create and delete WFS stored queries. This issue has been patched in versions 2.27.7, 2.28.6, and 3.0.2.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-120705/exploited</id>
+<title type="text">CVE-2026-120705 · geoserver geoserver · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-120705"/>
+<updated>2026-11-30T17:39:13.427Z</updated>
+<published>2026-11-30T17:39:13.427Z</published>
+<category term="exploited"/>
+<category term="GitHub_M"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Nov 27 · due Nov 30; Metasploit: exploit/multi/http/geoserver_wfs_hsqldb_unauth_rce (excellent); Product in KEV (×3): OSGeo GeoServer; CISA SSVC: automatable</summary>
+<content type="text">GeoServer: Unauthenticated WFS GetFeatureById XML injection
+
+GeoServer is an open source server that allows users to share and edit geospatial data. Prior to &quot;org.geoserver:gs-wfs-core&quot; versions 2.27.7, 2.28.6, and 3.0.2 and prior to &quot;org.geotools:gt-metadata&quot; versions 33.7, 34.6, and 35.2, GeoServer exposes the built-in WFS 2.0 stored query urn:ogc:def:query:OGC-WFS::GetFeatureById through the public GetFeature operation. The stored query substituted the caller&apos;s ID parameter into an XML template without escaping, then parsed the result without GeoServer&apos;s entity resolver. An unauthenticated caller could inject XML, including an xi:include, into the query. This issue has been patched in &quot;org.geoserver:gs-wfs-core&quot; versions 2.27.7, 2.28.6, and 3.0.2 and &quot;org.geotools:gt-metadata&quot; versions 33.7, 34.6, and 35.2.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138225/likely</id>
+<title type="text">CVE-2026-138225 · D-Link R95 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138225"/>
+<updated>2026-11-30T17:13:40.836Z</updated>
+<published>2026-11-29T12:45:16.711Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R95 DHMAPI SOAP ssi SetQoSHostInfo os command injection
+
+A flaw has been found in D-Link R95 1.04B04Beta. Affected by this vulnerability is the function SetQoSHostInfo of the file /bin/ssi of the component DHMAPI SOAP Interface. This manipulation of the argument Hostname causes os command injection. The attack may be initiated remotely. The exploit has been published and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138280/likely</id>
+<title type="text">CVE-2026-138280 · Tenda FH1201 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138280"/>
+<updated>2026-11-30T17:13:37.516Z</updated>
+<published>2026-11-29T14:45:17.830Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda FH1201 login.asp authSecurityHandler improper authentication
+
+A vulnerability was found in Tenda FH1201 1.2.0.19(946). Affected by this vulnerability is the function authSecurityHandler of the file /login.asp. The manipulation results in improper authentication. The attack may be launched remotely. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138288/likely</id>
+<title type="text">CVE-2026-138288 · D-Link DSL-2640B · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138288"/>
+<updated>2026-11-30T17:13:34.396Z</updated>
+<published>2026-11-29T16:45:20.683Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DSL-2640B wancfg.cmd cgiWanCfg os command injection
+
+A vulnerability has been found in D-Link DSL-2640B 3.0.6.0.41. This affects the function cgiWanCfg of the file /wancfg.cmd. Such manipulation of the argument ifname leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138361/likely</id>
+<title type="text">CVE-2026-138361 · D-Link R18 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138361"/>
+<updated>2026-11-30T17:13:31.360Z</updated>
+<published>2026-11-30T02:30:24.552Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R18 DHMAPI httpd is_session_valid stack-based overflow
+
+A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the function is_session_valid of the file /bin/httpd of the component DHMAPI. The manipulation of the argument API-AUTH leads to stack-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138365/likely</id>
+<title type="text">CVE-2026-138365 · D-Link R18 A1 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138365"/>
+<updated>2026-11-30T17:13:28.393Z</updated>
+<published>2026-11-30T03:30:20.088Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R18 A1 httpd is_session_valid stack-based overflow
+
+A vulnerability was found in D-Link R18 A1 1.20.B01. This affects the function is_session_valid of the file /bin/httpd. Performing a manipulation results in stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138357/likely</id>
+<title type="text">CVE-2026-138357 · D-Link DMS-3130 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138357"/>
+<updated>2026-11-30T17:09:19.100Z</updated>
+<published>2026-11-30T01:30:30.522Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DMS-3130/DXS-3130 SSL Certificate Import Endpoint 898_ssl_global.lua os command injection
+
+A vulnerability was determined in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this vulnerability is an unknown functionality of the file 898_ssl_global.lua of the component SSL Certificate Import Endpoint. This manipulation of the argument file_name causes os command injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138416/likely</id>
+<title type="text">CVE-2026-138416 · D-Link R15 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138416"/>
+<updated>2026-11-30T17:09:16.266Z</updated>
+<published>2026-11-30T10:45:18.309Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R15 DHMAPI httpd save_CSID_SetDeviceSettings command injection
+
+A vulnerability was found in D-Link R15 1.22.01. This vulnerability affects the function save_CSID_SetDeviceSettings of the file /bin/httpd of the component DHMAPI. Performing a manipulation of the argument TZLocation results in command injection. It is possible to initiate the attack remotely. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138102/likely</id>
+<title type="text">CVE-2026-138102 · D-Link DIR-620S · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138102"/>
+<updated>2026-11-30T15:18:56.175Z</updated>
+<published>2026-11-29T01:30:33.103Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DIR-620S Diagnostic anweb os command injection
+
+A security vulnerability has been detected in D-Link DIR-620S 4.0.2. This vulnerability affects unknown code of the file /usr/sbin/anweb of the component Diagnostic Handler. The manipulation of the argument I leads to os command injection. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138165/likely</id>
+<title type="text">CVE-2026-138165 · D-Link R15 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138165"/>
+<updated>2026-11-30T15:13:21.424Z</updated>
+<published>2026-11-29T04:30:18.693Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R15 Upload nodered os command injection
+
+A flaw has been found in D-Link R15 up to 1.22. Affected is an unknown function of the file /flupl/nodered of the component Upload Handler. Executing a manipulation of the argument filename can lead to os command injection. The attack may be performed from remote. The exploit has been published and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138201/likely</id>
+<title type="text">CVE-2026-138201 · D-Link DIR-629 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138201"/>
+<updated>2026-11-30T14:56:12.756Z</updated>
+<published>2026-11-29T06:45:13.311Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DIR-629 NTP Time Service DEVICE.TIME.php os command injection
+
+A vulnerability was identified in D-Link DIR-629 1.03.B01_CN. Affected is an unknown function of the file /etc/services/DEVICE.TIME.php of the component NTP Time Service. Such manipulation of the argument server leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138226/likely</id>
+<title type="text">CVE-2026-138226 · D-Link R95 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138226"/>
+<updated>2026-11-30T14:22:10.874Z</updated>
+<published>2026-11-29T13:00:20.536Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R95 DHMAPI SOAP interface ssi SetSecureDNSSettings os command injection
+
+A vulnerability has been found in D-Link R95 1.04B04Beta. Affected by this issue is the function SetSecureDNSSettings of the file /bin/ssi of the component DHMAPI SOAP interface. Such manipulation of the argument URI leads to os command injection. The attack may be launched remotely. The exploit has been disclosed to the public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138362/likely</id>
+<title type="text">CVE-2026-138362 · D-Link R18 A1 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138362"/>
+<updated>2026-11-30T14:10:57.418Z</updated>
+<published>2026-11-30T02:45:23.577Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R18 A1 httpd GetDeviceSettings stack-based overflow
+
+A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function GetDeviceSettings of the component httpd. The manipulation results in stack-based buffer overflow. The attack may be launched remotely. The exploit is now public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138358/likely</id>
+<title type="text">CVE-2026-138358 · D-Link DMS-3130 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138358"/>
+<updated>2026-11-30T14:09:50.923Z</updated>
+<published>2026-11-30T01:45:12.084Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DMS-3130/DXS-3130 Nuclias Manager Profile Import 464_Nuclias_Manager_Settings.lua http_import_nuclias_manager_profile os command injection
+
+A vulnerability was identified in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this issue is the function http_import_nuclias_manager_profile of the file 464_Nuclias_Manager_Settings.lua of the component Nuclias Manager Profile Import. Such manipulation of the argument nuclias_manager_profile_src_file_name leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138354/likely</id>
+<title type="text">CVE-2026-138354 · Tenda AC6 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138354"/>
+<updated>2026-11-30T14:08:41.554Z</updated>
+<published>2026-11-30T00:45:35.613Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda AC6 Configuration Management httpd GetValue stack-based overflow
+
+A flaw has been found in Tenda AC6 15.03.05.19. This affects the function GetValue in the library libCfm.so of the file /bin/httpd of the component Configuration Management. Executing a manipulation of the argument Value as part of String can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been published and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138289/likely</id>
+<title type="text">CVE-2026-138289 · D-Link DSL-2640B · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138289"/>
+<updated>2026-11-30T13:45:51.915Z</updated>
+<published>2026-11-29T17:00:18.444Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DSL-2640B DMZ Host setDmzHost os command injection
+
+A vulnerability was found in D-Link DSL-2640B 3.0.6.0.41. This impacts the function SecCfgMngr::setDmzHost of the component DMZ Host Handler. Performing a manipulation of the argument address results in os command injection. The attack may be initiated remotely. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-102359/likely</id>
+<title type="text">CVE-2026-102359 · yuzutech kroki · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-102359"/>
+<updated>2026-11-30T13:30:26.000Z</updated>
+<published>2026-11-06T17:36:09.840Z</published>
+<category term="likely"/>
+<category term="GitHub_M"/>
+<summary type="text">Likely next · score 40/100. Nuclei template (http · high) · added Nov 30: scannable at scale; CISA SSVC: automatable; High 7.5 · network (v3.1); Part of GitHub bulk release · Nov 6 (68)</summary>
+<content type="text">Kroki: TikZ Secure Mode Local File Read via LaTeX File I/O Primitives
+
+Kroki creates diagrams from textual descriptions. Prior to 0.31.2, the TikZ backend&apos;s tikz/tikz2svg guard used when KROKI_SAFE_MODE is enabled blocks only \verbatiminput while allowing native TeX file-read primitives including \openin, \read, \input, and \include. TeX Live&apos;s permissive openin_any setting remains active, so an unauthenticated actor can submit crafted LaTeX to POST /tikz/svg or the generic diagram API and cause the renderer to read any file accessible to the Kroki container user. The file contents are rendered into the returned SVG, which may disclose mounted secrets, configuration data, credentials, private keys, or process environment data. The -no-shell-escape option prevents shell execution but does not restrict these native file operations. This issue is fixed in version 0.31.2.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138366/likely</id>
+<title type="text">CVE-2026-138366 · D-Link R18 A1 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138366"/>
+<updated>2026-11-30T12:58:38.851Z</updated>
+<published>2026-11-30T03:45:13.711Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link R18 A1 httpd GetDeviceSettings_put stack-based overflow
+
+A vulnerability was determined in D-Link R18 A1 1.20.B01. This impacts the function GetDeviceSettings_put of the component httpd. Executing a manipulation of the argument Target can lead to stack-based buffer overflow. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138417/likely</id>
+<title type="text">CVE-2026-138417 · Tenda AX9 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138417"/>
+<updated>2026-11-30T12:48:38.510Z</updated>
+<published>2026-11-30T11:00:25.501Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 30; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda AX9 Web Management Backend setMacFilterCfg system os command injection
+
+A vulnerability was determined in Tenda AX9 22.03.01.46. This issue affects the function system of the file /goform/setMacFilterCfg of the component Web Management Backend. Executing a manipulation of the argument macFilterType can lead to os command injection. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-110706/likely</id>
+<title type="text">CVE-2026-110706 · wayneallen-1 Postie · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-110706"/>
+<updated>2026-11-30T11:29:21.000Z</updated>
+<published>2026-11-26T15:47:54.934Z</published>
+<category term="likely"/>
+<category term="Wordfence"/>
+<summary type="text">Likely next · score 18/100. Nuclei template (http · high) · added Nov 30: scannable at scale; Part of Wordfence bulk release · Nov 26 (133); EPSS 1.6% · 76th pct · day 8, too new to trust; Medium 5.9 · network (v3.1)</summary>
+<content type="text">Postie &lt;= 1.9.89 - Sensitive Information Exposure (Credential Disclosure) via Missing Authorization to Unauthenticated Sensitive Information Disclosure via &apos;postie=get-mail&apos; Query Parameter
+
+The Postie plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 1.9.89 via the &apos;postie&apos; parameter. This makes it possible for unauthenticated attackers to extract the plaintext POP3/IMAP mailbox password and username, SMTP configuration, absolute server filesystem paths, and all SQL queries executed during the mail-fetch run from the debug response body. Exploitation requires the site administrator to have enabled the &apos;Enable Debug Logging&apos; (postie_log_debug) option, which is off by default but is routinely toggled on during troubleshooting and left enabled.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-133644/likely</id>
+<title type="text">CVE-2026-133644 · Apache Software Foundation Apache Struts · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133644"/>
+<updated>2026-11-30T11:17:20.531Z</updated>
+<published>2026-11-30T11:17:20.531Z</published>
+<category term="likely"/>
+<category term="apache"/>
+<summary type="text">Likely next · score 64/100. Critical 9.8 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×6): Apache Struts; CISA SSVC: total technical impact</summary>
+<content type="text">Apache Struts: HTTP method restriction declared on an action&apos;s default method is not enforced
+
+Incorrect authorization vulnerability in Apache Struts. An action can restrict which HTTP methods it accepts with the HTTP method annotations such as @HttpPost. When the annotation is placed on the action&apos;s default method and the action mapping does not name that method explicitly, the restriction is not enforced and the action can be invoked with any HTTP method. Applications that do not use these annotations are not affected. Actions that carry the annotation on the action class enforce the restriction as documented.
+
+This issue affects Apache Struts: from 6.2.0 through 6.13.0, from 7.0.0 through 7.4.0.
+
+Users are recommended to upgrade to version 7.5.0, which fixes the issue. The 6.x maintenance line does not carry the fix; on 6.x, declare the restriction on the action class instead of on the method.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-133642/likely</id>
+<title type="text">CVE-2026-133642 · Apache Software Foundation Apache Struts · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133642"/>
+<updated>2026-11-30T11:16:14.127Z</updated>
+<published>2026-11-30T11:16:14.127Z</published>
+<category term="likely"/>
+<category term="apache"/>
+<summary type="text">Likely next · score 64/100. Critical 9.1 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×6): Apache Struts; CISA SSVC: total technical impact</summary>
+<content type="text">Apache Struts: Action mapped from a path that differs from the one the servlet container authorized
+
+Interpretation conflict vulnerability in Apache Struts. When deciding which action a request invokes, Struts derived the path from the request as it was received rather than from the path the servlet container had already decoded and normalised. The two can differ, so a request can be authorized by the container, by a filter or by a reverse proxy under one path and executed by Struts as a different action. Where access to actions is restricted by URL pattern in front of Struts, such as a security-constraint, a URL-pattern filter or a proxy rule, that restriction can be bypassed. For the same reason, a request could be handled by Struts although its path matched struts.action.excludePattern. Applications that enforce authorization inside Struts, for example with an interceptor on the action, apply it to the action that actually runs and are not affected by the bypass.
+
+This issue affects Apache Struts: from 2.1.2 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0,…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-119757/likely</id>
+<title type="text">CVE-2026-119757 · BTCPay Server BTCPay Server · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-119757"/>
+<updated>2026-11-30T11:12:12.000Z</updated>
+<published>2026-11-05T21:44:41.727Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (http · critical) · added Nov 30: scannable at scale; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">BTCPay Server &lt; 2.4.2 LND Macaroon Credential File Disclosure
+
+BTCPay Server before 2.4.2, including 2.4.2 release candidates, contains an information disclosure vulnerability that allows unauthenticated remote attackers to retrieve .macaroon credential files for an LND (Lightning Network Daemon) node. Attackers can use the exposed macaroon to gain full control of the LND node, including moving funds, resulting in theft of funds from affected deployments.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-99362/likely</id>
+<title type="text">CVE-2026-99362 · Linux Linux · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-99362"/>
+<updated>2026-11-30T10:56:15.000Z</updated>
+<published>2026-11-19T14:22:44.299Z</published>
+<category term="likely"/>
+<category term="Linux"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (network · critical) · added Nov 30: scannable at scale; Critical 9.8 · network (v3.1); Vendor in KEV (×32): Linux; Part of Linux kernel patch day · Nov 19 (246)</summary>
+<content type="text">nfsd: preflight SEQUENCE replies before accepting a slot
+
+In the Linux kernel, the following vulnerability has been resolved:
+
+nfsd: preflight SEQUENCE replies before accepting a slot
+
+nfsd4_sequence() narrows the reply buffer to the session&apos;s cached
+reply limit before it accepts the slot seqid. A client may negotiate
+ca_maxresponsesize_cached down to NFSD_MIN_HDR_SEQ_SZ, and
+nfsd4_alloc_slot() then gives every slot a zero-length sl_data[]. A
+COMPOUND tag can fill that narrowed buffer until it holds the
+SEQUENCE opcode but not the status word that follows.
+nfsd4_encode_operation() returns without running
+nfsd4_encode_sequence(), so cstate.data_offset stays zero. It leaves
+op-&gt;status at nfs_ok as well, so the COMPOUND is treated as having
+succeeded.
+
+nfsd4_store_cache_entry() declines to cache a lone SEQUENCE that
+returned an error. That test reads the status the operation
+reported, so it passes here. The copy starts at offset zero and
+takes the whole reply, RPC and COMPOUND headers included, into the
+zero-length sl_data[]. The COMPOUND tag…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-129484/likely</id>
+<title type="text">CVE-2026-129484 · yuzutech kroki · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-129484"/>
+<updated>2026-11-30T10:42:03.000Z</updated>
+<published>2026-11-15T15:33:11.735Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 26/100. Nuclei template (http · medium) · added Nov 30: scannable at scale; CISA SSVC: automatable; Medium 5.3 · network (v4.0); CISA SSVC: partial technical impact</summary>
+<content type="text">Kroki before 0.36.0 Reflected XSS via /goat/svg Color Scheme Options
+
+Kroki before 0.36.0 contains a reflected cross-site scripting vulnerability that allows unauthenticated attackers to inject scripts via unvalidated svg-color-dark-scheme and svg-color-light-scheme options. Attackers can craft a GET /goat/svg URL whose option value closes the SVG style element, executing JavaScript in the Kroki origin when victims open it.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-125812/likely</id>
+<title type="text">CVE-2026-125812 · WP Media WP Rocket · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-125812"/>
+<updated>2026-11-30T10:26:56.000Z</updated>
+<published>2026-11-25T12:09:18.662Z</published>
+<category term="likely"/>
+<category term="Patchstack"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (http · critical) · added Nov 30: scannable at scale; Critical 9.8 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">WordPress WP Rocket plugin &lt; 3.24.2 - Remote Code Execution (RCE) vulnerability
+
+Improper Limitation of a Pathname to a Restricted Directory (&apos;Path Traversal&apos;) vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138223/likely</id>
+<title type="text">CVE-2026-138223 · David-Crty Databasement · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138223"/>
+<updated>2026-11-30T07:41:39.000Z</updated>
+<published>2026-11-29T12:15:20.827Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 10.0 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">David-Crty Databasement Toast Notification Helper Toast.php toast special elements in template engine
+
+A security vulnerability has been detected in David-Crty Databasement up to 1.7.12. This impacts the function toast of the file app/Traits/Toast.php of the component Toast Notification Helper. The manipulation of the argument icon leads to improper neutralization of special elements used in a template engine. The attack can be initiated remotely. Upgrading to version 1.7.13 will fix this issue. The identifier of the patch is 713f71f5336663493e8c4dc07e7f3e96a291775b. The affected component should be upgraded.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138286/likely</id>
+<title type="text">CVE-2026-138286 · ComputerUseAgent AutoCua · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138286"/>
+<updated>2026-11-30T07:28:25.000Z</updated>
+<published>2026-11-29T16:15:16.553Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 10.0 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">ComputerUseAgent AutoCua Telegram Remote-Control Service service.py _is_owner_chat improper authentication
+
+A vulnerability was detected in ComputerUseAgent AutoCua up to 0.1.9. The affected element is the function _is_owner_chat of the file AutoCua/mac/remote_connection/telegram/service.py of the component Telegram Remote-Control Service. The manipulation results in improper authentication. It is possible to launch the attack remotely. Upgrading to version 0.2.0 is sufficient to fix this issue. The patch is identified as c3191faadf0922f0a446196a0f4aec6877431a6f. It is advisable to upgrade the affected component.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-53998/likely</id>
+<title type="text">CVE-2026-53998 · Arize-ai phoenix · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-53998"/>
+<updated>2026-11-30T06:07:14.000Z</updated>
+<published>2026-11-16T19:50:41.983Z</published>
+<category term="likely"/>
+<category term="GitHub_M"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (http · critical) · added Nov 30: scannable at scale; Critical 10.0 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Phoenix: Format String Injection in applyChatTemplate
+
+Phoenix is an AI observability and evaluation platform. From 13.0.0 until 15.7.0, the applyChatTemplate GraphQL query passed attacker-controlled F-string templates to FStringTemplateFormatter._format, while DotDict.__getattr__ did not prevent traversal through Python private attributes. A crafted field could traverse object internals such as __class__, __init__, and __globals__ to read process environment variables and internal module state. The endpoint is unauthenticated on default installations, and any account can reach it when authentication is enabled. Exposure of PHOENIX_SECRET can allow administrative session-token forgery and decryption of credentials protected by keys derived from that secret. This issue is fixed in version 15.7.0.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-77367/likely</id>
+<title type="text">CVE-2026-77367 · daptin daptin · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-77367"/>
+<updated>2026-11-30T06:05:59.000Z</updated>
+<published>2026-11-19T16:30:57.487Z</published>
+<category term="likely"/>
+<category term="GitHub_M"/>
+<summary type="text">Likely next · score 52/100. Nuclei template (http · critical) · added Nov 30: scannable at scale; Critical 9.4 · network (v3.1); CISA SSVC: automatable; Part of GitHub bulk release · Nov 19 (82)</summary>
+<content type="text">Daptin: Unauthenticated SQL Injection via the `sort` query parameter on every entity list endpoint
+
+Daptin is a GraphQL/JSON-API headless CMS. Prior to 0.12.30, the generic GET /api/{entity} list endpoint accepts attacker-controlled sort values in PaginatedFindAllWithoutFilters in server/resource/resource_findallpaginated.go without validating the requested column against the table schema. The code uses those values for SELECT and ORDER BY identifier construction, so an embedded identifier quote can terminate the quoted identifier and make the remainder parse as SQL, allowing an unauthenticated attacker to extract unauthorized table data through blind or error-based behavior or repeatedly trigger query failures. This issue is fixed in version 0.12.30.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-125799/likely</id>
+<title type="text">CVE-2026-125799 · Looks Awesome Flow-Flow Social Stream · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-125799"/>
+<updated>2026-11-30T03:49:06.000Z</updated>
+<published>2026-11-15T15:09:09.667Z</published>
+<category term="likely"/>
+<category term="Patchstack"/>
+<summary type="text">Likely next · score 40/100. Nuclei template (http · high) · added Nov 30: scannable at scale; CISA SSVC: automatable; High 7.5 · network (v3.1); CISA SSVC: partial technical impact</summary>
+<content type="text">WordPress Flow-Flow Social Stream plugin &lt;= 5.0.5 - Sensitive Data Exposure vulnerability
+
+Insertion of Sensitive Information into Externally-Accessible File or Directory vulnerability in Looks Awesome Flow-Flow Social Stream flow-flow-social-streams allows Retrieve Embedded Sensitive Data.This issue affects Flow-Flow Social Stream: from n/a through 5.0.5.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-125160/exploited</id>
+<title type="text">CVE-2026-125160 · TYPO3 TYPO3 CMS · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-125160"/>
+<updated>2026-11-30T00:00:00.000Z</updated>
+<published>2026-11-17T11:11:10.151Z</published>
+<category term="exploited"/>
+<category term="TYPO3"/>
+<summary type="text">Exploited · score 90/100. CISA KEV · added Nov 30 · due Dec 14; KEV due Dec 14 · in 9 days; No public exploit after 18 days · EPSS 0.86%; Medium 6.3 · network (v4.0)</summary>
+<content type="text">TYPO3 CMS - Information Disclosure in Form Framework
+
+Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system&apos;s length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server&apos;s temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form.
+
+If a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be actively exploited.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-137974/likely</id>
+<title type="text">CVE-2026-137974 · Red Hat Fast Datapath for RHEL 10 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-137974"/>
+<updated>2026-11-28T11:20:18.000Z</updated>
+<published>2026-11-27T20:29:42.503Z</published>
+<category term="likely"/>
+<category term="redhat"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×9): Red Hat; High 7.0 · local (v3.1)</summary>
+<content type="text">Tuned: local privilege escalation through untrusted mount table parsing in the spindown-disk profile
+
+A flaw was found in tuned. This vulnerability allows local privilege escalation because the spindown-disk profile script does not properly validate filesystem mount sources before executing remount operations with root privileges. A local user capable of creating user-space filesystems can craft a malicious mount entry to execute arbitrary commands as root.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-133250/likely</id>
+<title type="text">CVE-2026-133250 · @fastify/middie @fastify/middie · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133250"/>
+<updated>2026-11-28T06:17:53.000Z</updated>
+<published>2026-11-21T16:46:44.649Z</published>
+<category term="likely"/>
+<category term="openjs"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.1 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">@fastify/middie vulnerable to path-scoped middleware bypass via request path matching mismatches
+
+@fastify/middie is the middleware engine for the Fastify web framework. In versions up to and including 9.3.7, middie matches path-scoped middleware against its own reading of the request path, which can differ from the path Fastify&apos;s router uses to dispatch the request. When the two disagree, the router can route a request to a handler covered by a middleware mount while middie skips that middleware, so an unauthenticated client reaches a handler that an authentication, authorization, or rate-limiting middleware was meant to protect, with no special configuration required. The mismatch is triggered by empty parameter or wildcard values, request targets that do not begin with a slash, and literal percent characters in a mount path. The issue is fixed in @fastify/middie 9.3.8, and users should upgrade to 9.3.8 or later.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-135788/likely</id>
+<title type="text">CVE-2026-135788 · D-Link DIR-X1860 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-135788"/>
+<updated>2026-11-28T03:49:24.072Z</updated>
+<published>2026-11-24T16:15:12.548Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Nov 28; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DIR-X1860 anweb os command injection
+
+A weakness has been identified in D-Link DIR-X1860 4.5.2. Affected by this vulnerability is an unknown functionality of the file /usr/sbin/anweb. Executing a manipulation can lead to os command injection. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-136553/likely</id>
+<title type="text">CVE-2026-136553 · Tenda RX3 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136553"/>
+<updated>2026-11-27T16:19:46.919Z</updated>
+<published>2026-11-25T06:30:24.581Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 27; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda RX3 fast_setting_wifi_set improper authentication
+
+A vulnerability was detected in Tenda RX3 16.03.13.11_multi. Affected is an unknown function of the file /goform/fast_setting_wifi_set. Performing a manipulation of the argument loginPwd results in improper authentication. It is possible to initiate the attack remotely. The exploit is now public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-136548/likely</id>
+<title type="text">CVE-2026-136548 · Tenda RX3 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136548"/>
+<updated>2026-11-27T16:19:44.422Z</updated>
+<published>2026-11-25T05:15:17.187Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Nov 27; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda RX3 GBK-to-UTF-8 Conversion auto_discover stack-based overflow
+
+A vulnerability was identified in Tenda RX3 16.03.13.11. The affected element is an unknown function of the file /bin/auto_discover of the component GBK-to-UTF-8 Conversion. The manipulation of the argument Hostname leads to stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit is publicly available and might be used.</content>
+</entry>
+</feed>
