@@ -1,7 +1,7 @@
 /** Today: the noise meter, evidence bar, waterfall, signal feed, batches, KEV Clock and what changed. */
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { BRAND } from '../../../shared/brand';
+import { BRAND, REPO_URL } from '../../../shared/brand';
 import { KNOB_DEFAULT, SIGNAL_MIN_SCORE, type Batch, type Meta, type Row, type Tier } from '../../../shared/contract';
 import { copyTicket, watchVendorOf } from '../actions';
 import { BatchCard } from '../components/BatchCard';
@@ -10,7 +10,7 @@ import { freshness } from '../components/Chrome';
 import { FilterBar } from '../components/FilterBar';
 import { HeatStrip } from '../components/HeatStrip';
 import { Tour } from '../components/Tour';
-import { IconArrowRight } from '../components/icons';
+import { IconArrowRight, IconCheck, IconCode, IconLock, IconRefresh } from '../components/icons';
 import { kevUrgency, KevStrip } from '../components/Kev';
 import { Knob } from '../components/Knob';
 import { NewExploitedLegend } from '../components/NewExploited';
@@ -135,7 +135,22 @@ function Intro() {
   return (
     <section class="intro" aria-labelledby="hero-h">
       <div class="intro__copy">
-        <p class="eyebrow intro__eyebrow">Free · Open source · Hourly · No account</p>
+        <ul class="intro__facts" aria-label="About CVErdict">
+          <li class="intro__fact">
+            <IconCheck size={12} /> Free
+          </li>
+          <li class="intro__fact">
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+              <IconCode size={12} /> Open source
+            </a>
+          </li>
+          <li class="intro__fact">
+            <IconRefresh size={12} /> <span class="intro__wide">Updated hourly</span><span class="intro__narrow">Hourly</span>
+          </li>
+          <li class="intro__fact">
+            <IconLock size={12} /> No account
+          </li>
+        </ul>
         <h1 class="intro__title" id="hero-h" tabIndex={-1}>
           <span class="intro__line">{a}</span> <span class="intro__line intro__lime">{b}</span>
         </h1>
