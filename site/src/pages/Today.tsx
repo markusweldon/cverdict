@@ -130,29 +130,13 @@ function Ticker({ meta, passed24h, kevSoon, kevLast, batchesWeek }: { meta: Meta
  * browser has seen the site before) get the tagline and the buttons on one line, so the numbers
  * sit as high as they did.
  */
-function Intro({ total, passed, days }: { total: number | null; passed: number | null; days: number }) {
-  const first = previousVisit === null;
+function Intro() {
   const [a, b] = splitTagline(BRAND.tagline);
   return (
-    <section class={`intro${first ? '' : ' intro--back'}`} aria-labelledby="hero-h">
-      <div class="intro__copy">
-        {first && <p class="eyebrow intro__eyebrow">Free · Open source · Hourly · No account</p>}
-        <h1 class="intro__title" id="hero-h" tabIndex={-1}>
-          {a} <span class="intro__lime">{b}</span>
-        </h1>
-        {first && (
-          <p class="intro__lede">
-            {total !== null && passed !== null ? (
-              <>
-                {fmtInt(total)} CVEs were published in the last {days} days. {BRAND.name} scores every one against CISA KEV, EPSS and public exploit code, and shows you the{' '}
-                <strong>{fmtInt(passed)} worth your time</strong>, with the evidence behind each.
-              </>
-            ) : (
-              <>{BRAND.name} scores every new CVE against CISA KEV, EPSS and public exploit code, and shows you the few worth your time, with the evidence behind each.</>
-            )}
-          </p>
-        )}
-      </div>
+    <section class="intro" aria-labelledby="hero-h">
+      <h1 class="intro__title" id="hero-h" tabIndex={-1}>
+        {a} <span class="intro__lime">{b}</span>
+      </h1>
       <div class="intro__cta">
         <a class="btn btn--primary btn--lg" href={href('check')}>
           Am I affected?
@@ -532,7 +516,7 @@ export default function Today() {
 
   return (
     <div class="today">
-      <Intro total={meta.status === 'ready' ? meta.data.counts.window_published : null} passed={counts ? counts.exploited + counts.likely : null} days={meta.status === 'ready' ? meta.data.window.days : 30} />
+      <Intro />
 
       <div class="today__grid">
         <div class="today__hero">

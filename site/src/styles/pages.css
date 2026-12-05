@@ -6002,44 +6002,26 @@ circle.dc__kev {
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Today: the intro above the numbers (pages/Today.tsx Intro). What CVErdict is, one sentence with
-   the live counts, and the two jobs people come for. Returning visitors get it on one line.
+   Today: the intro above the numbers (pages/Today.tsx Intro). The tagline and the two jobs people
+   come for, on one line, so the numbers stay near the top.
    --------------------------------------------------------------------------------------------- */
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
+  align-items: center;
   gap: 14px 32px;
-  padding: 18px 0 6px;
-}
-
-.intro__eyebrow {
-  margin-bottom: 10px;
-  color: var(--accent);
+  padding: 6px 0 0;
 }
 
 .intro__title {
-  max-width: 22ch;
-  font-size: clamp(30px, 4.4vw, 52px);
+  font-size: clamp(20px, 2.2vw, 26px);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .intro__lime {
   color: var(--accent);
-}
-
-.intro__lede {
-  max-width: 62ch;
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.55;
-}
-
-.intro__lede strong {
-  color: var(--text);
 }
 
 .intro__cta {
@@ -6067,18 +6049,6 @@ circle.dc__kev {
   color: var(--text);
 }
 
-/* Back again: the tagline and the buttons on one line, smaller. */
-.intro--back {
-  padding: 6px 0 0;
-  align-items: center;
-}
-
-.intro--back .intro__title {
-  max-width: none;
-  font-size: clamp(20px, 2.2vw, 26px);
-  letter-spacing: -0.02em;
-}
-
 .today__ticker {
   grid-area: ticker;
   min-width: 0;
@@ -6093,11 +6063,6 @@ circle.dc__kev {
   .intro {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    padding-top: 6px;
-  }
-
-  .intro__lede {
-    font-size: 15px;
   }
 
   .btn--lg {
@@ -6107,7 +6072,7 @@ circle.dc__kev {
 }
 
 /* The intro rises in once, like the cards under it. */
-.intro__copy,
+.intro__title,
 .intro__cta {
   animation: sect-in 0.6s var(--ease) both;
 }
@@ -6117,37 +6082,21 @@ circle.dc__kev {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro__copy,
+  .intro__title,
   .intro__cta {
     animation: none;
   }
 }
 
-/* Phones: the intro keeps to the top of the first screen, so the numbers still show under it. */
+/* Phones: smaller still, so the numbers show on the first screen. */
 @media (max-width: 600px) {
   .intro {
     gap: 12px;
     padding-top: 0;
   }
 
-  .intro__eyebrow {
-    margin-bottom: 6px;
-    font-size: 10px;
-  }
-
   .intro__title {
-    font-size: 28px;
-    letter-spacing: -0.03em;
-  }
-
-  .intro--back .intro__title {
     font-size: 19px;
-  }
-
-  .intro__lede {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.5;
   }
 
   .intro__cta {
