@@ -1,6 +1,7 @@
 /** Today: the noise meter, evidence bar, waterfall, signal feed, batches, KEV Clock and what changed. */
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { BRAND } from '../../../shared/brand';
 import { KNOB_DEFAULT, SIGNAL_MIN_SCORE, type Batch, type Meta, type Row, type Tier } from '../../../shared/contract';
 import { copyTicket, watchVendorOf } from '../actions';
 import { BatchCard } from '../components/BatchCard';
@@ -123,15 +124,65 @@ function Ticker({ meta, passed24h, kevSoon, kevLast, batchesWeek }: { meta: Meta
   );
 }
 
+/**
+ * What CVErdict is, above the numbers that prove it: the tagline, one sentence with the live window
+ * counts, and the two jobs people come for. First visits get all of it; returning visitors (the
+ * browser has seen the site before) get the tagline and the buttons on one line, so the numbers
+ * sit as high as they did.
+ */
+function Intro({ total, passed, days }: { total: number | null; passed: number | null; days: number }) {
+  const first = previousVisit === null;
+  const [a, b] = splitTagline(BRAND.tagline);
+  return (
+    <section class={`intro${first ? '' : ' intro--back'}`} aria-labelledby="hero-h">
+      <div class="intro__copy">
+        {first && <p class="eyebrow intro__eyebrow">Free · Open source · Hourly · No account</p>}
+        <h1 class="intro__title" id="hero-h" tabIndex={-1}>
+          {a} <span class="intro__lime">{b}</span>
+        </h1>
+        {first && (
+          <p class="intro__lede">
+            {total !== null && passed !== null ? (
+              <>
+                {fmtInt(total)} CVEs were published in the last {days} days. {BRAND.name} scores every one against CISA KEV, EPSS and public exploit code, and shows you the{' '}
+                <strong>{fmtInt(passed)} worth your time</strong>, with the evidence behind each.
+              </>
+            ) : (
+              <>{BRAND.name} scores every new CVE against CISA KEV, EPSS and public exploit code, and shows you the few worth your time, with the evidence behind each.</>
+            )}
+          </p>
+        )}
+      </div>
+      <div class="intro__cta">
+        <a class="btn btn--primary btn--lg" href={href('check')}>
+          Am I affected?
+        </a>
+        <a class="btn btn--lg" href={href('mcp')}>
+          Add to your AI agent
+        </a>
+        <a class="intro__link" href={href('method')}>
+          How a score is made <IconArrowRight size={12} />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/** "Every CVE gets a verdict. Every verdict comes with receipts." as its two sentences. */
+function splitTagline(t: string): [string, string] {
+  const i = t.indexOf('. ');
+  return i < 0 ? [t, ''] : [t.slice(0, i + 1), t.slice(i + 2)];
+}
+
 function Hero({ meta, counts, level }: { meta: Meta; counts: TierCounts; level: number }) {
   const total = meta.counts.window_published;
   const passed = counts.exploited + counts.likely;
   return (
-    <section class="hero" aria-labelledby="hero-h">
+    <section class="hero" aria-labelledby="hero-numbers">
       <p class="eyebrow">
         Last {meta.window.days} days · {fmtDate(meta.window.from)} – {fmtDate(meta.window.to)}
       </p>
-      <h1 class="hero__line" id="hero-h" tabIndex={-1}>
+      <p class="hero__line" id="hero-numbers">
         <a class="hero__group hero__link" href={href('surge')} aria-label={`${fmtInt(total)} new CVEs published. See Trends.`}>
           <CountUp class="hero__noise" value={total} />
           <span class="hero__unit">new CVEs published</span>
@@ -143,7 +194,7 @@ function Hero({ meta, counts, level }: { meta: Meta; counts: TierCounts; level: 
           <CountUp class="hero__signal" value={passed} />
           <span class="hero__unit">worth your time</span>
         </span>
-      </h1>
+      </p>
       <p class="hero__sub">
         <strong>{fmtPct(passed / Math.max(1, total))}</strong> of the flood · <strong>{oneIn(passed, total)}</strong> · evidence bar at <span class="mono">{level}</span>
       </p>
@@ -481,7 +532,7 @@ export default function Today() {
 
   return (
     <div class="today">
-      {ready ? <Ticker meta={meta.data} passed24h={passed24h} kevSoon={kevSoon} kevLast={kevLast} batchesWeek={weekBatches?.length ?? null} /> : <Loading label="Loading today’s numbers" lines={1} height="28px" class="ticker-skel" />}
+      <Intro total={meta.status === 'ready' ? meta.data.counts.window_published : null} passed={counts ? counts.exploited + counts.likely : null} days={meta.status === 'ready' ? meta.data.window.days : 30} />
 
       <div class="today__grid">
         <div class="today__hero">
@@ -495,6 +546,10 @@ export default function Today() {
         </div>
         <div class="today__knob">
           <KnobPanel level={level} passed={counts ? counts.exploited + counts.likely : null} days={meta.status === 'ready' ? meta.data.window.days : 30} presetPassed={presetPassed} track={track} />
+        </div>
+        {/* The live strip, under the numbers: for regulars, not the first thing a newcomer has to read. */}
+        <div class="today__ticker">
+          {ready ? <Ticker meta={meta.data} passed24h={passed24h} kevSoon={kevSoon} kevLast={kevLast} batchesWeek={weekBatches?.length ?? null} /> : <Loading label="Loading today’s numbers" lines={1} height="28px" class="ticker-skel" />}
         </div>
 
         <section class="panel today__wf" aria-labelledby="wf-h">

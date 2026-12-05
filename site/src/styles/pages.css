@@ -15,6 +15,7 @@
   grid-template-columns: calc((100% - 20px) * 4 / 7) minmax(0, 1fr) 380px;
   grid-template-areas:
     'hero knob knob'
+    'ticker ticker ticker'
     'wf wf wf'
     'heat heat heat'
     'tour tour tour'
@@ -2332,6 +2333,7 @@ circle.dc__kev {
     grid-template-areas:
       'hero'
       'knob'
+      'ticker'
       'wf'
       'heat'
       'tour'
@@ -5996,5 +5998,169 @@ circle.dc__kev {
   .flow__node--mid::after,
   .flow__tier {
     animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Today: the intro above the numbers (pages/Today.tsx Intro). What CVErdict is, one sentence with
+   the live counts, and the two jobs people come for. Returning visitors get it on one line.
+   --------------------------------------------------------------------------------------------- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px 32px;
+  padding: 18px 0 6px;
+}
+
+.intro__eyebrow {
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.intro__title {
+  max-width: 22ch;
+  font-size: clamp(30px, 4.4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.intro__lime {
+  color: var(--accent);
+}
+
+.intro__lede {
+  max-width: 62ch;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.intro__lede strong {
+  color: var(--text);
+}
+
+.intro__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.btn--lg {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+
+.intro__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.intro__link:hover {
+  color: var(--text);
+}
+
+/* Back again: the tagline and the buttons on one line, smaller. */
+.intro--back {
+  padding: 6px 0 0;
+  align-items: center;
+}
+
+.intro--back .intro__title {
+  max-width: none;
+  font-size: clamp(20px, 2.2vw, 26px);
+  letter-spacing: -0.02em;
+}
+
+.today__ticker {
+  grid-area: ticker;
+  min-width: 0;
+}
+
+.hero__line {
+  margin: 0;
+  line-height: 1.2;
+}
+
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding-top: 6px;
+  }
+
+  .intro__lede {
+    font-size: 15px;
+  }
+
+  .btn--lg {
+    height: 40px;
+    padding: 0 14px;
+  }
+}
+
+/* The intro rises in once, like the cards under it. */
+.intro__copy,
+.intro__cta {
+  animation: sect-in 0.6s var(--ease) both;
+}
+
+.intro__cta {
+  animation-delay: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__copy,
+  .intro__cta {
+    animation: none;
+  }
+}
+
+/* Phones: the intro keeps to the top of the first screen, so the numbers still show under it. */
+@media (max-width: 600px) {
+  .intro {
+    gap: 12px;
+    padding-top: 0;
+  }
+
+  .intro__eyebrow {
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+
+  .intro__title {
+    font-size: 28px;
+    letter-spacing: -0.03em;
+  }
+
+  .intro--back .intro__title {
+    font-size: 19px;
+  }
+
+  .intro__lede {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .intro__cta {
+    gap: 8px 10px;
+  }
+
+  .intro__cta .btn--lg {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+
+  .intro__link {
+    font-size: 13px;
   }
 }
