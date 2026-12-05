@@ -134,9 +134,12 @@ function Intro() {
   const [a, b] = splitTagline(BRAND.tagline);
   return (
     <section class="intro" aria-labelledby="hero-h">
-      <h1 class="intro__title" id="hero-h" tabIndex={-1}>
-        {a} <span class="intro__lime">{b}</span>
-      </h1>
+      <div class="intro__copy">
+        <p class="eyebrow intro__eyebrow">Free · Open source · Hourly · No account</p>
+        <h1 class="intro__title" id="hero-h" tabIndex={-1}>
+          <span class="intro__line">{a}</span> <span class="intro__line intro__lime">{b}</span>
+        </h1>
+      </div>
       <div class="intro__cta">
         <a class="btn btn--primary btn--lg" href={href('check')}>
           Am I affected?

@@ -6008,9 +6008,14 @@ circle.dc__kev {
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: end;
   gap: 14px 32px;
   padding: 6px 0 0;
+}
+
+.intro__eyebrow {
+  margin-bottom: 8px;
+  color: var(--accent);
 }
 
 .intro__title {
@@ -6018,6 +6023,11 @@ circle.dc__kev {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
+}
+
+/* Each sentence on its own line: the claim, then the lime promise under it. */
+.intro__line {
+  display: block;
 }
 
 .intro__lime {
@@ -6072,7 +6082,7 @@ circle.dc__kev {
 }
 
 /* The intro rises in once, like the cards under it. */
-.intro__title,
+.intro__copy,
 .intro__cta {
   animation: sect-in 0.6s var(--ease) both;
 }
@@ -6082,7 +6092,7 @@ circle.dc__kev {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro__title,
+  .intro__copy,
   .intro__cta {
     animation: none;
   }
@@ -6093,6 +6103,11 @@ circle.dc__kev {
   .intro {
     gap: 12px;
     padding-top: 0;
+  }
+
+  .intro__eyebrow {
+    margin-bottom: 6px;
+    font-size: 10px;
   }
 
   .intro__title {
