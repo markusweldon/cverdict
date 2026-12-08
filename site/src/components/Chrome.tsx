@@ -227,10 +227,46 @@ export function Header({ route }: { route: Route }) {
   );
 }
 
+/** The sibling projects, as on openfix.dev and pqcshift.dev: one rule, three tools. */
+const FAMILY = [
+  { name: 'CVErdict', line: 'Every CVE gets a verdict, with receipts.', url: null },
+  { name: 'OpenFix', line: 'Scanner findings in, verified fixes out.', url: 'https://openfix.dev' },
+  { name: 'PQCShift', line: 'Every key that breaks on Q-Day, found, planned and verified.', url: 'https://pqcshift.dev' },
+] as const;
+
+function Family() {
+  return (
+    <section class="siblings" aria-labelledby="fam-h">
+      <p class="eyebrow">One family, one rule</p>
+      <h2 id="fam-h" class="siblings__title">
+        Models propose. <span class="siblings__accent">Code verifies.</span>
+      </h2>
+      <div class="siblings__grid">
+        {FAMILY.map((f) =>
+          f.url ? (
+            <a key={f.name} class="fam" href={f.url}>
+              <b class="fam__name">{f.name}</b>
+              <span class="fam__line">{f.line}</span>
+              <span class="fam__link mono">{f.url.replace('https://', '')} →</span>
+            </a>
+          ) : (
+            <div key={f.name} class="fam fam--here">
+              <b class="fam__name">{f.name}</b>
+              <span class="fam__line">{f.line}</span>
+              <span class="fam__link mono">you are here</span>
+            </div>
+          ),
+        )}
+      </div>
+    </section>
+  );
+}
+
 export function Footer() {
   const meta = useData(data.meta);
   return (
     <footer class="foot">
+      <Family />
       <div class="foot__inner">
         <div class="foot__brand">
           <Mark size={18} />
