@@ -11,6 +11,11 @@ updates:
       dev-dependencies:
         dependency-type: development
         update-types: [minor, patch]
+    ignore:
+      # The types follow the oldest Node we support (engines: >=22.12), so code can't use an API
+      # that Node 22 lacks. Move this with the engines floor.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions

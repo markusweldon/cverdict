@@ -2501,8 +2501,7 @@ function verdictLine(report, failOn) {
 	const bad = failing(report, failOn);
 	if (failOn === "never") return "Result: reported only (--fail-on never).";
 	if (!bad.length) return `Result: pass. No confirmed CVE at ${TIER_NAMES[failOn]}${failOn === "exploited" ? "" : " or above"}.`;
-	const n = new Set(bad.map((f) => f.row.id)).size;
-	return `Result: fail. ${plural(n, "CVE")} at ${TIER_NAMES[failOn]}${failOn === "exploited" ? "" : " or above"} (--fail-on ${failOn}).`;
+	return `Result: fail. ${plural(new Set(bad.map((f) => f.row.id)).size, "CVE")} at ${TIER_NAMES[failOn]}${failOn === "exploited" ? "" : " or above"} (--fail-on ${failOn}).`;
 }
 function scopeLine(report) {
 	const c = report.coverage;
