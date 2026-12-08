@@ -137,7 +137,9 @@ function Intro() {
       <div class="intro__copy">
         <ul class="intro__facts" aria-label="About CVErdict">
           <li class="intro__fact">
-            <IconCheck size={12} /> Free
+            <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer" title="MIT licensed: free to use, change and share">
+              <IconCheck size={12} /> Free
+            </a>
           </li>
           <li class="intro__fact">
             <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
@@ -145,10 +147,14 @@ function Intro() {
             </a>
           </li>
           <li class="intro__fact">
-            <IconRefresh size={12} /> <span class="intro__wide">Updated hourly</span><span class="intro__narrow">Hourly</span>
+            <a href={href('method#how')} title="How it works: every CVE, rescored every hour">
+              <IconRefresh size={12} /> <span class="intro__wide">Updated hourly</span><span class="intro__narrow">Hourly</span>
+            </a>
           </li>
           <li class="intro__fact">
-            <IconLock size={12} /> No account
+            <a href={href('feeds')} title="Every feed is a file you fetch: no sign-up, no API key">
+              <IconLock size={12} /> No account
+            </a>
           </li>
         </ul>
         <h1 class="intro__title" id="hero-h" tabIndex={-1}>

@@ -6054,7 +6054,8 @@ circle.dc__kev {
   display: none;
 }
 
-.intro__fact:has(a):hover {
+.intro__fact:has(a):hover,
+.intro__fact:has(a:focus-visible) {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
   color: var(--text);
 }
@@ -6158,6 +6159,10 @@ circle.dc__kev {
     font-size: 12px;
   }
 
+  .intro__fact a {
+    gap: 5px;
+  }
+
   .intro__wide {
     display: none;
   }
@@ -6182,5 +6187,22 @@ circle.dc__kev {
 
   .intro__link {
     font-size: 13px;
+  }
+}
+
+/* Narrow phones: keep the four facts on one line. */
+@media (max-width: 380px) {
+  .intro__facts {
+    gap: 4px;
+  }
+
+  .intro__fact {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .intro__fact,
+  .intro__fact a {
+    gap: 4px;
   }
 }
