@@ -53,7 +53,7 @@ import { backtestAt } from '../receipts';
 import { KNOB_PRESETS, knob, previousVisit, SITE_KNOB_MAX, SITE_KNOB_MIN, useStore, watchlist } from '../state';
 import { TIER_META } from '../tiers';
 
-const PAGE = 40;
+const PAGE = 20;
 
 /** Count-up number; mono digits with tightened thousands separators. */
 function CountUp({ value, class: cls }: { value: number; class?: string }) {
@@ -509,7 +509,9 @@ export default function Today() {
   useEffect(() => {
     const r = feed[sel]?.row;
     if (!r) return;
-    if (sel >= limit - 2) setLimit((l) => Math.max(l, sel + PAGE));
+    // Only a j/k move grows the list: hover selection must not, or scrolling past the last rows with
+    // the pointer over the list keeps adding rows and the end of the page never arrives.
+    if (focusNext.current && sel >= limit - 2) setLimit((l) => Math.max(l, sel + PAGE));
     void data.detail(r.id).load().catch(() => undefined);
     // Several quick presses can land before a frame: always focus the latest selection.
     requestAnimationFrame(() => {
