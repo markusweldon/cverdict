@@ -962,7 +962,7 @@ function spikeLabels(): { at: number; text: string }[] {
  * with a glow. Columns holding a CVE newly exploited in the last 72 hours get the site's halo and
  * ring. Each tier is one dashed path, which keeps the file small.
  */
-function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts: { labels?: number; axis?: boolean; id: string; glow?: number }): { svg: string; slotHours: number; fresh: number } {
+function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts: { labels?: number; axis?: boolean; id: string; glow?: number }): { svg: string; slotHours: number; fresh: number; rings: { cx: number; cy: number; half: number }[] } {
   const hourly = stats.hourly;
   const start = Date.parse(hourly.start);
   const per = Math.max(1, Math.ceil((hourly.counts.length * WF_PITCH) / w));
@@ -1081,7 +1081,7 @@ function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts:
       }
     }
   }
-  return { svg: b, slotHours: per, fresh: freshCol.reduce((s, n) => s + n, 0) };
+  return { svg: b, slotHours: per, fresh: freshCol.reduce((s, n) => s + n, 0), rings };
 }
 
 /** The site's waterfall legend: a short dash per tier, and the ring for newly exploited CVEs. */
@@ -1357,25 +1357,142 @@ function surfaces(T: Theme): string {
 // 8. Social preview (dark only; rendered to PNG by render.mjs)
 // ------------------------------------------------------------------------------------------------
 
-function socialPreview(): string {
-  const T = THEMES[0];
-  const W = 1280;
-  const H = 640;
-  let b = frame(T, W, H, 'og').replace(/rx="20"/g, 'rx="0"');
-  b += mark(80, 74, 88, T.accent);
-  b += wordmark(190, 140, 72, T.text, -1.5)[0];
-  b += text(80, 250, 'Every CVE gets a verdict.', { size: 56, weight: 700, font: 'display', fill: T.text, ls: -1.4 });
-  b += text(80, 318, 'Every verdict comes with receipts.', { size: 56, weight: 700, font: 'display', fill: T.accent, ls: -1.4 });
-  b += text(80, 372, 'Open-source CVE triage from CISA KEV, EPSS and public exploit feeds.', { size: 26, fill: T.muted });
-  let x = 80;
-  for (const t of ['exploited', 'likely', 'watch', 'quiet'] as Tier[]) {
-    b += rect(x, 408, 18, 18, 4, t === 'quiet' ? T.faintUi : T[t]);
-    b += text(x + 28, 424, TIER_NAME[t], { size: 24, fill: T.text });
-    x += 28 + measure(TIER_NAME[t], 24) + 40;
+/**
+ * The CVE on the share card: of the CVEs newly exploited inside the window (each is a ring in the
+ * waterfall), the one whose score draws on the most families, newest first on a tie. Its receipt is
+ * the card and a dashed line joins the card to its ring.
+ */
+async function featuredCve(): Promise<{ d: CveDetail; hour: number; via: string; title: string }> {
+  let best: { d: CveDetail; hour: number; via: string; title: string; fams: number } | null = null;
+  for (const c of stats.hourly.new_exploited_cves ?? []) {
+    if (c.hour === undefined) continue;
+    const shard = await load<{ items: Record<string, CveDetail> }>(`cve/${shardOf(c.id)}.json`);
+    const d = shard.items[c.id];
+    if (!d) continue;
+    const fams = new Set(d.reasons.filter((r) => r.points > 0).map((r) => r.family)).size;
+    if (!best || fams > best.fams) best = { d, hour: c.hour, via: c.via, title: c.title, fams };
   }
-  b += waterfall(T, 80, 466, W - 160, 114, { id: 'og' }).svg;
-  b += text(W - 80, 140 - 26, BRAND.siteUrl.replace('https://', ''), { size: 26, font: 'mono', weight: 500, fill: T.muted, anchor: 'end' });
-  return svgDoc(W, H, 'CVErdict social preview', 'CVErdict: every CVE gets a verdict, every verdict comes with receipts.', b);
+  if (!best) throw new Error('stats.json names no CVE newly exploited inside the window');
+  return best;
+}
+
+/** `s` cut to fit `max` px, with an ellipsis when it was cut. */
+function fit(s: string, max: number, size: number, font: Font = 'sans', weight = 400): string {
+  if (measure(s, size, font, weight) <= max) return s;
+  let t = s;
+  while (t.length > 1 && measure(`${t}…`, size, font, weight) > max) t = t.slice(0, -1);
+  return `${t.trimEnd()}…`;
+}
+
+/** A chip label short enough for the card: before any ": " note, then whole " · " parts while it is too wide. */
+function chipLabel(label: string, max: number, size: number): string {
+  const parts = label.split(': ')[0].split(' · ');
+  while (parts.length > 1 && measure(parts.join(' · '), size) > max) parts.pop();
+  return fit(parts.join(' · '), max, size);
+}
+
+/** A reason chip's colour on the card: its family's, as on the scoring card. */
+function familyInk(T: Theme, f: string): string {
+  return ({ E: T.ink.exploited, X: T.ink.likely, SEV: T.ink.watch, SSVC: T.ai, PRIOR: T.ok } as Record<string, string>)[f] ?? T.muted;
+}
+
+/**
+ * The share image, in the layout openfix.dev and pqshift share: the logo tile and wordmark, the
+ * claim, one line to run, and a receipt card on the right. Under them, the site's waterfall of the
+ * last 30 days, with a dashed line from the card down to that CVE's ring. Two sizes: 1280x640 for
+ * the repository (social-preview.svg) and 1200x630 for the site's link previews (og-site.svg).
+ */
+function socialPreview(feat: Awaited<ReturnType<typeof featuredCve>>, W = 1280, H = 640): string {
+  const T = THEMES[0];
+  const id = `og${W}`;
+  const M = W >= 1280 ? 72 : 64;
+  let b = frame(T, W, H, id).replace(/rx="20"/g, 'rx="0"');
+  // The glow sits top right, as on the sibling cards.
+  b = b.replace(`translate(${W * 0.08} 0)`, `translate(${W * 0.9} 0)`);
+
+  // Logo tile and wordmark
+  const tile = 76;
+  const top = 50;
+  b += rect(M, top, tile, tile, 20, T.accent);
+  b += mark(M + 9, top + 11, tile - 18, T.onAccent);
+  b += wordmark(M + tile + 24, top + tile / 2 + 24, 68, T.text, -1.5)[0];
+
+  // The claim, the line under it and the command
+  const cardW = W >= 1280 ? 372 : 352;
+  const cardX = W - M - cardW;
+  const textW = cardX - 44 - M;
+  const [l1, l2] = ['Every CVE gets a verdict.', 'Every verdict comes with receipts.'];
+  // As large as fits beside the card, at most 48.
+  let hs = 48;
+  while (hs > 30 && Math.max(measure(l1, hs, 'display', 700, -1.2), measure(l2, hs, 'display', 700, -1.2)) > textW) hs--;
+  b += text(M, 214, l1, { size: hs, weight: 700, font: 'display', fill: T.text, ls: -1.2 });
+  b += text(M, 214 + Math.round(hs * 1.18), l2, { size: hs, weight: 700, font: 'display', fill: T.accent, ls: -1.2 });
+  b += lines(M, 312, wrap('Open-source CVE triage from CISA KEV, EPSS and public exploit feeds. Every score is a sum of reasons.', textW, 22), 30, { size: 22, fill: T.muted });
+  b += runs(M, 388, [
+    { s: '$ ', o: { size: 19, font: 'label', weight: 700, fill: T.accent } },
+    { s: 'npx -y cverdict check', o: { size: 19, font: 'label', weight: 700, fill: T.text } },
+    { s: ' · cverdict.dev', o: { size: 19, font: 'label', weight: 500, fill: T.faint } },
+  ]);
+
+  // The waterfall, edge to edge under the text
+  const wfTop = 424;
+  const wfH = 148;
+  const wf = waterfall(T, M, wfTop, W - 2 * M, wfH, { id, glow: 2.5 });
+  b += wf.svg;
+  const colW = (W - 2 * M) / Math.ceil(stats.hourly.counts.length / wf.slotHours);
+  const col = M + Math.floor(feat.hour / wf.slotHours) * colW + colW / 2;
+  // The ring that holds the CVE's column (neighbouring columns share one ring).
+  const ring = [...wf.rings].sort((a, c) => Math.abs(a.cx - col) - Math.abs(c.cx - col))[0];
+  const cx = ring && Math.abs(ring.cx - col) <= ring.half + 10 ? ring.cx : col;
+  const ringTop = ring ? ring.cy - ring.half - 10 : wfTop + wfH - 30;
+
+  // The receipt card
+  const d = feat.d;
+  const cardY = top;
+  const pad = 24;
+  const chips = d.reasons.filter((r) => r.points > 0).sort((a, c) => c.points - a.points).slice(0, 4);
+  const rowH = 32;
+  const cardH = 128 + chips.length * rowH + 70;
+  const cardBottom = cardY + cardH;
+  // From the card to the ring: a dashed line, drawn first so the card sits on top of it.
+  // Straight down when the ring is under the card, else with one elbow to the card's nearer edge.
+  const jx = Math.min(cardX + cardW - 28, Math.max(cardX + 28, cx));
+  const elbow = jx === cx ? '' : `V${r1((cardBottom + ringTop) / 2)}H${r1(jx)}`;
+  b += `<path d="M${r1(cx)} ${r1(ringTop)}${elbow}V${cardBottom}" fill="none" stroke="${T.exploited}" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.8"/>`;
+  b += `<defs><filter id="${id}-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.55"/></filter></defs>`;
+  b += rect(cardX, cardY, cardW, cardH, 16, T.surface, T.border, `filter="url(#${id}-shadow)"`);
+  b += rect(cardX + 18, cardY - 1, cardW - 36, 3, 1.5, T.exploited);
+  b += eyebrow(cardX + pad, cardY + 38, `Newly exploited · ${feat.via}`, T.ink.exploited, 'start', 12);
+  b += text(cardX + pad, cardY + 70, d.id, { size: 22, weight: 700, font: 'display', fill: T.text, ls: -0.3 });
+  b += text(cardX + pad, cardY + 96, fit(feat.title, cardW - 2 * pad, 15, 'mono'), { size: 15, font: 'mono', fill: T.muted });
+  b += rect(cardX + pad, cardY + 116, cardW - 2 * pad, 1, 0, T.border);
+  chips.forEach((r, i) => {
+    const y = cardY + 148 + i * rowH;
+    const pts = `+${r.points}`;
+    b += text(cardX + pad + 34, y, pts, { size: 15, font: 'label', weight: 700, fill: familyInk(T, r.family), anchor: 'end' });
+    b += text(cardX + pad + 46, y, chipLabel(r.label, cardW - 2 * pad - 46, 15), { size: 15, fill: T.text });
+  });
+  const by = cardY + 128 + chips.length * rowH + 4;
+  b += rect(cardX + pad, by, cardW - 2 * pad, 1, 0, T.border);
+  const pillW = measure('EXPLOITED', 13, 'label', 700, 1.6) + 28;
+  b += rect(cardX + pad, by + 20, pillW, 28, 14, T.exploited);
+  b += text(cardX + pad + pillW / 2, by + 39, 'EXPLOITED', { size: 13, font: 'label', weight: 700, fill: T.bg, ls: 1.6, anchor: 'middle' });
+  b += runs(cardX + cardW - pad - measure(`score ${d.score.value}`, 15, 'label', 500), by + 39, [
+    { s: 'score ', o: { size: 15, font: 'label', weight: 500, fill: T.muted } },
+    { s: String(d.score.value), o: { size: 15, font: 'label', weight: 700, fill: T.text } },
+  ]);
+
+  // Legend and the run it shows
+  const ly = H - 34;
+  let x = M;
+  for (const it of legendItems(T, wf.fresh)) {
+    const label = it.ring ? 'Newly exploited' : it.label;
+    b += legendKey(T, { ...it, label }, x, ly, 15);
+    x += 18 + measure(label, 15) + 22;
+  }
+  b += text(W - M, ly, `Every new CVE, last 30 days · run of ${day(meta.generated_at)}`, { size: 14, font: 'mono', fill: T.faint, anchor: 'end' });
+  const desc = `CVErdict: every CVE gets a verdict, every verdict comes with receipts. ${d.id} (${feat.title}), newly exploited (${feat.via}), Exploited at score ${d.score.value}: ${chips.map((r) => `+${r.points} ${r.label.split(': ')[0]}`).join(', ')}. Below, every new CVE of the last 30 days, run of ${day(meta.generated_at)}.`;
+  return svgDoc(W, H, 'CVErdict social preview', desc, b);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -1496,7 +1613,9 @@ for (const T of THEMES) {
   write(`surfaces-${T.name}.svg`, surfaces(T));
   write(`check-terminal-${T.name}.svg`, terminal(T, demo));
 }
-write('social-preview.svg', socialPreview());
+const feat = await featuredCve();
+write('social-preview.svg', socialPreview(feat));
+write('og-site.svg', socialPreview(feat, 1200, 630));
 console.log(written.join('\n'));
 console.log(`\ndata: run of ${RUN} (${meta.score_model}); example ${ex.id} = ${ex.score.value}`);
 console.log(`demo: ${DEMO.owner}/${DEMO.repo} ${fmt(demo.checked)} packages, ${JSON.stringify(demo.groups)}`);
