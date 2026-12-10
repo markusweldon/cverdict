@@ -58,7 +58,7 @@ dispatcher/ the cverdict npm package: `cverdict check` and `cverdict mcp` run th
 docs/       SPEC.md (build spec), SCORING.md, DATA.md, DEPLOY.md
 .github/    ci.yml, refresh.yml (hourly data), release-mcp.yml (npm releases of mcp/), issue templates
 scripts/    publish-data-branch.sh, mock-data.ts, validate-data.ts, calibrate.ts, backtest.ts, mcp-measure.ts
-tools/og/   render.mjs: renders the share images in site/public/og/ (own lockfile, run by hand)
+tools/og/   render.mjs: renders the share images in site/public/og/, site.png from tools/brand (own lockfile, run by hand)
 ```
 
 [docs/SPEC.md](docs/SPEC.md) is the implementation contract; read it before larger changes.

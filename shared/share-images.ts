@@ -6,7 +6,7 @@ export const SHARE_IMAGE_HEIGHT = 630;
 
 /** The static share images in site/public/og/: path, version (first 8 hex digits of the SHA-256) and alt text. */
 export const SHARE_IMAGES = {
-  site: { path: "/og/site.png", v: "7d215bc8", alt: "CVErdict: every CVE gets a verdict, and every verdict comes with receipts. Tiers: Exploited, Likely next, Watch, Quiet." },
+  site: { path: "/og/site.png", v: "484a310e", alt: "CVErdict: every CVE gets a verdict, every verdict comes with receipts. CVE-2026-142748 (Microsoft .NET Framework 3.5), newly exploited (CISA KEV), Exploited at score 100: +30 Nuclei template (http · critical) · added Dec 9, +18 CISA KEV · added Dec 9 · due Dec 12, +13 Critical 9.8 · network (v3.1), +10 Product in KEV (×3). Below, every new CVE of the last 30 days, run of Dec 10, 2026." },
   exploited: { path: "/og/exploited.png", v: "a0b7d60a", alt: "CVErdict verdict: Exploited. Confirmed exploitation: CISA KEV, CISA SSVC or the vendor." },
   likely: { path: "/og/likely.png", v: "753e2609", alt: "CVErdict verdict: Likely next. A Metasploit module or Nuclei template, or a score that clears the evidence bar." },
   watch: { path: "/og/watch.png", v: "52e77d13", alt: "CVErdict verdict: Watch. Some evidence, below the evidence bar." },
