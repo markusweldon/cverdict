@@ -1,0 +1,1321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>https://cverdict-psi.vercel.app/feeds/woke.xml</id>
+<title type="text">CVErdict · old CVEs that woke up</title>
+<subtitle type="text">CVEs published before the last 30 days that gained exploitation evidence in that time. Up to 100: every CISA KEV, EU KEV and CIRCL listing and Exploit-DB entry, and a PoC repo alone only when rated Likely next or Exploited.</subtitle>
+<link rel="self" type="application/atom+xml" href="https://cverdict.dev/feeds/woke.xml"/>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/woke"/>
+<updated>2026-12-11T06:47:31.978Z</updated>
+<author><name>CVErdict</name><uri>https://github.com/markusweldon/cverdict</uri></author>
+<generator uri="https://github.com/markusweldon/cverdict">cverdict-pipeline</generator>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2020-22623</id>
+<title type="text">CVE-2020-22623 · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2020-22623"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-22623.yaml"/>
+<updated>2026-12-11T06:47:31.978Z</updated>
+<published>2026-12-11T06:47:31.978Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Jul 27, 2023. Dec 11: first Nuclei template (the day we first saw it). Likely next · score 45/100.</summary>
+<content type="text">Directory traversal vulnerability in Jinfornet Jreport 15.6 allows unauthenticated attackers to gain sensitive information.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-25034</id>
+<title type="text">CVE-2025-25034 · SugarCRM SugarCRM · woke up: EPSS rose from 5.0% to 16.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-25034"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-25034&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jun 20, 2025. Dec 11: EPSS rose from 5.0% to 16.5% in 30 days (the day we first saw it). Likely next · score 76/100.</summary>
+<content type="text">SugarCRM PHP Deserialization RCE</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2011-10017</id>
+<title type="text">CVE-2011-10017 · Symmetrix Technologies Snort Report · woke up: EPSS rose from 3.0% to 12.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2011-10017"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2011-10017&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Aug 13, 2025. Dec 11: EPSS rose from 3.0% to 12.4% in 30 days (the day we first saw it). Likely next · score 70/100.</summary>
+<content type="text">Snort Report nmap.php/nbtscan.php RCE</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-34100</id>
+<title type="text">CVE-2025-34100 · BuilderEngine CMS · woke up: EPSS rose from 3.9% to 15.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-34100"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-34100&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jul 10, 2025. Dec 11: EPSS rose from 3.9% to 15.3% in 30 days (the day we first saw it). Likely next · score 70/100.</summary>
+<content type="text">BuilderEngine 3.5.0 RCE via Unauthenticated Arbitrary File Upload</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2019-15979</id>
+<title type="text">CVE-2019-15979 · Cisco Cisco Data Center Network Manager · woke up: EPSS rose from 3.3% to 18.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2019-15979"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2019-15979&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 6, 2020. Dec 11: EPSS rose from 3.3% to 18.2% in 30 days (the day we first saw it). Likely next · score 58/100.</summary>
+<content type="text">Cisco Data Center Network Manager Command Injection Vulnerabilities</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-44384</id>
+<title type="text">CVE-2022-44384 · woke up: EPSS rose from 5.6% to 32.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-44384"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-44384&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Nov 17, 2022. Dec 11: EPSS rose from 5.6% to 32.5% in 30 days (the day we first saw it). Likely next · score 56/100.</summary>
+<content type="text">An arbitrary file upload vulnerability in rconfig v3.9.6 allows attackers to execute arbitrary code via a crafted PHP file.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-34115</id>
+<title type="text">CVE-2025-34115 · ITRS Group OP5 Monitor · woke up: EPSS rose from 3.5% to 11.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-34115"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-34115&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jul 15, 2025. Dec 11: EPSS rose from 3.5% to 11.0% in 30 days (the day we first saw it). Likely next · score 50/100.</summary>
+<content type="text">OP5 Monitor &lt;= 7.1.9 Authenticated Command Execution via command_test.php</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2020-11967</id>
+<title type="text">CVE-2020-11967 · woke up: EPSS rose from 3.3% to 10.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2020-11967"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2020-11967&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Apr 21, 2020. Dec 11: EPSS rose from 3.3% to 10.6% in 30 days (the day we first saw it). Watch · score 49/100.</summary>
+<content type="text">In IQrouter through 3.3.1, remote attackers can control the device (restart network, reboot, upgrade, reset) because of Incorrect Access Control. Note: The…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2021-26598</id>
+<title type="text">CVE-2021-26598 · woke up: EPSS rose from 10.5% to 31.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2021-26598"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2021-26598&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Mar 28, 2022. Dec 11: EPSS rose from 10.5% to 31.7% in 30 days (the day we first saw it). Likely next · score 45/100.</summary>
+<content type="text">ImpressCMS before 1.4.3 has Incorrect Access Control because include/findusers.php allows access by unauthenticated attackers (who are, by design, able to…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2009-2541</id>
+<title type="text">CVE-2009-2541 · woke up: EPSS rose from 3.4% to 12.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2009-2541"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2009-2541&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 20, 2009. Dec 11: EPSS rose from 3.4% to 12.5% in 30 days (the day we first saw it). Watch · score 44/100.</summary>
+<content type="text">The web browser on the Sony PLAYSTATION 3 (PS3) allows remote attackers to cause a denial of service (memory consumption and console hang) via a large integer…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2008-4106</id>
+<title type="text">CVE-2008-4106 · woke up: EPSS rose from 5.5% to 17.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2008-4106"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2008-4106&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Sep 18, 2008. Dec 11: EPSS rose from 5.5% to 17.2% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">WordPress before 2.6.2 does not properly handle MySQL warnings about insertion of username strings that exceed the maximum column width of the user_login…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2009-2336</id>
+<title type="text">CVE-2009-2336 · woke up: EPSS rose from 5.4% to 17.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2009-2336"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2009-2336&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 10, 2009. Dec 11: EPSS rose from 5.4% to 17.0% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">The forgotten mail interface in WordPress and WordPress MU before 2.8.1 exhibits different behavior for a password request depending on whether the user…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2009-2539</id>
+<title type="text">CVE-2009-2539 · woke up: EPSS rose from 3.2% to 10.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2009-2539"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2009-2539&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 20, 2009. Dec 11: EPSS rose from 3.2% to 10.9% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">The Aigo P8860 allows remote attackers to cause a denial of service (memory consumption and browser hang) via a large integer value for the length property of…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2012-3806</id>
+<title type="text">CVE-2012-3806 · woke up: EPSS rose from 3.7% to 12.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2012-3806"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2012-3806&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jan 9, 2020. Dec 11: EPSS rose from 3.7% to 12.2% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Samsung Kies before 2.5.0.12094_27_11 contains a NULL pointer dereference vulnerability which could allow remote attackers to perform a denial of service.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2012-5168</id>
+<title type="text">CVE-2012-5168 · woke up: EPSS rose from 3.4% to 10.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2012-5168"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2012-5168&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Oct 22, 2012. Dec 11: EPSS rose from 3.4% to 10.8% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">ATutor AContent before 1.2-1 allows remote attackers to modify arbitrary user passwords or category names via a direct request to (1)…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2013-3316</id>
+<title type="text">CVE-2013-3316 · woke up: EPSS rose from 4.8% to 21.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2013-3316"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2013-3316&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jan 29, 2020. Dec 11: EPSS rose from 4.8% to 21.7% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Netgear WNR1000v3 with firmware before 1.0.2.60 contains an Authentication Bypass due to the server skipping checks for URLs containing a &quot;.jpg&quot;.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2013-3317</id>
+<title type="text">CVE-2013-3317 · woke up: EPSS rose from 4.8% to 21.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2013-3317"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2013-3317&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jan 29, 2020. Dec 11: EPSS rose from 4.8% to 21.8% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Netgear WNR1000v3 with firmware before 1.0.2.60 contains an Authentication Bypass via the NtgrBak key.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2017-1000372</id>
+<title type="text">CVE-2017-1000372 · woke up: EPSS rose from 4.0% to 15.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2017-1000372"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2017-1000372&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jun 19, 2017. Dec 11: EPSS rose from 4.0% to 15.2% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">A flaw exists in OpenBSD&apos;s implementation of the stack guard page that allows attackers to bypass it resulting in arbitrary code execution using setuid…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2018-12113</id>
+<title type="text">CVE-2018-12113 · woke up: EPSS rose from 6.6% to 20.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2018-12113"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2018-12113&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 5, 2018. Dec 11: EPSS rose from 6.6% to 20.5% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Core FTP LE version 2.2 Build 1921 is prone to a buffer overflow vulnerability that may result in a DoS or remote code execution via a PASV response.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2018-13818</id>
+<title type="text">CVE-2018-13818 · woke up: EPSS rose from 6.9% to 29.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2018-13818"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2018-13818&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 10, 2018. Dec 11: EPSS rose from 6.9% to 29.1% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Twig before 2.4.4 allows Server-Side Template Injection (SSTI) via the search search_key parameter. NOTE: the vendor points out that Twig itself is not a web…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2019-13131</id>
+<title type="text">CVE-2019-13131 · woke up: EPSS rose from 3.6% to 11.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2019-13131"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2019-13131&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 1, 2019. Dec 11: EPSS rose from 3.6% to 11.7% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Super Micro SuperDoctor 5, when restrictions are not implemented in agent.cfg, allows remote attackers to execute arbitrary commands via NRPE.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2019-14923</id>
+<title type="text">CVE-2019-14923 · woke up: EPSS rose from 4.3% to 13.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2019-14923"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2019-14923&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Aug 16, 2019. Dec 11: EPSS rose from 4.3% to 13.6% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">EyesOfNetwork 5.1 allows Remote Command Execution via shell metacharacters in the module/tool_all/ host field.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2019-7259</id>
+<title type="text">CVE-2019-7259 · woke up: EPSS rose from 12.9% to 44.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2019-7259"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2019-7259&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 2, 2019. Dec 11: EPSS rose from 12.9% to 44.2% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Linear eMerge E3-Series devices allow Authorization Bypass with Information Disclosure.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2019-7266</id>
+<title type="text">CVE-2019-7266 · woke up: EPSS rose from 4.6% to 19.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2019-7266"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2019-7266&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 2, 2019. Dec 11: EPSS rose from 4.6% to 19.8% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Linear eMerge 50P/5000P devices allow Authentication Bypass.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2019-7268</id>
+<title type="text">CVE-2019-7268 · woke up: EPSS rose from 6.5% to 28.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2019-7268"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2019-7268&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 2, 2019. Dec 11: EPSS rose from 6.5% to 28.0% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Linear eMerge 50P/5000P devices allow Unauthenticated File Upload.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2019-7667</id>
+<title type="text">CVE-2019-7667 · woke up: EPSS rose from 4.5% to 21.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2019-7667"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2019-7667&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 1, 2019. Dec 11: EPSS rose from 4.5% to 21.3% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Prima Systems FlexAir, Versions 2.3.38 and prior. The application generates database backup files with a predictable name, and an attacker can use brute force…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2020-11963</id>
+<title type="text">CVE-2020-11963 · woke up: EPSS rose from 3.2% to 10.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2020-11963"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2020-11963&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Apr 21, 2020. Dec 11: EPSS rose from 3.2% to 10.4% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">IQrouter through 3.3.1, when unconfigured, has multiple remote code execution vulnerabilities in the web-panel because of Bash Shell Metacharacter Injection.…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2020-11966</id>
+<title type="text">CVE-2020-11966 · woke up: EPSS rose from 3.1% to 10.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2020-11966"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2020-11966&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Apr 21, 2020. Dec 11: EPSS rose from 3.1% to 10.2% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">In IQrouter through 3.3.1, the Lua function reset_password in the web-panel allows remote attackers to change the root password arbitrarily. Note: The vendor…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2020-22000</id>
+<title type="text">CVE-2020-22000 · woke up: EPSS rose from 1.1% to 10.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2020-22000"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2020-22000&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Apr 27, 2021. Dec 11: EPSS rose from 1.1% to 10.2% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">HomeAutomation 3.3.2 suffers from an authenticated OS command execution vulnerability using custom command v0.1 plugin. This can be exploited with a CSRF…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2020-22001</id>
+<title type="text">CVE-2020-22001 · woke up: EPSS rose from 3.4% to 15.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2020-22001"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2020-22001&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Apr 27, 2021. Dec 11: EPSS rose from 3.4% to 15.1% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">HomeAutomation 3.3.2 suffers from an authentication bypass vulnerability when spoofing client IP address using the X-Forwarded-For header with the local…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2020-23069</id>
+<title type="text">CVE-2020-23069 · woke up: EPSS rose from 1.6% to 20.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2020-23069"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2020-23069&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Aug 18, 2021. Dec 11: EPSS rose from 1.6% to 20.7% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Path Traversal vulneraility exists in webTareas 2.0 via the extpath parameter in general_serv.php, which could let a malicious user read arbitrary files.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2021-37158</id>
+<title type="text">CVE-2021-37158 · woke up: EPSS rose from 2.4% to 10.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2021-37158"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2021-37158&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Nov 9, 2021. Dec 11: EPSS rose from 2.4% to 10.2% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">An issue was discovered in OpenGamePanel OGP-Agent-Linux through 2021-08-14. An authenticated attacker could inject OS commands by starting a Counter-Strike…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-23377</id>
+<title type="text">CVE-2022-23377 · woke up: EPSS rose from 2.2% to 11.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-23377"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-23377&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Mar 1, 2022. Dec 11: EPSS rose from 2.2% to 11.2% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Archeevo below 5.0 is affected by local file inclusion through file=~/web.config to allow an attacker to retrieve local files.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-24247</id>
+<title type="text">CVE-2022-24247 · woke up: EPSS rose from 4.2% to 13.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-24247"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-24247&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Apr 12, 2022. Dec 11: EPSS rose from 4.2% to 13.9% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">RiteCMS version 3.1.0 and below suffers from an arbitrary file overwrite via path traversal vulnerability in Admin Panel. Exploiting the vulnerability allows…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-54252</id>
+<title type="text">CVE-2025-54252 · Adobe Adobe Experience Manager · woke up: EPSS rose from 6.5% to 22.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-54252"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-54252&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Sep 9, 2025. Dec 11: EPSS rose from 6.5% to 22.6% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Adobe Experience Manager | Cross-site Scripting (Stored XSS) (CWE-79)</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2019-1010268</id>
+<title type="text">CVE-2019-1010268 · Ladon Ladon · woke up: EPSS rose from 5.9% to 23.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2019-1010268"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2019-1010268&amp;scope=time-series"/>
+<updated>2026-12-11T00:00:00.000Z</updated>
+<published>2026-12-11T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 18, 2019. Dec 11: EPSS rose from 5.9% to 23.1% in 30 days (the day we first saw it). Watch · score 37/100.</summary>
+<content type="text">Ladon since 0.6.1 (since ebef0aae48af78c159b6fce81bc6f5e7e0ddb059) is affected by: XML External Entity (XXE). The impact is: Information Disclosure, reading…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-45506</id>
+<title type="text">CVE-2024-45506 · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-45506"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-45506.yaml"/>
+<updated>2026-12-10T10:47:39.284Z</updated>
+<published>2026-12-10T10:47:39.284Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="exploited"/>
+<summary type="text">Published Sep 4, 2024. Dec 10: first Nuclei template (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">HAProxy 2.9.x before 2.9.10, 3.0.x before 3.0.4, and 3.1.x through 3.1-dev6 allows a remote denial of service for HTTP/2 zero-copy forwarding (h2_send loop)…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-25914</id>
+<title type="text">CVE-2023-25914 · Danfoss AK-SM800A · woke up: EPSS rose from 0.81% to 22.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-25914"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-25914&amp;scope=time-series"/>
+<updated>2026-12-10T00:00:00.000Z</updated>
+<published>2026-11-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="nuclei"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Aug 21, 2023. Nov 25: added to CISA KEV. Dec 9: first Nuclei template (the day we first saw it). Dec 10: EPSS rose from 0.81% to 22.1% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Authneticated Path Traversal in Danfoss AK-SM800A</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-25915</id>
+<title type="text">CVE-2023-25915 · Danfoss AK-SM800A · woke up: EPSS rose from 1.0% to 28.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-25915"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-25915&amp;scope=time-series"/>
+<updated>2026-12-10T00:00:00.000Z</updated>
+<published>2026-11-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Aug 21, 2023. Nov 25: added to CISA KEV. Dec 10: EPSS rose from 1.0% to 28.3% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Authenticated Remote Command Execution in Danfoss AK-SM800A</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2006-7067</id>
+<title type="text">CVE-2006-7067 · woke up: EPSS rose from 8.4% to 25.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2006-7067"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2006-7067&amp;scope=time-series"/>
+<updated>2026-12-10T00:00:00.000Z</updated>
+<published>2026-12-10T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Feb 27, 2007. Dec 10: EPSS rose from 8.4% to 25.8% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Oracle 10g R2 and possibly other versions allows remote attackers to trigger internal errors, and possibly have other impacts, via an &quot;alter session set…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-8505</id>
+<title type="text">CVE-2026-8505 · IBM Langflow OSS · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-8505"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-8505.yaml"/>
+<updated>2026-12-09T23:47:22.458Z</updated>
+<published>2026-12-09T23:47:22.458Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Jul 17. Dec 9: first Nuclei template (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">Authentication Bypass in Webhook Endpoints Allowed Unauthorized Flow Execution</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-83560</id>
+<title type="text">CVE-2026-83560 · New User Approve · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-83560"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-83560.yaml"/>
+<updated>2026-12-09T23:47:22.458Z</updated>
+<published>2026-12-09T23:47:22.458Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Sep 30. Dec 9: first Nuclei template (the day we first saw it). Likely next · score 32/100.</summary>
+<content type="text">New User Approve 3.1.0 - 3.2.9 - Unauthenticated PII Disclosure via Zapier API Key Bypass</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2021-26120</id>
+<title type="text">CVE-2021-26120 · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2021-26120"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-26120.yaml"/>
+<updated>2026-12-09T18:47:37.801Z</updated>
+<published>2026-12-09T18:47:37.801Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Feb 22, 2021. Dec 9: first Nuclei template (the day we first saw it). Likely next · score 45/100.</summary>
+<content type="text">Smarty before 3.1.39 allows code injection via an unexpected function name after a {function name= substring.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-123135</id>
+<title type="text">CVE-2026-123135 · langgenius dify · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-123135"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-123135.yaml"/>
+<updated>2026-12-09T18:47:37.801Z</updated>
+<published>2026-12-09T18:47:37.801Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Nov 5. Dec 9: first Nuclei template (the day we first saw it). Likely next · score 18/100.</summary>
+<content type="text">langgenius dify Sandbox Run __init__.py hard-coded credentials</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-64163</id>
+<title type="text">CVE-2025-64163 · dataease dataease · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-64163"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-64163.yaml"/>
+<updated>2026-12-09T06:47:38.677Z</updated>
+<published>2026-12-09T06:47:38.677Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Nov 5, 2025. Dec 9: first Nuclei template (the day we first saw it). Likely next · score 32/100.</summary>
+<content type="text">DataEase&apos;s DB2 is vulnerable to SSRF</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-111925</id>
+<title type="text">CVE-2026-111925 · Mopidy Mopidy · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-111925"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-111925.yaml"/>
+<updated>2026-12-09T06:47:38.677Z</updated>
+<published>2026-12-09T06:47:38.677Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Oct 19. Dec 9: first Nuclei template (the day we first saw it). Likely next · score 26/100.</summary>
+<content type="text">Mopidy before 4.0.5 Path Traversal via File Backend library.lookup</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-52910</id>
+<title type="text">CVE-2026-52910 · Linux Linux · woke up: added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-52910"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52910"/>
+<updated>2026-12-09T00:00:00.000Z</updated>
+<published>2026-12-09T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="exploited"/>
+<summary type="text">Published Jun 19. Dec 9: added to CISA KEV. Exploited · score 100/100.</summary>
+<content type="text">bpf: Free reuseport cBPF prog after RCU grace period.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-82067</id>
+<title type="text">CVE-2026-82067 · MongoDB MongoDB Server · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-82067"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-82067.json"/>
+<updated>2026-12-08T16:47:05.000Z</updated>
+<published>2026-12-08T16:47:05.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Sep 8. Dec 8: first PoC repo on GitHub (unverified). Likely next · score 62/100.</summary>
+<content type="text">Improper Case Sensitivity Handling in MongoDB Server Configuration Validation May Cause Authorization to Remain Disabled at Startup</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-59167</id>
+<title type="text">CVE-2026-59167 · JiHong88 suneditor · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-59167"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-59167.json"/>
+<updated>2026-12-08T14:20:42.000Z</updated>
+<published>2026-12-08T14:20:42.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Sep 23. Dec 8: first PoC repo on GitHub (unverified). Likely next · score 56/100.</summary>
+<content type="text">SunEditor: Critical XSS vulnerability - sanitizer bypass</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-16262</id>
+<title type="text">CVE-2026-16262 · Estatik Real Estate Plugin · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-16262"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-16262.yaml"/>
+<updated>2026-12-08T06:47:31.911Z</updated>
+<published>2026-12-08T06:47:31.911Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Aug 7. Dec 8: first Nuclei template (the day we first saw it). Likely next · score 46/100.</summary>
+<content type="text">Estatik &lt; 4.3.3 - Login CSRF</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-27840</id>
+<title type="text">CVE-2024-27840 · Apple iOS and iPadOS · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-27840"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2024/CVE-2024-27840.json"/>
+<updated>2026-12-08T01:54:49.000Z</updated>
+<published>2026-12-08T01:54:49.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Jun 10, 2024. Dec 8: first PoC repo on GitHub (unverified). Likely next · score 60/100.</summary>
+<content type="text">The issue was addressed with improved memory handling. This issue is fixed in iOS 16.7.8 and iPadOS 16.7.8, iOS 17.5 and iPadOS 17.5, macOS Monterey 12.7.5,…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-114713</id>
+<title type="text">CVE-2026-114713 · UnrealIRCd UnrealIRCd · woke up: EPSS rose from 0.29% to 10.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-114713"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-114713&amp;scope=time-series"/>
+<updated>2026-12-08T00:00:00.000Z</updated>
+<published>2026-11-13T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Nov 8. Nov 13: added to CISA KEV. Dec 8: EPSS rose from 0.29% to 10.2% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">The labeled-response module in UnrealIRCd 6.0.0 before 6.2.7.1 does not escape the IRCv3 &quot;label&quot; message tag when echoing it into replies, which allows any…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-32982</id>
+<title type="text">CVE-2024-32982 · litestar-org litestar · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-32982"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-32982.yaml"/>
+<updated>2026-12-07T23:47:32.054Z</updated>
+<published>2026-12-07T23:47:32.054Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published May 6, 2024. Dec 7: first Nuclei template (the day we first saw it). Likely next · score 54/100.</summary>
+<content type="text">Litestar and Starlite affected by Improper Limitation of a Pathname to a Restricted Directory (&apos;Path Traversal&apos;)</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-53507</id>
+<title type="text">CVE-2024-53507 · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-53507"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-53507.yaml"/>
+<updated>2026-12-07T15:47:34.645Z</updated>
+<published>2026-12-07T15:47:34.645Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Nov 29, 2024. Dec 7: first Nuclei template (the day we first saw it). Likely next · score 72/100.</summary>
+<content type="text">A SQL injection vulnerability was discovered in Siyuan 3.1.11 in /getHistoryItems.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2021-24774</id>
+<title type="text">CVE-2021-24774 · Check &amp; Log Email · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2021-24774"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-24774.yaml"/>
+<updated>2026-12-07T15:47:34.645Z</updated>
+<published>2026-12-07T15:47:34.645Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Oct 25, 2021. Dec 7: first Nuclei template (the day we first saw it). Likely next · score 45/100.</summary>
+<content type="text">Check &amp; Log Email &lt; 1.0.3 - Admin+ SQL Injections</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-32005</id>
+<title type="text">CVE-2024-32005 · zauberzeug nicegui · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-32005"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-32005.yaml"/>
+<updated>2026-12-07T15:47:34.645Z</updated>
+<published>2026-12-07T15:47:34.645Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Apr 12, 2024. Dec 7: first Nuclei template (the day we first saw it). Likely next · score 40/100.</summary>
+<content type="text">Local File Inclusion in NiceGUI leaflet component</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-22415</id>
+<title type="text">CVE-2024-22415 · jupyter-lsp jupyterlab-lsp · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-22415"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-22415.yaml"/>
+<updated>2026-12-07T10:47:27.745Z</updated>
+<published>2026-12-07T10:47:27.745Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Jan 18, 2024. Dec 7: first Nuclei template (the day we first saw it). Likely next · score 40/100.</summary>
+<content type="text">Unsecured endpoints in the jupyter-lsp server extension</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-35418</id>
+<title type="text">CVE-2026-35418 · Microsoft Windows 10 Version 1809 · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-35418"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-35418.json"/>
+<updated>2026-12-07T08:44:28.000Z</updated>
+<published>2026-12-07T08:44:28.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published May 12. Dec 7: first PoC repo on GitHub (unverified). Likely next · score 50/100.</summary>
+<content type="text">Windows Cloud Files Mini Filter Driver Elevation of Privilege Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-48957</id>
+<title type="text">CVE-2025-48957 · AstrBotDevs AstrBot · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-48957"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-48957.yaml"/>
+<updated>2026-12-07T05:47:33.398Z</updated>
+<published>2026-12-07T05:47:33.398Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Jun 2, 2025. Dec 7: first Nuclei template (the day we first saw it). Likely next · score 40/100.</summary>
+<content type="text">AstrBot Has Path Traversal Vulnerability in /api/chat/get_file</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-90436</id>
+<title type="text">CVE-2026-90436 · Apache Software Foundation Apache Axis 1.x (EOL) · woke up: EPSS rose from 0.57% to 70.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-90436"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-90436&amp;scope=time-series"/>
+<updated>2026-12-07T00:00:00.000Z</updated>
+<published>2026-11-18T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Nov 6. Nov 18: added to CISA KEV. Dec 7: EPSS rose from 0.57% to 70.7% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Apache Axis 1.x (EOL): unauthenticated remote class instantiation via SOAP fault exceptionName</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2018-19798</id>
+<title type="text">CVE-2018-19798 · woke up: EPSS rose from 3.1% to 10.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2018-19798"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2018-19798&amp;scope=time-series"/>
+<updated>2026-12-07T00:00:00.000Z</updated>
+<published>2026-12-07T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Mar 2, 2020. Dec 7: EPSS rose from 3.1% to 10.0% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Fleetco Fleet Maintenance Management (FMM) 1.2 and earlier allows uploading an arbitrary &quot;.php&quot; file with the application/x-php Content-Type to the…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-57773</id>
+<title type="text">CVE-2025-57773 · dataease dataease · woke up: EPSS rose from 9.7% to 29.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-57773"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-57773&amp;scope=time-series"/>
+<updated>2026-12-05T00:00:00.000Z</updated>
+<published>2026-12-04T10:47:35.121Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Aug 25, 2025. Dec 4: first Nuclei template (the day we first saw it). Dec 5: EPSS rose from 9.7% to 29.1% in 30 days (the day we first saw it). Likely next · score 54/100.</summary>
+<content type="text">Dataease DB2 Aspectweaver Deserialization Arbitrary File Write Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-102182</id>
+<title type="text">CVE-2026-102182 · Juniper Networks Junos OS · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-102182"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-102182.json"/>
+<updated>2026-12-04T14:48:32.000Z</updated>
+<published>2026-12-04T14:48:32.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Oct 14. Dec 4: first PoC repo on GitHub (unverified). Likely next · score 72/100.</summary>
+<content type="text">Junos OS: MX Series: Certificate-based IKE packets cause root-level code execution</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-58748</id>
+<title type="text">CVE-2025-58748 · dataease dataease · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-58748"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-58748.yaml"/>
+<updated>2026-12-04T10:47:35.121Z</updated>
+<published>2026-12-04T10:47:35.121Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Sep 15, 2025. Dec 4: first Nuclei template (the day we first saw it). Likely next · score 54/100.</summary>
+<content type="text">Dataease H2 data source JDBC URL validation bypass leads to remote code execution</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-28005</id>
+<title type="text">CVE-2022-28005 · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-28005"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-28005.yaml"/>
+<updated>2026-12-04T10:47:35.121Z</updated>
+<published>2026-12-04T10:47:35.121Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published May 6, 2022. Dec 4: first Nuclei template (the day we first saw it). Likely next · score 45/100.</summary>
+<content type="text">An issue was discovered in the 3CX Phone System Management Console prior to version 18 Update 3 FINAL. An unauthenticated attacker could abuse improperly…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-58045</id>
+<title type="text">CVE-2025-58045 · dataease dataease · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-58045"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-58045.yaml"/>
+<updated>2026-12-04T10:47:35.121Z</updated>
+<published>2026-12-04T10:47:35.121Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Sep 15, 2025. Dec 4: first Nuclei template (the day we first saw it). Likely next · score 40/100.</summary>
+<content type="text">Dataease server-side request forgery via unfiltered DB2 JDBC ldap parameter</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-68155</id>
+<title type="text">CVE-2025-68155 · vitejs vite-plugin-react · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-68155"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-68155.yaml"/>
+<updated>2026-12-04T08:47:42.699Z</updated>
+<published>2026-12-04T08:47:42.699Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Dec 16, 2025. Dec 4: first Nuclei template (the day we first saw it). Likely next · score 40/100.</summary>
+<content type="text">@vitejs/plugin-rsc has Arbitrary File Read via `/__vite_rsc_findSourceMapURL` Endpoint on Development</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-35042</id>
+<title type="text">CVE-2023-35042 · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-35042"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2023/CVE-2023-35042.yaml"/>
+<updated>2026-12-04T06:47:38.436Z</updated>
+<published>2026-12-04T06:47:38.436Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="exploited"/>
+<summary type="text">Published Jun 12, 2023. Dec 4: first Nuclei template (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">GeoServer 2, in some configurations, allows remote attackers to execute arbitrary code via java.lang.Runtime.getRuntime().exec in wps:LiteralData within a…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-30265</id>
+<title type="text">CVE-2024-30265 · voila-dashboards voila · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-30265"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-30265.yaml"/>
+<updated>2026-12-04T06:47:38.436Z</updated>
+<published>2026-12-04T06:47:38.436Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Apr 3, 2024. Dec 4: first Nuclei template (the day we first saw it). Likely next · score 32/100.</summary>
+<content type="text">Voilà Local file inclusion</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-47769</id>
+<title type="text">CVE-2024-47769 · idurar idurar-erp-crm · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-47769"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-47769.yaml"/>
+<updated>2026-12-04T06:47:38.436Z</updated>
+<published>2026-12-04T06:47:38.436Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Oct 4, 2024. Dec 4: first Nuclei template (the day we first saw it). Likely next · score 32/100.</summary>
+<content type="text">IDURAR has a Path Traversal (unauthenticated user can read sensitive data)</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-115731</id>
+<title type="text">CVE-2026-115731 · Perforce Puppet Enterprise · woke up: EPSS rose from 0.37% to 12.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-115731"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-115731&amp;scope=time-series"/>
+<updated>2026-12-04T00:00:00.000Z</updated>
+<published>2026-11-17T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Nov 3. Nov 17: added to CISA KEV. Dec 4: EPSS rose from 0.37% to 12.6% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Report Deserialization Code Execution</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-7383</id>
+<title type="text">CVE-2026-7383 · OpenSSL OpenSSL · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-7383"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-7383.json"/>
+<updated>2026-12-03T21:19:33.000Z</updated>
+<published>2026-12-03T21:19:33.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Jun 9. Dec 3: first PoC repo on GitHub (unverified). Likely next · score 52/100.</summary>
+<content type="text">Possible Heap Buffer Overflow in ASN.1 Multibyte String Conversion</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-66373</id>
+<title type="text">CVE-2026-66373 · Redis Redis · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-66373"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-66373.json"/>
+<updated>2026-12-03T15:45:02.000Z</updated>
+<published>2026-12-03T15:45:02.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Jul 25. Dec 3: first PoC repo on GitHub (unverified). Likely next · score 50/100.</summary>
+<content type="text">Redis before 8.8.0, in the unusual case where an authenticated attacker can execute RESTORE, allows remote code execution via a RESTORE payload where the same…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-2087</id>
+<title type="text">CVE-2024-2087 · themefusecom Brizy – Page Builder · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-2087"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-2087.yaml"/>
+<updated>2026-12-03T11:47:32.488Z</updated>
+<published>2026-12-03T11:47:32.488Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Jun 5, 2024. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 40/100.</summary>
+<content type="text">Brizy – Page Builder &lt;= 2.4.43 - Unauthenticated Stored Cross-Site Scripting via Form</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-15090</id>
+<title type="text">CVE-2026-15090 · jackdewey Link Library · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-15090"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-15090.yaml"/>
+<updated>2026-12-03T09:47:35.941Z</updated>
+<published>2026-12-03T09:47:35.941Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Oct 15. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 40/100.</summary>
+<content type="text">Link Library &lt;= 7.9.2 - Unauthenticated SQL Injection via &apos;link_url&apos; Parameter</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-116069</id>
+<title type="text">CVE-2026-116069 · Albert-Weasker niubigeo · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-116069"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-116069.yaml"/>
+<updated>2026-12-03T09:47:35.941Z</updated>
+<published>2026-12-03T09:47:35.941Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Oct 25. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 26/100.</summary>
+<content type="text">NiubiGEO before 0.3.2 Unauthenticated SSRF via /audit-plan domain Field</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2021-4458</id>
+<title type="text">CVE-2021-4458 · webnus/ Modern Events Calendar Lite · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2021-4458"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-4458.yaml"/>
+<updated>2026-12-03T09:47:35.941Z</updated>
+<published>2026-12-03T09:47:35.941Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Jul 12, 2025. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 18/100.</summary>
+<content type="text">Modern Events Calendar Lite &lt;= 6.3.0 - Unauthenticated SQL Injection</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-51411</id>
+<title type="text">CVE-2023-51411 · Shabti Kaplan Frontend Admin by DynamiApps · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-51411"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2023/CVE-2023-51411.yaml"/>
+<updated>2026-12-03T07:47:40.470Z</updated>
+<published>2026-12-03T07:47:40.470Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Dec 29, 2023. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 52/100.</summary>
+<content type="text">WordPress Frontend Admin by DynamiApps Plugin &lt;= 3.18.3 is vulnerable to Arbitrary File Upload</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-13744</id>
+<title type="text">CVE-2024-13744 · pluggabl Booster for WooCommerce · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-13744"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-13744.yaml"/>
+<updated>2026-12-03T07:47:40.470Z</updated>
+<published>2026-12-03T07:47:40.470Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Apr 4, 2025. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 46/100.</summary>
+<content type="text">Booster for WooCommerce 4.0.1 - 7.2.4 - Unauthenticated Arbitrary File Upload</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-53504</id>
+<title type="text">CVE-2024-53504 · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-53504"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-53504.yaml"/>
+<updated>2026-12-03T05:47:35.351Z</updated>
+<published>2026-12-03T05:47:35.351Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Nov 29, 2024. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 72/100.</summary>
+<content type="text">A SQL injection vulnerability has been identified in Siyuan 3.1.11 via the notebook parameter in /searchHistory.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-51412</id>
+<title type="text">CVE-2023-51412 · Piotnet Piotnet Forms · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-51412"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2023/CVE-2023-51412.yaml"/>
+<updated>2026-12-03T05:47:35.351Z</updated>
+<published>2026-12-03T05:47:35.351Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Dec 29, 2023. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 52/100.</summary>
+<content type="text">WordPress Piotnet Forms Plugin &lt;= 1.0.25 is vulnerable to Arbitrary File Upload</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-2123</id>
+<title type="text">CVE-2024-2123 · ultimatemember Ultimate Member – User Profile, Registration, Login, Member Directory, Content Restriction &amp; Membership Plugin · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-2123"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-2123.yaml"/>
+<updated>2026-12-03T05:47:35.351Z</updated>
+<published>2026-12-03T05:47:35.351Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Mar 13, 2024. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 46/100.</summary>
+<content type="text">Ultimate Member &lt;= 2.8.3 - Unauthenticated Stored Cross-Site Scripting</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-5822</id>
+<title type="text">CVE-2023-5822 · glenwpcoder Drag and Drop Multiple File Upload for Contact Form 7 · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-5822"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2023/CVE-2023-5822.yaml"/>
+<updated>2026-12-03T05:47:35.351Z</updated>
+<published>2026-12-03T05:47:35.351Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Nov 22, 2023. Dec 3: first Nuclei template (the day we first saw it). Likely next · score 40/100.</summary>
+<content type="text">Drag and Drop Multiple File Upload - Contact Form 7 &lt;= 1.3.7.3 - Unauthenticated Arbitrary File Upload</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-56081</id>
+<title type="text">CVE-2026-56081 · Cap-go capgo · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-56081"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-56081.json"/>
+<updated>2026-12-03T04:29:52.000Z</updated>
+<published>2026-12-03T04:29:52.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Jun 19. Dec 3: first PoC repo on GitHub (unverified). Likely next · score 56/100.</summary>
+<content type="text">Cap-go - Account Lockout via 2FA Misconfiguration on Unverified Email</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-85400</id>
+<title type="text">CVE-2026-85400 · TYPO3 TYPO3 CMS · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-85400"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-85400.json"/>
+<updated>2026-12-03T00:30:31.000Z</updated>
+<published>2026-12-03T00:30:31.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Sep 8. Dec 3: first PoC repo on GitHub (unverified). Likely next · score 52/100.</summary>
+<content type="text">TYPO3 CMS - Missing Authorization in lowlevel commands</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-61500</id>
+<title type="text">CVE-2026-61500 · rejetto hfs · woke up: EPSS rose from 1.9% to 55.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-61500"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-61500&amp;scope=time-series"/>
+<updated>2026-12-03T00:00:00.000Z</updated>
+<published>2026-11-30T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Jul 13. Nov 30: added to CISA KEV. Dec 3: EPSS rose from 1.9% to 55.3% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Rejetto HFS &lt; 3.2.1 Session Forgery via Predictable Signing Key</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-67429</id>
+<title type="text">CVE-2026-67429 · flytohub flyto-core · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-67429"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-67429.json"/>
+<updated>2026-12-02T21:57:22.000Z</updated>
+<published>2026-12-02T21:57:22.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Jul 29. Dec 2: first PoC repo on GitHub (unverified). Likely next · score 56/100.</summary>
+<content type="text">Flyto2 Core: Arbitrary file write via image.download (and other file-writing modules)</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-53837</id>
+<title type="text">CVE-2025-53837 · xwiki xwiki-rendering · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-53837"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2025/CVE-2025-53837.json"/>
+<updated>2026-12-02T21:53:50.000Z</updated>
+<published>2026-12-02T21:53:50.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Sep 18. Dec 2: first PoC repo on GitHub (unverified). Likely next · score 62/100.</summary>
+<content type="text">org.xwiki.rendering:xwiki-rendering-xml has an Eval Injection issue</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-72920</id>
+<title type="text">CVE-2026-72920 · seaweedfs seaweedfs · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-72920"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-72920.json"/>
+<updated>2026-12-02T21:45:49.000Z</updated>
+<published>2026-12-02T21:45:49.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Aug 11. Dec 2: first PoC repo on GitHub (unverified). Likely next · score 56/100.</summary>
+<content type="text">SeaweedFS: Unauthenticated filer IAM gRPC service grants S3 administrative control</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-45083</id>
+<title type="text">CVE-2026-45083 · intranda goobi-viewer-core · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-45083"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-45083.json"/>
+<updated>2026-12-02T21:40:55.000Z</updated>
+<published>2026-12-02T21:40:55.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published May 27. Dec 2: first PoC repo on GitHub (unverified). Likely next · score 56/100.</summary>
+<content type="text">Goobi viewer: Unauthenticated Solr Streaming Expression Proxy</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-78676</id>
+<title type="text">CVE-2026-78676 · gitpython-developers GitPython · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-78676"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-78676.json"/>
+<updated>2026-12-02T21:37:35.000Z</updated>
+<published>2026-12-02T21:37:35.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Aug 25. Dec 2: first PoC repo on GitHub (unverified). Likely next · score 56/100.</summary>
+<content type="text">GitPython before 3.1.59 Remote Code Execution via Config Injection</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-110644</id>
+<title type="text">CVE-2026-110644 · ChetanXpro nodejs-whisper · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-110644"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-110644.json"/>
+<updated>2026-12-02T20:43:53.000Z</updated>
+<published>2026-12-02T20:43:53.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="likely"/>
+<summary type="text">Published Oct 14. Dec 2: first PoC repo on GitHub (unverified). Likely next · score 56/100.</summary>
+<content type="text">nodejs-whisper through 0.3.1 OS Command Injection via convertToWavType</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-52913</id>
+<title type="text">CVE-2025-52913 · woke up: listed in ENISA EU KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-52913"/>
+<link rel="related" href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-24008"/>
+<updated>2026-12-02T00:00:00.000Z</updated>
+<published>2026-12-02T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="catalog"/>
+<category term="exploited"/>
+<summary type="text">Published Aug 8, 2025. Dec 2: listed in ENISA EU KEV. Exploited · score 100/100.</summary>
+<content type="text">A vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 9.8 SP2 (9.8.2.12) could allow an unauthenticated attacker to…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-40217</id>
+<title type="text">CVE-2026-40217 · BerriAI LiteLLM · woke up: EPSS rose from 15.5% to 83.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-40217"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-40217&amp;scope=time-series"/>
+<updated>2026-12-02T00:00:00.000Z</updated>
+<published>2026-11-18T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Apr 10. Nov 18: added to CISA KEV. Dec 2: EPSS rose from 15.5% to 83.1% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">LiteLLM through 2026-04-08 allows remote attackers to execute arbitrary code via bytecode rewriting at the /guardrails/test_custom_code URI.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-34035</id>
+<title type="text">CVE-2025-34035 · EnGenius EnShare IoT Gigabit Cloud Service · woke up: listed in ENISA EU KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-34035"/>
+<link rel="related" href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-18966"/>
+<updated>2026-11-25T00:00:00.000Z</updated>
+<published>2026-11-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="catalog"/>
+<category term="exploited"/>
+<summary type="text">Published Jun 24, 2025. Nov 25: listed in ENISA EU KEV. Exploited · score 100/100.</summary>
+<content type="text">EnGenius EnShare IoT Gigabit Cloud Service Command Injection</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-41450</id>
+<title type="text">CVE-2025-41450 · Danfoss AK-SM 8xxA Series · woke up: added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-41450"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-41450"/>
+<updated>2026-11-25T00:00:00.000Z</updated>
+<published>2026-11-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="exploited"/>
+<summary type="text">Published May 8, 2025. Nov 25: added to CISA KEV. Exploited · score 100/100.</summary>
+<content type="text">Authentication bypass with privileged access in Danfoss AK-SM 8xxA Series prior to version 4.2</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-103406</id>
+<title type="text">CVE-2026-103406 · Juniper Networks Session Smart Conductor · woke up: added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-103406"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-103406"/>
+<updated>2026-11-25T00:00:00.000Z</updated>
+<published>2026-11-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="exploited"/>
+<summary type="text">Published Oct 28. Nov 25: added to CISA KEV. Exploited · score 100/100.</summary>
+<content type="text">Session Smart Conductor: An unauthenticated attacker causes arbitrary command execution during key management.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-49931</id>
+<title type="text">CVE-2025-49931 · Crocoblock JetSearch · woke up: listed in ENISA EU KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-49931"/>
+<link rel="related" href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-35527"/>
+<updated>2026-11-25T00:00:00.000Z</updated>
+<published>2026-11-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="catalog"/>
+<category term="exploited"/>
+<summary type="text">Published Oct 22, 2025. Nov 25: listed in ENISA EU KEV. Exploited · score 90/100.</summary>
+<content type="text">WordPress JetSearch plugin &lt;= 3.5.10 - SQL Injection vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-3496</id>
+<title type="text">CVE-2026-3496 · Crocoblock JetBooking · woke up: listed in ENISA EU KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-3496"/>
+<link rel="related" href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-11158"/>
+<updated>2026-11-25T00:00:00.000Z</updated>
+<published>2026-11-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="catalog"/>
+<category term="exploited"/>
+<summary type="text">Published Mar 11. Nov 25: listed in ENISA EU KEV. Exploited · score 90/100.</summary>
+<content type="text">JetBooking &lt;= 4.0.3 - Unauthenticated SQL Injection via &apos;check_in_date&apos; Parameter</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-42884</id>
+<title type="text">CVE-2025-42884 · SAP_SE SAP NetWeaver Enterprise Portal · woke up: first PoC repo on GitHub (unverified)</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-42884"/>
+<link rel="related" href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2025/CVE-2025-42884.json"/>
+<updated>2026-11-24T00:10:39.000Z</updated>
+<published>2026-11-20T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="poc"/>
+<category term="exploited"/>
+<summary type="text">Published Nov 11, 2025. Nov 20: added to CISA KEV. Nov 24: first PoC repo on GitHub (unverified). Exploited · score 100/100.</summary>
+<content type="text">JNDI Injection vulnerability in SAP NetWeaver Enterprise Portal</content>
+</entry>
+</feed>
