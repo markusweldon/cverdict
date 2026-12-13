@@ -292,6 +292,9 @@ export function Footer() {
           <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer nofollow">
             MIT license
           </a>
+          <a href="https://markusweldon.com" rel="author">
+            Built by Markus Weldon
+          </a>
         </nav>
         {meta.status === 'ready' && (
           <p class="foot__meta mono">
