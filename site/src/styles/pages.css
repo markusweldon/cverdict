@@ -435,8 +435,9 @@
 
 .heat__moreitem {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1px 8px;
+  grid-template-columns: minmax(0, 1fr) auto 2.2em;
+  align-items: center;
+  gap: 8px;
   padding: 5px 8px 5px 9px;
   border-radius: var(--r-xs);
   color: inherit;
@@ -452,25 +453,23 @@
 }
 
 .heat__moreid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.heat__moreat {
+  color: var(--muted);
   font-size: 12px;
 }
 
 .heat__morescore {
   color: var(--ink-likely);
   font-size: 12px;
-}
-
-.heat__moreprod {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-align: right;
 }
 
 @media (prefers-reduced-motion: reduce) {

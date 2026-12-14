@@ -51,20 +51,19 @@ function Strip({ timeline }: { timeline: HeatCard['timeline'] }) {
 }
 
 /**
- * The CVEs folded into a card, spelled out: a footer to tap ("+7 Likely next from Microsoft, incl. IIS2Bleed") that
- * opens the list on the card, each CVE linked with its score, nickname and product. Tapping works on phones, where a
- * hover tooltip never shows.
+ * The CVEs folded into a card, spelled out: a footer to tap ("+3 more Apache Camel CVEs, Likely next, incl. <name>")
+ * that opens the list on the card, each CVE linked with its nickname, how new its evidence is and its score. Tapping
+ * works on phones, where a hover tooltip never shows.
  */
-function Folded({ card, names }: { card: HeatCard; names: ReadonlyMap<string, NameEntry> }) {
+function Folded({ card, names, now }: { card: HeatCard; names: ReadonlyMap<string, NameEntry>; now: number }) {
   const n = card.folded.length;
   if (n === 0) return null;
-  const from = card.vendor || card.product;
   const named = [...new Set(card.folded.map((f) => names.get(f.cve)?.name).filter((x): x is string => !!x))];
   return (
     <details class="heat__more">
       <summary class="heat__moresum">
         <span class="heat__morelabel">
-          <b>+{n}</b> Likely next{from ? ` from ${from}` : ''}
+          <b>+{n}</b> more {card.product} {n === 1 ? 'CVE' : 'CVEs'}, Likely next
           {named.length > 0 && (
             <span class="heat__moreincl">
               , incl. <b>{named[0]}</b>
@@ -74,20 +73,22 @@ function Folded({ card, names }: { card: HeatCard; names: ReadonlyMap<string, Na
         </span>
         <IconChevronDown size={14} class="heat__chev" />
       </summary>
-      <p class="heat__morewhy">Same vendor, not exploited yet. Folded into this card so one vendor does not fill the strip.</p>
+      <p class="heat__morewhy">Same product, not exploited yet, so they share this card. The strip above is {card.cve} alone.</p>
       <ul class="heat__morelist">
         {card.folded.map((f) => {
           const nick = names.get(f.cve);
           return (
             <li key={f.cve}>
               <a class="heat__moreitem" href={cveHref(f.cve)}>
-                <span class="heat__moreid mono">{f.cve}</span>
+                <span class="heat__moreid mono">
+                  {f.cve}
+                  {nick && <span class="aka aka--sm">{nick.name}</span>}
+                </span>
+                <time class="heat__moreat" dateTime={f.latest}>
+                  {fmtAge(f.latest, now)}
+                </time>
                 <span class="heat__morescore mono" title="Score">
                   {f.score}
-                </span>
-                <span class="heat__moreprod">
-                  {nick && <span class="aka aka--sm">{nick.name}</span>}
-                  {f.product || 'Unknown product'}
                 </span>
               </a>
             </li>
@@ -172,7 +173,7 @@ export function HeatStrip({ cards, total }: { cards: readonly HeatCard[]; total:
                   </li>
                 ))}
               </ul>
-              <Folded card={c} names={names} />
+              <Folded card={c} names={names} now={now} />
             </li>
           );
         })}

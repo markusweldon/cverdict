@@ -1,6 +1,6 @@
 /**
  * Heating up, in full: every CVE with new exploitation evidence in the last 7 days (events.json), one row each, ranked
- * as Today's strip ranks them. Today shows the top eight with one card per vendor; here nothing is folded.
+ * as Today's strip ranks them. Today shows the top eight with one card per product; here nothing is folded.
  */
 import { useMemo } from 'preact/hooks';
 import type { Tier } from '../../../shared/contract';

@@ -308,7 +308,8 @@ What the card leaves out:
 - **Today** also has **Heating up**: eight cards from the last 7 days of `events.json`, Exploited CVEs first,
   then Likely next, each ranked by new evidence (KEV and catalog listings and vendor reports first, then
   Metasploit, Exploit-DB and Nuclei). Newer evidence counts more; the fast lane counts for nothing, as it is not
-  evidence of attacks. One card per vendor, except that every Exploited CVE gets its own. **See all** opens
+  evidence of attacks. One card per product, except that every Exploited CVE gets its own; a card's other CVEs are
+  listed on it, and its strip shows its own CVE's evidence only. **See all** opens
   `/week`: every CVE with new evidence that week, one row each.
 - **Nicknames.** CVEs the world knows by name carry an **aka** tag (aka NemesIIS, aka Log4Shell) on their page,
   in lists, on Heating up and on `/week`, and search finds them by name. A name comes from our curated list,
