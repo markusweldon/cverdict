@@ -47,7 +47,7 @@ export default function Week() {
         </h1>
         <p class="page__lede">
           Every CVE that gained exploitation evidence in the last {HEAT_DAYS} days and is Exploited or Likely next now, ranked by that evidence: KEV and catalog listings and vendor reports first, then exploit
-          code. Newer counts more. <a href={href('')}>Today</a> shows the top eight.
+          code. Newer counts more. <a href={href('')}>Today</a> shows eight, Exploited ones first.
         </p>
         <div class="page__actions">
           <a class="btn btn--ghost" href={json} target="_blank" rel="noopener noreferrer">

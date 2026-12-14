@@ -91,6 +91,13 @@ describe('heatingUp', () => {
     ]);
   });
 
+  it('puts Exploited cards before Likely ones on the strip, and ranks by evidence alone in the full list', () => {
+    const fresh = ev('CVE-FRESH', 'nuclei_template', 1, 'likely');
+    const old = ev('CVE-OLD', 'kev_added', 5 * 24);
+    expect(heatingUp(file([fresh, old])).map((c) => c.cve)).toEqual(['CVE-OLD', 'CVE-FRESH']);
+    expect(heatingUp(file([fresh, old]), Infinity, { fold: false }).map((c) => c.cve)).toEqual(['CVE-FRESH', 'CVE-OLD']);
+  });
+
   it('lists every CVE on its own with fold: false, and names products through label', () => {
     const a = { ...ev('CVE-A1', 'kev_added', 1), vendor: 'Danfoss' };
     const b = { ...ev('CVE-A2', 'nuclei_template', 2, 'likely'), vendor: 'Danfoss' };

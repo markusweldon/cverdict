@@ -62,7 +62,7 @@ export function HeatStrip({ cards, total }: { cards: readonly HeatCard[]; total:
             Heating up
             <span class="heat__live mono">last {HEAT_DAYS} days</span>
           </h2>
-          <p class="panel__sub">The most new exploitation evidence: KEV and catalog listings and vendor reports first, then exploit code. Newer counts more.</p>
+          <p class="panel__sub">Exploited CVEs first, then Likely next, each by new evidence: KEV and catalog listings and vendor reports, then exploit code. Newer counts more.</p>
           {total > cards.length && (
             <a class="heat__all" href={href('week')}>
               See all {fmtInt(total)} this week <IconArrowRight size={12} />

@@ -90,6 +90,11 @@ export function heatLabeler(rows: readonly Pick<Row, 'id' | 't'>[] | null | unde
 export interface HeatOptions {
   /** One card per vendor (the default); false lists every CVE on its own. */
   fold?: boolean;
+  /**
+   * Exploited CVEs before Likely ones, each group by heat. On by default with fold (Today's strip, where a fresh exploit
+   * template must not push an exploited CVE off); off by default without it (the full list, ranked by evidence alone).
+   */
+  exploitedFirst?: boolean;
   /** The product to show for a CVE; defaults to the event's. */
   label?: (cve: string, vendor: string, product: string) => string;
 }
@@ -98,12 +103,12 @@ const DAY_MS = 86_400_000;
 const ORDER = (Object.keys(HEAT_POINTS) as EventType[]).sort((a, b) => HEAT_POINTS[b] - HEAT_POINTS[a]);
 
 /**
- * The top HEAT_MAX CVEs by decayed evidence points over the HEAT_DAYS before the file's generated_at, among those
+ * The top HEAT_MAX CVEs by decayed evidence points (Exploited ones first, see HeatOptions.exploitedFirst) over the HEAT_DAYS before the file's generated_at, among those
  * Exploited or Likely next now. Ties go to the newest evidence, then the CVE ID. Events from the future (clock skew)
  * count as new; a CVE with nothing but zero-point events is left out.
  */
 export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | null | undefined, max = HEAT_MAX, opts: HeatOptions = {}): HeatCard[] {
-  const { fold = true, label } = opts;
+  const { fold = true, label, exploitedFirst = fold } = opts;
   if (!file) return [];
   const now = Date.parse(file.generated_at);
   if (!Number.isFinite(now)) return [];
@@ -138,7 +143,8 @@ export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | nul
       timeline,
     });
   }
-  cards.sort((a, b) => b.heat - a.heat || Date.parse(b.latest) - Date.parse(a.latest) || a.cve.localeCompare(b.cve));
+  const group = (c: HeatCard) => (exploitedFirst && c.tier !== 'exploited' ? 1 : 0);
+  cards.sort((a, b) => group(a) - group(b) || b.heat - a.heat || Date.parse(b.latest) - Date.parse(a.latest) || a.cve.localeCompare(b.cve));
   const lead = new Map<string, HeatCard>();
   const out: HeatCard[] = [];
   for (const c of cards) {
