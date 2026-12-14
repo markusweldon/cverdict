@@ -10,7 +10,7 @@ import { fmtAge, fmtInt, vendorProduct } from '../format';
 import { HEAT_DAYS, HEAT_LABEL, type HeatCard } from '../heat';
 import { useNow, useReveal } from '../hooks';
 import { cveHref, href } from '../router';
-import { Aka } from './Aka';
+import { Aka, AkaFolded } from './Aka';
 import { TierPill } from './Tier';
 import { IconArrowRight, IconFlame } from './icons';
 
@@ -94,6 +94,7 @@ export function HeatStrip({ cards, total }: { cards: readonly HeatCard[]; total:
                 {c.cve}
                 {c.more.length > 0 && <span class="muted" title={c.more.join(', ')}> +{c.more.length} more</span>}
                 <Aka cve={c.cve} class="heat__aka" />
+                <AkaFolded cves={c.more} class="heat__aka" />
               </span>
             </a>
             <span class="heat__meta">

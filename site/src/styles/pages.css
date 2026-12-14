@@ -325,6 +325,12 @@
 }
 
 .heat__id {
+  /* The nickname tag wraps under the ID on a narrow card instead of being cut off. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
   color: var(--muted);
   font-size: 12px;
 }
@@ -6295,6 +6301,11 @@ circle.dc__kev {
 }
 
 .weeklist__id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
   color: var(--muted);
   font-size: 12.5px;
 }
@@ -6358,7 +6369,6 @@ circle.dc__kev {
   font-size: 13px;
 }
 
-.heat__aka,
 .weeklist__aka {
   margin-left: 8px;
   vertical-align: 1px;
