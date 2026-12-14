@@ -40,6 +40,7 @@ import { firstExploitedListing, isExploitedListing } from '../sources/catalogs';
 import type { CatalogListing, Enrichment, IngestResult, ScoredCve } from '../types';
 import { DAY_MS, monthKey, ymd } from '../util/dates';
 import { buildWoke, WOKE_SECTION } from '../woke';
+import { buildNames, extractSightings, loadCurated, mergeSightings, NAMES_SECTION } from '../names';
 import { eventsFeed, kevFeed, signalFeed, wokeFeed } from './atom';
 import { kevDueCalendar } from './ics';
 import { KEV_RECENT_DAYS, PATHS, buildKevFile, buildShards, daysAgo, rowTable, serializeData } from './json';
@@ -328,9 +329,22 @@ export function buildOutput({
   });
   files.set(PATHS.events, JSON.stringify(events.file));
   notes.push(...events.notes.map((n) => `events: ${n}`));
+  // Nicknames (names.ts): display and search only, built after every score.
+  const n0 = performance.now();
+  const today = ymd(now);
+  const sightings = mergeSightings(readSection(previousState, NAMES_SECTION), ing.names?.feeds ? extractSightings(ing.names.feeds, today) : [], today);
+  const curated = loadCurated();
+  const products = new Map(all.map((s) => [s.cve.id, productNames(s, ing.kev)]));
+  const names = buildNames({ wikidata: ing.names?.wikidata ?? null, sightings, curated: curated.list, products, generatedAt });
+  files.set(PATHS.names, JSON.stringify(names));
+  notes.push(
+    ...curated.problems.map((p) => `names: curated list: ${p}`),
+    `names: ${names.names.length} CVE nicknames, ${sightings.length} news sightings kept, built in ${Math.round(performance.now() - n0)} ms`,
+  );
   const writes: SectionWrite[] = [
     { key: WOKE_SECTION.key, version: WOKE_SECTION.version, data: ing.wake.state },
     { key: EVENTS_SECTION.key, version: EVENTS_SECTION.version, data: events.state },
+    { key: NAMES_SECTION.key, version: NAMES_SECTION.version, data: sightings },
   ];
   // A log carried over unchanged is left to serializeState, which copies the previous section verbatim.
   if (logUpdate.updated) writes.push({ key: RECEIPTS_SECTION.key, version: RECEIPTS_SECTION.version, data: encodeLog(logUpdate.log) });
@@ -350,6 +364,21 @@ export function buildOutput({
     .slice(0, TOP_SUMMARY)
     .map(toRow);
   return { files, meta, batches, top, scored, woke: woke.file, receipts, packages, packagesOlder, os, events: events.file, notes };
+}
+
+/** A CVE's vendor and product names (CNA record and KEV), which a nickname must not be. */
+function productNames(s: ScoredCve, kev: IngestResult['kev']): string[] {
+  const out = new Set<string>();
+  for (const a of s.cve.affected) {
+    if (a.vendor) out.add(a.vendor);
+    if (a.product) out.add(a.product);
+  }
+  const k = kev.entries.get(s.cve.id);
+  if (k) {
+    out.add(k.vendorProject);
+    out.add(k.product);
+  }
+  return [...out];
 }
 
 /** The scoring sources that were down in the previous run (from its meta.json), by name. */

@@ -33,6 +33,7 @@ import { TierIcon, TierPill } from '../components/Tier';
 import { data, normalizeCveId } from '../data';
 import { batchKind, batchLabel, cnaName, cveListUrl, cveOrgUrl, fmtAge, fmtDate, fmtDateTime, fmtPct, signed, vendorProduct } from '../format';
 import { useData, useMetaDescription, useNow, useTitle } from '../hooks';
+import { AkaLine, useNickname } from '../components/Aka';
 import { cveHref, href } from '../router';
 import { keyTargets, knob, normalizeName, toggleWatch, useStore, watchlist } from '../state';
 import { feedbackIssueUrl } from '../ticket';
@@ -351,6 +352,7 @@ function Detail({ d }: { d: CveDetail }) {
   const watch = useStore(watchlist);
   const tier = detailTier(d, level);
   const v = verdict(d, tier, level);
+  const nick = useNickname(d.id);
   const a = d.affected[0];
   const who = a ? vendorProduct(a.vendor, a.product) : '';
   const watchNames = [a?.vendor, a?.product].filter((n, i, all): n is string => !!n && !/^(unknown|n\/a)$/i.test(n) && all.findIndex((m) => m && normalizeName(m) === normalizeName(n)) === i);
@@ -373,6 +375,7 @@ function Detail({ d }: { d: CveDetail }) {
             <IconCopy size={14} />
           </button>
         </div>
+        {nick && <AkaLine n={nick} />}
         {who && <p class="cve__who">{who}</p>}
         <p class="cve__title">{summary}</p>
         <p class="cve__meta">
@@ -537,7 +540,8 @@ export default function CvePage({ id }: { id: string }) {
   // Once the record is in, the title and description say what a link preview says, at this page's evidence bar.
   const d = detail.status === 'ready' ? detail.data : null;
   const tier = d ? detailTier(d, level) : null;
-  useTitle(d && tier ? shareTitle(d, tier) : (norm ?? 'Not a CVE ID'));
+  const nick = useNickname(norm ?? '');
+  useTitle(d && tier ? `${nick ? `${nick.name} · ` : ''}${shareTitle(d, tier)}` : (norm ?? 'Not a CVE ID'));
   useMetaDescription(d && tier ? shareDescription(d, tier, level, meta.status === 'ready' ? meta.data.generated_at : null) : null);
   useEffect(() => {
     if (!norm) return;

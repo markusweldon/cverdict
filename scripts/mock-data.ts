@@ -76,6 +76,7 @@ import { buildPackagesFile, olderPackagesScope, slimRow } from '../pipeline/src/
 import { buildOsFiles } from '../pipeline/src/os';
 import { emptyOsvData, osvStatus, type OsvLite } from '../pipeline/src/sources/osv';
 import { PATHS } from '../pipeline/src/emit/json';
+import { buildNames, loadCurated } from '../pipeline/src/names';
 import { eventsFeed } from '../pipeline/src/emit/atom';
 import { compareEvents } from '../shared/atom';
 import type { EventItem, EventsFile } from '../shared/contract';
@@ -2203,6 +2204,8 @@ function main(): void {
   writeJson(tmp, PATHS.packages, packages.file);
   writeJson(tmp, PATHS.packagesOlder, packages.older);
   writeJson(tmp, PATHS.osIndex, packages.os.index);
+  // Nicknames: the curated list only (no Wikidata or news in mock data).
+  writeJson(tmp, PATHS.names, buildNames({ wikidata: null, sightings: [], curated: loadCurated().list, products: new Map(), generatedAt: GENERATED_AT }));
   for (const [file, doc] of packages.os.releases) writeJson(tmp, PATHS.osRelease(file), doc);
 
   const shards = Array.from({ length: SHARD_COUNT }, () => ({}) as Record<string, CveDetail>);

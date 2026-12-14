@@ -6344,3 +6344,22 @@ circle.dc__kev {
     justify-content: flex-start;
   }
 }
+
+/* Nicknames on the CVE page, Heating up cards and /week (components/Aka.tsx). */
+.cve__aka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 2px 0 0;
+}
+
+.cve__aka-by {
+  font-size: 13px;
+}
+
+.heat__aka,
+.weeklist__aka {
+  margin-left: 8px;
+  vertical-align: 1px;
+}

@@ -1,7 +1,7 @@
 /** ⌘K command palette: jump to a CVE ID, a vendor, a page, or run an action. */
 import type { ComponentChildren, VNode } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
-import type { Row } from '../../../shared/contract';
+import type { NameEntry, Row } from '../../../shared/contract';
 import { KNOB_DEFAULT } from '../../../shared/contract';
 import { data, normalizeCveId } from '../data';
 import { matches, terms, tierAt } from '../filters';
@@ -39,7 +39,7 @@ const PAGES: readonly [string, string, string][] = [
   ['Method', 'method', 'Formula, chips, sources'],
 ];
 
-function buildItems(q: string, rows: readonly Row[]): Item[] {
+function buildItems(q: string, rows: readonly Row[], names: ReadonlyMap<string, NameEntry>): Item[] {
   const go = (path: string) => () => navigate(href(path));
   const ts = terms(q);
   const out: Item[] = [];
@@ -49,7 +49,18 @@ function buildItems(q: string, rows: readonly Row[]): Item[] {
   const cves = (q.trim() ? rows.filter((r) => r.id !== id && matches(r, ts)) : rows.filter((r) => r.x))
     .sort((a, b) => b.s - a.s || b.pub.localeCompare(a.pub))
     .slice(0, q.trim() ? 6 : 4);
-  for (const r of cves) out.push({ id: r.id, group: 'CVE', label: r.id, hint: vendorProduct(r.v, r.p) || r.t, row: r, run: () => navigate(cveHref(r.id)) });
+  const aka = (cve: string) => {
+    const n = names.get(cve);
+    return n ? `aka ${n.name}` : '';
+  };
+  for (const r of cves) out.push({ id: r.id, group: 'CVE', label: r.id, hint: [aka(r.id), vendorProduct(r.v, r.p) || r.t].filter(Boolean).join(' · '), row: r, run: () => navigate(cveHref(r.id)) });
+  // Named CVEs outside these rows (Log4Shell, Heartbleed): their page, by nickname.
+  const key = q.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  if (key.length >= 3 && !id) {
+    const shown = new Set(out.map((i) => i.id));
+    const named = [...names.values()].filter((n) => !shown.has(n.cve) && n.name.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes(key)).slice(0, 4);
+    for (const n of named) out.push({ id: n.cve, group: 'CVE', label: n.cve, hint: `aka ${n.name}`, icon: <IconArrowRight size={14} />, run: () => navigate(cveHref(n.cve)) });
+  }
 
   if (q.trim() && !id) {
     const counts = new Map<string, { name: string; n: number }>();
@@ -89,6 +100,8 @@ function buildItems(q: string, rows: readonly Row[]): Item[] {
   return out;
 }
 
+const NO_NAMES: ReadonlyMap<string, NameEntry> = new Map();
+
 export function Palette() {
   const open = useStore(overlay) === 'palette';
   const close = () => closeOverlay('palette');
@@ -105,7 +118,9 @@ function PaletteBody({ close }: { close: () => void }) {
   const signal = useData(data.signal);
   const index = data.index.peek();
   const rows = index ?? (signal.status === 'ready' ? signal.data : []);
-  const items = useMemo(() => buildItems(q, rows), [q, rows]);
+  const names = useData(data.names);
+  const nameMap = names.status === 'ready' ? names.data : NO_NAMES;
+  const items = useMemo(() => buildItems(q, rows, nameMap), [q, rows, nameMap]);
   const sel = Math.min(active, Math.max(0, items.length - 1));
   const run = (item: Item | undefined) => {
     if (!item) return;

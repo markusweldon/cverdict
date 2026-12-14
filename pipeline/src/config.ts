@@ -264,6 +264,50 @@ export const OSV: OsvConfig = {
   maxNameLength: 300,
 };
 
+/**
+ * Wikidata items with a CVE ID (P3587) that are a vulnerability, a named vulnerability, an exploit
+ * or a bug (by instance of, through subclasses). The SPARQL query takes about 30 s, so it runs
+ * once a day; names change slowly.
+ */
+const WIKIDATA_CLASSES = ['Q631425', 'Q125498109', 'Q11287', 'Q179550', 'Q7445023', 'Q65088746', 'Q142278514', 'Q94950981'];
+const WIKIDATA_QUERY =
+  'SELECT ?item ?name ?cve ?article WHERE { ' +
+  `VALUES ?cls { ${WIKIDATA_CLASSES.map((q) => `wd:${q}`).join(' ')} } ` +
+  '?item wdt:P3587 ?cve ; wdt:P31/wdt:P279* ?cls ; rdfs:label ?name . FILTER(LANG(?name) = "en") ' +
+  'OPTIONAL { ?article schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> } }';
+
+export const WIKIDATA = {
+  info: { id: 'wikidata', name: 'Wikidata named vulnerabilities', home: 'https://www.wikidata.org/wiki/Property:P3587', license: 'CC0-1.0' } satisfies SourceInfo,
+  urls: [`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(WIKIDATA_QUERY)}`],
+  itemUrl: (qid: string) => `https://www.wikidata.org/wiki/${qid}`,
+  minIntervalMs: 24 * 3_600_000,
+} as const;
+
+/**
+ * Security news and research feeds read for nicknames only (names.ts): the headline, the summary
+ * and the link of each item, never the article. `site` is how receipts name it; `host` is the
+ * site's own host (feed items link there, also when the feed is served elsewhere).
+ */
+export interface NewsFeed {
+  site: string;
+  host: string;
+  url: string;
+}
+export const NEWS_FEEDS: readonly NewsFeed[] = [
+  { site: 'The Hacker News', host: 'thehackernews.com', url: 'https://feeds.feedburner.com/TheHackersNews' },
+  { site: 'BleepingComputer', host: 'bleepingcomputer.com', url: 'https://www.bleepingcomputer.com/feed/' },
+  { site: 'SecurityWeek', host: 'securityweek.com', url: 'https://www.securityweek.com/feed/' },
+  { site: 'Rapid7', host: 'rapid7.com', url: 'https://www.rapid7.com/blog/rss/' },
+  { site: 'watchTowr', host: 'watchtowr.com', url: 'https://watchtowr.com/feed/' },
+  { site: 'Unit 42', host: 'unit42.paloaltonetworks.com', url: 'https://unit42.paloaltonetworks.com/feed/' },
+  { site: 'Arctic Wolf', host: 'arcticwolf.com', url: 'https://arcticwolf.com/feed/' },
+];
+export const NEWS = {
+  info: { id: 'news', name: 'Security news feeds (nicknames only)', home: `${REPO_URL}/blob/main/pipeline/src/config.ts`, license: 'Headlines and links only, as any feed reader shows them' } satisfies SourceInfo,
+  /** Each feed at most once an hour; a feed is small (10 to 50 items). */
+  minIntervalMs: 50 * 60_000,
+} as const;
+
 /** Minimum upstream sizes; anything smaller is treated as a broken download. */
 export interface SanityLimits {
   cvelistRecords: number;
@@ -283,6 +327,8 @@ export interface SanityLimits {
   /** CVE entries in CIRCL's own catalog (33 on 2026-11-18) and in SiberKapan's (14). */
   circlKevEntries: number;
   siberkapanEntries: number;
+  /** Wikidata vulnerability items with a CVE ID (66 on 2026-12-14). */
+  wikidataItems: number;
   /**
    * OSV records kept (non-withdrawn, with a CVE alias and a package of the ecosystem) in a full
    * dump: about half of the 2026-11-03 counts. A dump below its floor, or below
@@ -306,6 +352,7 @@ export const SANITY: SanityLimits = {
   euvdDumpRows: 1_000,
   circlKevEntries: 15,
   siberkapanEntries: 5,
+  wikidataItems: 30,
   osvRecords: { npm: 3_000, PyPI: 6_500, Maven: 3_500, Go: 4_000, 'crates.io': 800, RubyGems: 500, Packagist: 3_000, NuGet: 500, Debian: 30_000, Ubuntu: 30_000, Alpine: 5_000 },
   osvMinRatioOfCached: 0.9,
 };
@@ -338,6 +385,8 @@ export const BUDGETS = {
     'v1/packages-older.json': 4 * 1024 * 1024,
     /** Releases and source status only (os.ts). */
     'v1/os/index.json': 16 * 1024,
+    /** CVE nicknames (names.ts): about 100 names with their receipts, a few KB. */
+    'v1/names.json': 32 * 1024,
     /**
      * Internal carry-forward state (state.ts), read only by the pipeline: woke tracking (~25 KB)
      * plus the Receipts forward log. With times in minutes the log costs about 2.5 bytes gzip per

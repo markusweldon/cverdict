@@ -93,6 +93,8 @@ const ATTRIBUTIONS: readonly [string, string, string][] = [
   ['Nuclei templates', 'https://github.com/projectdiscovery/nuclei-templates', 'MIT, ProjectDiscovery'],
   ['Exploit-DB', 'https://www.exploit-db.com', 'OffSec; only IDs, flags and links are used'],
   ['PoC-in-GitHub', 'https://github.com/nomi-sec/PoC-in-GitHub', 'nomi-sec; linked repos are third-party and unverified'],
+  ['Wikidata (CVE nicknames)', 'https://www.wikidata.org/wiki/Property:P3587', 'CC0-1.0; names only, never points'],
+  ['Security news feeds (CVE nicknames)', `${REPO_URL}/blob/main/pipeline/src/config.ts`, 'Headlines and links, credited to each site; names only, never points'],
   [
     'OSV.dev advisories (Check page only)',
     'https://osv.dev/',

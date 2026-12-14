@@ -16,6 +16,8 @@ import {
   type CveShard,
   type KevFile,
   type Meta,
+  type NameEntry,
+  type NamesFile,
   type OsIndexFile,
   type OsReleaseFile,
   type PackagesFile,
@@ -27,6 +29,7 @@ import {
   type WokeFile,
 } from '../../shared/contract';
 import { CVE_ID_RE, shardOf } from '../../shared/shard';
+import { setNicknames } from './filters';
 
 export const DATA_BASE = `${import.meta.env.BASE_URL}data/v1/`;
 export const FEEDS_BASE = `${import.meta.env.BASE_URL}data/feeds/`;
@@ -68,6 +71,8 @@ export interface DataClient {
   readonly events: Loader<EventsFile>;
   /** Old CVEs that woke up (404 on data published before woke.json existed). */
   readonly woke: Loader<WokeFile>;
+  /** CVE nicknames ("NemesIIS") by CVE ID, a few KB (404 on data published before names.json existed). */
+  readonly names: Loader<ReadonlyMap<string, NameEntry>>;
   /** Receipts: the forward log and the hindsight backtest (404 before receipts.json existed). */
   readonly receipts: Loader<ReceiptsFile>;
   /**
@@ -170,6 +175,23 @@ export function createDataClient(
     };
   }
 
+  /**
+   * A file the site can do without: a failed load settles on `fallback` for this page view, so
+   * the many components that read it never ask the server again (names.json is a 404 on older data).
+   */
+  function optional<T>(inner: Loader<T>, fallback: T): Loader<T> {
+    let failed = false;
+    return {
+      key: inner.key,
+      peek: () => inner.peek() ?? (failed ? fallback : undefined),
+      load: () =>
+        inner.load().catch(() => {
+          failed = true;
+          return fallback;
+        }),
+    };
+  }
+
   const json = <T>(value: unknown) => value as T;
   const table = (value: unknown) => rowsFromTable(value as RowTable);
   const shards = new Map<string, Loader<CveShard>>();
@@ -192,6 +214,14 @@ export function createDataClient(
     changes: resource<ChangesFile>('changes.json', json),
     events: resource<EventsFile>('events.json', json),
     woke: resource<WokeFile>('woke.json', json),
+    names: optional(
+      resource('names.json', (v) => {
+        const names = new Map((v as NamesFile).names.map((n) => [n.cve, n] as const));
+        setNicknames(names);
+        return names;
+      }),
+      new Map(),
+    ),
     receipts: resource<ReceiptsFile>('receipts.json', json),
     packages: resource<PackagesFile>('packages.json', json),
     packagesOlder: resource<PackagesFile>('packages-older.json', json),

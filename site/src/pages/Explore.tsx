@@ -73,6 +73,8 @@ export default function Explore() {
   }, [p.q]);
 
   const rows: readonly Row[] = index.status === 'ready' ? index.data : [];
+  // Nicknames are searchable too (filters.ts): search again once they arrive.
+  const names = useData(data.names);
   const base = useMemo(() => {
     const ts = terms(p.q);
     const vendor = p.vendor.toLowerCase();
@@ -80,7 +82,7 @@ export default function Explore() {
     return rows.filter(
       (r) => (day === null || onDay(pubMs(r), day)) && (!p.cna || r.cna === p.cna) && (!vendor || r.v.toLowerCase() === vendor || r.p.toLowerCase() === vendor) && (!p.chip || hasChip(r, p.chip)) && matches(r, ts),
     );
-  }, [rows, p.q, p.cna, p.vendor, p.chip, p.day]);
+  }, [rows, p.q, p.cna, p.vendor, p.chip, p.day, names.status]);
   // Whether the day holds any CVE at all, to tell "nothing that day" from "too many filters".
   const dayHasRows = useMemo(() => p.day === null || rows.some((r) => onDay(pubMs(r), p.day!)), [rows, p.day]);
   const tierCounts = useMemo(() => {

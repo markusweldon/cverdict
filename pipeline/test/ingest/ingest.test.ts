@@ -181,8 +181,11 @@ describe('ingestWith (end to end on tiny repositories)', () => {
     );
 
     const status = Object.fromEntries(result.sources.map((s) => [s.id, s]));
-    expect(result.sources.map((s) => s.id)).toEqual(['cvelist', 'cisa-adp', 'kev', 'epss', 'metasploit', 'nuclei', 'exploitdb', 'eu-kev', 'circl-kev', 'siberkapan', 'poc-github', 'osv']);
-    expect(result.sources.every((s) => s.ok && !s.stale && s.license.length > 0 && s.error === null)).toBe(true);
+    expect(result.sources.map((s) => s.id)).toEqual(['cvelist', 'cisa-adp', 'kev', 'epss', 'metasploit', 'nuclei', 'exploitdb', 'eu-kev', 'circl-kev', 'siberkapan', 'poc-github', 'osv', 'wikidata', 'news']);
+    // The nickname sources have no routes here: down, and never fatal.
+    const scoring = result.sources.filter((s) => s.id !== 'wikidata' && s.id !== 'news');
+    expect(scoring.every((s) => s.ok && !s.stale && s.license.length > 0 && s.error === null)).toBe(true);
+    expect(result.names).toEqual({ wikidata: null, feeds: null });
     expect(status.cvelist).toMatchObject({ records: 18, upstream_version: cvelist.commit });
     expect(status['cisa-adp'].records).toBe(13);
     expect(status.kev).toMatchObject({ url: KEV.urls[1], records: 6, upstream_version: '2026.10.23' });
@@ -318,7 +321,7 @@ describe('ingestWith (end to end on tiny repositories)', () => {
     const { ctx, http, log } = setup({ routes: {} });
     const result = await ingestWith(ctx, { cvelistDir: cvelist.clone, pocDir: path.join(tempDir(), 'missing'), nucleiDir: path.join(tempDir(), 'missing') }, { http, limits: LIMITS });
     const failed = result.sources.filter((s) => !s.ok).map((s) => s.id);
-    expect(failed).toEqual(['kev', 'epss', 'metasploit', 'nuclei', 'exploitdb', 'eu-kev', 'circl-kev', 'siberkapan', 'poc-github', 'osv']);
+    expect(failed).toEqual(['kev', 'epss', 'metasploit', 'nuclei', 'exploitdb', 'eu-kev', 'circl-kev', 'siberkapan', 'poc-github', 'osv', 'wikidata', 'news']);
     expect(result.exploits.catalogs?.size).toBe(0);
     // Without the KEV catalog, only the window and CISA-ADP KEV blocks decide what is kept.
     expect(result.cves.some((c) => c.id === 'CVE-2026-37106')).toBe(false);

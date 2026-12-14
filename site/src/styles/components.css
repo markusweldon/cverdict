@@ -2782,3 +2782,40 @@ a.wake__label:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ── CVE nickname tag ("aka NemesIIS", components/Aka.tsx) ── */
+.aka {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  gap: 4px;
+  max-width: 100%;
+  padding: 0 7px;
+  border: 1px solid var(--b-accent);
+  border-radius: 999px;
+  background: var(--t-accent);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.aka__k {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.aka--lg {
+  padding: 1px 10px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.aka--lg .aka__k {
+  font-size: 11.5px;
+}

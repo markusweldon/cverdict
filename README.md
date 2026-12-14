@@ -310,6 +310,11 @@ What the card leaves out:
   Metasploit, Exploit-DB and Nuclei). Newer evidence counts more; the fast lane counts for nothing, as it is not
   evidence of attacks. One card per vendor, except that every Exploited CVE gets its own. **See all** opens
   `/week`: every CVE with new evidence that week, one row each.
+- **Nicknames.** CVEs the world knows by name carry an **aka** tag (aka NemesIIS, aka Log4Shell) on their page,
+  in lists, on Heating up and on `/week`, and search finds them by name. A name comes from our curated list,
+  from Wikidata when Wikipedia has an article on it, or from two independent sources (Wikidata and security news
+  sites) that put it next to the CVE ID. The CVE page links every source. Names never change a score
+  ([`names.json`](docs/DATA.md#namesjson)).
 - **Trends** (headed The Surge) reads as six numbered sections: the flood since 1999, **volume is not risk** (CISA KEV
   additions per 1,000 new CVEs, 6.5 in 2023 and 3.1 in 2026 so far), time to KEV, the last 30 days, who
   publishes and AI credits. Its charts draw themselves in as you scroll, unless you prefer reduced motion.

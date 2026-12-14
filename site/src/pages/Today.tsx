@@ -458,7 +458,9 @@ export default function Today() {
     [receipts, level],
   );
 
-  const feed = useMemo(() => feedRows(rows, filter, level, watch).sort(byScore), [rows, filter, level, watch]);
+  // Nicknames are searchable too (filters.ts): filter again once they arrive.
+  const names = useData(data.names);
+  const feed = useMemo(() => feedRows(rows, filter, level, watch).sort(byScore), [rows, filter, level, watch, names.status]);
   // Tier toggle counts: everything the other filters let through, whatever the toggles say.
   const feedCounts = useMemo(() => {
     const c = emptyCounts();
