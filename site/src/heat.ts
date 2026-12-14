@@ -37,6 +37,15 @@ export const HEAT_LABEL: Readonly<Record<EventType, string>> = {
   fast_lane: 'Fast lane',
 };
 
+/** A CVE folded into another CVE's card. */
+export interface FoldedCve {
+  cve: string;
+  product: string;
+  tier: Tier;
+  score: number;
+  latest: string;
+}
+
 export interface HeatCard {
   cve: string;
   vendor: string;
@@ -49,20 +58,25 @@ export interface HeatCard {
   what: EventType[];
   /** Newest event time (ISO). */
   latest: string;
-  /** Other heated CVEs of the same vendor, hottest first (shown as "+N more"). */
+  /** Other heated CVEs of the same product, hottest first. Always Likely next: Exploited CVEs never fold. */
   more: string[];
+  /** The same CVEs as `more`, with what the card's footer lists for each. */
+  folded: FoldedCve[];
   /**
    * The evidence behind the heat, for the card's 7-day strip: each event with points, by day
-   * (0 is HEAT_DAYS - 1 days ago, HEAT_DAYS - 1 is the last 24 hours), the card's other CVEs included.
+   * (0 is HEAT_DAYS - 1 days ago, HEAT_DAYS - 1 is the last 24 hours). The card's own CVE only, never its folded ones.
    */
   timeline: { day: number; type: EventType }[];
 }
 
 /**
- * One card per vendor: twelve Apache Camel tier-ups are one story. Case and spacing do not matter. Exploited CVEs are
- * the exception: each gets its own card, so a second KEV addition from a big vendor never hides behind "+N more".
+ * One card per product: twelve Apache Camel tier-ups are one story. Not per vendor: Microsoft's Exchange, Visio and IIS
+ * CVEs have nothing to do with each other. The product is the card's (after HeatOptions.label); case and spacing do
+ * not matter, and a CVE with no product never folds. Exploited CVEs are the exception: each gets its own card, so a
+ * second KEV addition for one product never hides in a footer.
  */
-const vendorKey = (c: Pick<HeatCard, 'vendor' | 'product' | 'cve'>) => (c.vendor || c.product || c.cve).toLowerCase().replace(/\s+/g, ' ').trim();
+const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+const productKey = (c: Pick<HeatCard, 'vendor' | 'product' | 'cve'>) => (norm(c.product) ? `${norm(c.vendor)}|${norm(c.product)}` : c.cve);
 
 /** Microsoft-style titles, "<product> <impact> Vulnerability"; the product part names the component that matters. */
 const IMPACT_TITLE = /^(.+?)\s+(?:Remote Code Execution|Elevation of Privilege|Information Disclosure|Security Feature Bypass|Denial of Service|Spoofing|Tampering)\s+Vulnerability$/i;
@@ -88,7 +102,7 @@ export function heatLabeler(rows: readonly Pick<Row, 'id' | 't'>[] | null | unde
 }
 
 export interface HeatOptions {
-  /** One card per vendor (the default); false lists every CVE on its own. */
+  /** One card per product (the default); false lists every CVE on its own. */
   fold?: boolean;
   /**
    * Exploited CVEs before Likely ones, each group by heat. On by default with fold (Today's strip, where a fresh exploit
@@ -140,6 +154,7 @@ export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | nul
       what: ORDER.filter((t) => types.has(t) && HEAT_POINTS[t] > 0),
       latest: newest.at,
       more: [],
+      folded: [],
       timeline,
     });
   }
@@ -148,11 +163,12 @@ export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | nul
   const lead = new Map<string, HeatCard>();
   const out: HeatCard[] = [];
   for (const c of cards) {
-    const key = vendorKey(c);
+    const key = productKey(c);
     const first = fold && c.tier !== 'exploited' ? lead.get(key) : undefined;
     if (first) {
       first.more.push(c.cve);
-      first.timeline.push(...c.timeline);
+      // The strip stays the lead CVE's own evidence: folded CVEs are listed in the footer, not drawn as its ticks.
+      first.folded.push({ cve: c.cve, product: c.product, tier: c.tier, score: c.score, latest: c.latest });
     } else {
       if (!lead.has(key)) lead.set(key, c);
       out.push(c);

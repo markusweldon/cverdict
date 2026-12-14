@@ -57,9 +57,9 @@ describe('heatingUp', () => {
     expect(heatingUp(file([old]))).toEqual([]);
   });
 
-  it('puts CVEs of one vendor on the hottest one\'s card', () => {
-    const a = { ...ev('CVE-A1', 'kev_added', 1), vendor: 'Danfoss', product: 'AK-SM800A' };
-    const b = { ...ev('CVE-A2', 'nuclei_template', 2, 'likely'), vendor: 'danfoss ', product: 'AK-SM 8xxA Series' };
+  it('puts CVEs of one product on the hottest one\'s card', () => {
+    const a = { ...ev('CVE-A1', 'kev_added', 1), vendor: 'Apache', product: 'Camel' };
+    const b = { ...ev('CVE-A2', 'nuclei_template', 2, 'likely'), vendor: 'apache ', product: ' camel' };
     const c = { ...ev('CVE-B', 'nuclei_template', 1), vendor: 'OpenBSD', product: 'OpenSSH' };
     const cards = heatingUp(file([b, a, c]));
     expect(cards.map((x) => [x.cve, x.more])).toEqual([
@@ -68,22 +68,51 @@ describe('heatingUp', () => {
     ]);
   });
 
-  it('lays the evidence out by day for the strip, merged vendor CVEs included, the fast lane left out', () => {
+  it('keeps one vendor\'s different products apart, and never folds a CVE with no product', () => {
+    const iis = { ...ev('CVE-IIS', 'kev_added', 1), vendor: 'Microsoft', product: 'Internet Information Services' };
+    const dns = { ...ev('CVE-DNS', 'tier_up', 2, 'likely'), vendor: 'Microsoft', product: 'Windows DNS' };
+    const x = { ...ev('CVE-X', 'kev_added', 1), vendor: 'Acme', product: '' };
+    const y = { ...ev('CVE-Y', 'tier_up', 2, 'likely'), vendor: 'Acme', product: '' };
+    expect(heatingUp(file([iis, dns, x, y])).map((c) => [c.cve, c.more])).toEqual([
+      ['CVE-IIS', []],
+      ['CVE-X', []],
+      ['CVE-DNS', []],
+      ['CVE-Y', []],
+    ]);
+  });
+
+  it('names products through label before folding, so one component under two record names is one card', () => {
+    const a = { ...ev('CVE-A1', 'kev_added', 1), vendor: 'Microsoft', product: 'Visual Studio 2017' };
+    const b = { ...ev('CVE-A2', 'tier_up', 2, 'likely'), vendor: 'Microsoft', product: 'Windows Server 2022' };
+    const cards = heatingUp(file([a, b]), HEAT_MAX, { label: () => 'Internet Information Services' });
+    expect(cards.map((x) => [x.cve, x.more])).toEqual([['CVE-A1', ['CVE-A2']]]);
+  });
+
+  it('keeps what the card footer lists for each folded CVE: its own product, tier and score', () => {
+    const a = { ...ev('CVE-A1', 'kev_added', 1), vendor: 'Danfoss', product: 'AK-SM800A' };
+    const b = { ...ev('CVE-A2', 'nuclei_template', 2, 'likely'), vendor: 'Danfoss', product: 'AK-SM800A' };
+    const [card] = heatingUp(file([a, b]), HEAT_MAX, { label: (_cve, _v, product) => `${product} controller` });
+    expect(card.folded).toEqual([{ cve: 'CVE-A2', product: 'AK-SM800A controller', tier: 'likely', score: b.score, latest: b.at }]);
+    expect(card.folded.map((f) => f.cve)).toEqual(card.more);
+    expect(heatingUp(file([a, b]), HEAT_MAX, { fold: false }).every((c) => c.folded.length === 0)).toBe(true);
+  });
+
+  it('lays the card\'s own evidence out by day for the strip, folded CVEs and the fast lane left out', () => {
     const items = [ev('CVE-A', 'kev_added', 2), ev('CVE-A', 'nuclei_template', 3 * 24 + 1), ev('CVE-A', 'fast_lane', 4), ev('CVE-B', 'metasploit_module', 6 * 24 + 2, 'likely')];
     items[3].vendor = items[0].vendor;
+    items[3].product = items[0].product;
     const [card] = heatingUp(file(items));
     expect(card.more).toEqual(['CVE-B']);
     expect(card.timeline).toEqual([
-      { day: 0, type: 'metasploit_module' },
       { day: HEAT_DAYS - 1 - 3, type: 'nuclei_template' },
       { day: HEAT_DAYS - 1, type: 'kev_added' },
     ]);
   });
 
-  it('never folds an exploited CVE into another card, so a second KEV addition from one vendor shows', () => {
-    const iis = { ...ev('CVE-IIS', 'kev_added', 1), vendor: 'Microsoft' };
-    const net = { ...ev('CVE-NET', 'kev_added', 30), vendor: 'Microsoft' };
-    const tier = { ...ev('CVE-TIER', 'tier_up', 2, 'likely'), vendor: 'Microsoft' };
+  it('never folds an exploited CVE into another card, so a second KEV addition for one product shows', () => {
+    const iis = { ...ev('CVE-IIS', 'kev_added', 1), vendor: 'Microsoft', product: 'IIS' };
+    const net = { ...ev('CVE-NET', 'kev_added', 30), vendor: 'Microsoft', product: 'IIS' };
+    const tier = { ...ev('CVE-TIER', 'tier_up', 2, 'likely'), vendor: 'Microsoft', product: 'IIS' };
     const cards = heatingUp(file([net, tier, iis]));
     expect(cards.map((x) => [x.cve, x.more])).toEqual([
       ['CVE-IIS', ['CVE-TIER']],
