@@ -63,6 +63,7 @@ const REQUIRED = [
   PATHS.receipts,
   PATHS.packages,
   PATHS.osIndex,
+  PATHS.names,
   PATHS.signalFeed,
   PATHS.kevFeed,
   PATHS.kevDueIcs,

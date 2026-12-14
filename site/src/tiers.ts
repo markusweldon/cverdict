@@ -87,6 +87,8 @@ export const SOURCE_NAMES: Readonly<Record<SourceId, string>> = {
   'circl-kev': 'CIRCL KEV',
   siberkapan: 'SiberKapan',
   osv: 'OSV.dev',
+  wikidata: 'Wikidata',
+  news: 'Security news',
   computed: 'Computed',
 };
 

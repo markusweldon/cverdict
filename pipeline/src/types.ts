@@ -22,6 +22,7 @@ import type { NucleiAdded } from './sources/nuclei-history';
 import type { LoadedState } from './state';
 import type { BacktestInputs, BacktestPlan } from './backtest';
 import type { WakeDetection } from './woke';
+import type { FeedItem, WikidataName } from './sources/names';
 
 export interface Logger {
   info(msg: string): void;
@@ -231,6 +232,8 @@ export interface IngestResult {
   osv: OsvData;
   /** Backtest inputs, present when the run refreshes the backtest (backtest.ts). */
   backtest?: BacktestInputs;
+  /** Nickname sources for v1/names.json (names.ts); absent in fixtures, null when unavailable. */
+  names?: { wikidata: WikidataName[] | null; feeds: FeedItem[] | null };
   /** Every CVE id ENISA's dump lists in EU KEV (not only ingested ones), for the events.json snapshot. Null when not loaded. */
   euKevIds?: string[] | null;
 }

@@ -5,6 +5,7 @@ import { batchKind, batchLabel, cnaName, fmtAge, vendorProduct } from '../format
 import { hoverMaySelect } from '../hooks';
 import { cveHref, href } from '../router';
 import { ChipList } from './Chip';
+import { Aka } from './Aka';
 import { IconEye, IconLayers } from './icons';
 import { TierPill } from './Tier';
 
@@ -57,6 +58,7 @@ export function CveRow({ row, tier, knob, now, selected, watched, isNew, activeC
           <a class="row__link" href={cveHref(row.id)} data-row-link={row.id} onFocus={onSelect}>
             <span class="row__id">{row.id}</span>
           </a>
+          <Aka cve={row.id} />
           <span class="row__who">{who}</span>
           {watched && (
             <span class="row__flag row__flag--watch" data-tip="On your watchlist: always shown, whatever the evidence bar">

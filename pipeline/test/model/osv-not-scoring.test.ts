@@ -42,8 +42,8 @@ function build(up: boolean) {
 }
 
 describe('OSV never feeds a score', () => {
-  it('is the one non-scoring source', () => {
-    expect([...NON_SCORING_SOURCES]).toEqual(['osv']);
+  it('is a non-scoring source, like the nickname sources', () => {
+    expect([...NON_SCORING_SOURCES]).toEqual(['osv', 'wikidata', 'news']);
   });
 
   it('leaves every file but the package files, the OS index and meta.json byte-identical when OSV is down', () => {

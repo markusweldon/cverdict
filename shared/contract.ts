@@ -38,6 +38,10 @@ export type SourceId =
   | 'siberkapan'
   /** OSV.dev advisories behind v1/packages.json. Never feeds a score, chip or unknown. */
   | 'osv'
+  /** Wikidata's named vulnerabilities (CVE ID, P3587), behind v1/names.json only. */
+  | 'wikidata'
+  /** Security news and research feeds, read for CVE nicknames behind v1/names.json only. */
+  | 'news'
   | 'computed';
 
 /**
@@ -45,7 +49,7 @@ export type SourceId =
  * own file). Their health explains nothing about a verdict, so the pipeline and the MCP server's
  * `data.sources_down`/`sources_stale` leave them out.
  */
-export const NON_SCORING_SOURCES: ReadonlySet<SourceId> = new Set<SourceId>(['osv']);
+export const NON_SCORING_SOURCES: ReadonlySet<SourceId> = new Set<SourceId>(['osv', 'wikidata', 'news']);
 
 /** One human-readable reason ("chip") explaining a score. */
 export interface Reason {
@@ -568,6 +572,43 @@ export interface WokeInfo {
 export interface WokeItem extends WokeInfo {
   id: string;
   row: Row;
+}
+
+/** Where a CVE's nickname was found (v1/names.json). */
+export type NameSourceKind = 'curated' | 'wikidata' | 'news';
+
+export interface NameSource {
+  kind: NameSourceKind;
+  /** The page that uses the name: a Wikidata item, an article, or the curated list in the repository. */
+  url: string;
+  /** Site name for news ("Rapid7", "The Hacker News"); "Wikidata"; "CVErdict" for the curated list. */
+  site: string;
+  /** Headline of the article (news only). */
+  title?: string;
+  /** When this run's pipeline first saw it (news), YYYY-MM-DD. */
+  seen?: string;
+}
+
+/** One nickname for one CVE. A CVE has at most one entry; one name can cover several CVEs. */
+export interface NameEntry {
+  cve: string;
+  /** The nickname as most sources spell it, e.g. "NemesIIS", "Log4Shell". Plain text. */
+  name: string;
+  /** Curated first, then Wikidata, then news by first seen. At most 6. */
+  sources: NameSource[];
+}
+
+/**
+ * v1/names.json: nicknames researchers and the press gave CVEs ("Log4Shell", "NemesIIS"). For
+ * display and search only: a name never changes a score, tier or chip.
+ */
+export interface NamesFile {
+  schema_version: number;
+  generated_at: string;
+  /** How a name is accepted, in plain words. */
+  rule: string;
+  /** Sorted by CVE ID. */
+  names: NameEntry[];
 }
 
 /** v1/woke.json: CVEs published before the window that gained exploitation evidence recently. */

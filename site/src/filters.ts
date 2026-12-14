@@ -170,9 +170,15 @@ export function newExploitedList(hourly: StatsFile['hourly']): NewExploitedCve[]
 /** Lower-cased search terms; every term must match. */
 export const terms = (q: string): string[] => q.toLowerCase().split(/\s+/).filter(Boolean);
 
+/** CVE nicknames ("NemesIIS") by ID, set when names.json loads, so every search finds them. */
+let nicknames: ReadonlyMap<string, { name: string }> = new Map();
+export function setNicknames(names: ReadonlyMap<string, { name: string }>): void {
+  nicknames = names;
+}
+
 export function matches(r: Row, ts: readonly string[]): boolean {
   if (ts.length === 0) return true;
-  const hay = `${r.id} ${r.v} ${r.p} ${r.t} ${r.cna}`.toLowerCase();
+  const hay = `${r.id} ${r.v} ${r.p} ${r.t} ${r.cna} ${nicknames.get(r.id)?.name ?? ''}`.toLowerCase();
   return ts.every((t) => hay.includes(t));
 }
 

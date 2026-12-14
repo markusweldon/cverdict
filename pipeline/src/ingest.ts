@@ -10,6 +10,7 @@ import { loadEpss, loadEpssOn } from './sources/epss';
 import { loadExploitDb } from './sources/exploitdb';
 import { loadKev } from './sources/kev';
 import { loadMetasploit } from './sources/metasploit';
+import { loadNewsFeeds, loadWikidataNames } from './sources/names';
 import { loadNuclei, nucleiStatus } from './sources/nuclei';
 import { loadNucleiDates } from './sources/nuclei-history';
 import { loadOsv } from './sources/osv';
@@ -71,6 +72,9 @@ export async function ingestWith(ctx: RunContext, opts: IngestOptions, deps: Ing
     'eu-kev': eu.data ? euKevListings(eu.data, kev.data) : null,
     'circl-kev': circl.data,
   }));
+  // Nickname sources for v1/names.json (names.ts): display only, never scored.
+  const wikidataP = loadWikidataNames(http, limits, signal);
+  const newsP = loadNewsFeeds(http, signal);
   const pocP = openPoc(ctx, opts.pocDir, limits, signal);
   // OSV.dev advisories for packages.json; its own 5-minute budget, and never scored.
   const osvP = loadOsv({ http, cacheDir: ctx.cacheDir, offline: ctx.offline, log, limits, osvDir: opts.osvDir, signal });
@@ -118,7 +122,7 @@ export async function ingestWith(ctx: RunContext, opts: IngestOptions, deps: Ing
   // Backtest refresh only: EPSS of the days before recent KEV listings, downloaded while the CVE List streams.
   const plan = opts.backtest;
   const epssAsOfP = plan ? kevP.then((kev) => loadEpssAsOf(http, kev.data, ctx.now, plan, limits, log, signal)) : Promise.resolve(null);
-  const pending = [kevP, epssP, metasploitP, nucleiP, nucleiDatesP, exploitDbP, euKevP, circlKevP, siberKapanP, pocP, pocReadP, epssPastP, wakeP, epssAsOfP, osvP];
+  const pending = [kevP, epssP, metasploitP, nucleiP, nucleiDatesP, exploitDbP, euKevP, circlKevP, siberKapanP, pocP, pocReadP, epssPastP, wakeP, epssAsOfP, osvP, wikidataP, newsP];
 
   let repo: CvelistRepo;
   let scan: CvelistScan;
@@ -149,7 +153,7 @@ export async function ingestWith(ctx: RunContext, opts: IngestOptions, deps: Ing
   }
 
   const ids = new Set(scan.cves.map((c) => c.id));
-  const [kev, epss, metasploit, nuclei, nucleiDates, exploitDb, euKev, circlKev, siberKapan, pocRead, wake, epssAsOf, osv, exploitedCatalogs] = await Promise.all([
+  const [kev, epss, metasploit, nuclei, nucleiDates, exploitDb, euKev, circlKev, siberKapan, pocRead, wake, epssAsOf, osv, exploitedCatalogs, wikidata, news] = await Promise.all([
     kevP,
     epssP,
     metasploitP,
@@ -164,6 +168,8 @@ export async function ingestWith(ctx: RunContext, opts: IngestOptions, deps: Ing
     epssAsOfP,
     osvP,
     exploitedCatalogsP,
+    wikidataP,
+    newsP,
   ]);
 
   const epssTable: EpssTable = {
@@ -181,7 +187,7 @@ export async function ingestWith(ctx: RunContext, opts: IngestOptions, deps: Ing
     poc: restrict(pocRead.repos, ids),
   };
   const kevCatalog: KevCatalog = kev.data ?? { version: null, dateReleased: null, entries: new Map() };
-  const sources = [...cvelistStatuses(repo, scan), kev.status, epss.status, metasploit.status, nucleiStatus(nuclei.status, nucleiDates), exploitDb.status, euKev.status, circlKev.status, siberKapan.status, pocRead.status, osv.status];
+  const sources = [...cvelistStatuses(repo, scan), kev.status, epss.status, metasploit.status, nucleiStatus(nuclei.status, nucleiDates), exploitDb.status, euKev.status, circlKev.status, siberKapan.status, pocRead.status, osv.status, wikidata.status, news.status];
 
   const kevInWindow = scan.cves.filter((c) => c.inWindow && (kevCatalog.entries.has(c.id) || c.adpKev)).length;
   log.info(
@@ -204,6 +210,7 @@ export async function ingestWith(ctx: RunContext, opts: IngestOptions, deps: Ing
     cvelistCommit: repo.commit,
     wake,
     osv: osv.data,
+    names: { wikidata: wikidata.data, feeds: news.data },
     euKevIds: euKev.data ? [...euKev.data.keys()] : null,
     ...(plan && epssAsOf
       ? {

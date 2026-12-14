@@ -12,6 +12,7 @@ import { fmtAge, fmtInt, plural, vendorProduct } from '../format';
 import { HEAT_DAYS, HEAT_LABEL, heatLabeler, heatingUp } from '../heat';
 import { useData, useNow, useTitle } from '../hooks';
 import { cveHref, href, setQuery, useLocation } from '../router';
+import { Aka } from '../components/Aka';
 
 const TIERS: readonly Tier[] = ['exploited', 'likely'];
 const TIER_LABEL: Partial<Record<Tier, string>> = { exploited: 'Exploited', likely: 'Likely next' };
@@ -88,7 +89,10 @@ export default function Week() {
                   </span>
                   <a class="weeklist__link" href={cveHref(c.cve)}>
                     <span class="weeklist__who">{vendorProduct(c.vendor, c.product) || c.cve}</span>
-                    <span class="weeklist__id mono">{c.cve}</span>
+                    <span class="weeklist__id mono">
+                      {c.cve}
+                      <Aka cve={c.cve} class="weeklist__aka" />
+                    </span>
                   </a>
                   <span class="weeklist__meta">
                     <TierPill tier={c.tier} size="sm" />

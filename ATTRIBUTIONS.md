@@ -102,6 +102,24 @@ Carnegie Mellon University.
   Attribution: "SiberKapan honeypots (CC-BY-4.0)" on the chip, and SiberKapan on the Method page.
   Changes: only the fields above are kept.
 
+## Wikidata (CVE nicknames)
+
+- **Source:** [Wikidata](https://www.wikidata.org/) items that are a vulnerability with a CVE ID
+  ([P3587](https://www.wikidata.org/wiki/Property:P3587)), read through the Wikidata Query Service.
+- **We use and republish:** the item's English label as a CVE nickname, its CVE IDs, and links to the
+  item and to its English Wikipedia article, in `v1/names.json`. Display and search only.
+- **License:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (Wikidata's structured
+  data). The Wikipedia article is only linked, never copied.
+
+## Security news feeds (CVE nicknames)
+
+- **Source:** the public RSS feeds of the sites listed in `NEWS_FEEDS` in `pipeline/src/config.ts`
+  (security news sites and vendor research blogs).
+- **We use and republish:** only when a site puts a nickname next to a CVE ID: the nickname, the
+  site's name, the article's headline and its link, as a source in `v1/names.json`. Article text is
+  read to find the name and is never stored or republished.
+- **License:** headlines and links, as any feed reader shows them, each credited to its site.
+
 ## EPSS (FIRST)
 
 - **Source:** daily EPSS scores from [epss.empiricalsecurity.com](https://epss.empiricalsecurity.com/)

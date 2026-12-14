@@ -35,6 +35,7 @@ Our scores, tiers, chips and statistics are CC0-1.0. Text and data copied from u
 | `v1/packages-older.json` | `PackagesFile` | The same for every other CVE an OSV.dev advisory names: older, no detail shard, slim rows | ~2 MB (estimate) |
 | `v1/os/index.json` | `OsIndexFile` | Debian, Ubuntu and Alpine releases: which are still followed by their distro's security tracker, and the file of each | ~2 KB |
 | `v1/os/<distro>-<release>.json` | `OsReleaseFile` | Source package versions of one followed release that CVEs affect, from the distro's tracker (through OSV.dev), with slim rows | 0.1–0.45 MB each |
+| `v1/names.json` | `NamesFile` | CVE nicknames ("Log4Shell", "NemesIIS") with the sources that use each; display and search only, never part of a score | ~5 KB |
 | `v1/state.json` | none | **Internal and unstable.** State carried from one run to the next; do not build on it | ~35 KB, growing to ~0.55 MB |
 | `feeds/signal.xml` | Atom | Newest 100 Exploited and Likely-next CVEs | ~20 KB |
 | `feeds/kev.xml` | Atom | KEV additions, last 30 days | ~5 KB |
@@ -125,7 +126,7 @@ Exploited when `x`; else Likely next when `w` or `s ≥ knob`; else Watch when `
 
 | Field | Meaning |
 |---|---|
-| `id` | `cvelist`, `cisa-adp`, `kev`, `epss`, `metasploit`, `nuclei`, `exploitdb`, `eu-kev`, `circl-kev`, `siberkapan`, `poc-github`, `osv` (new ids may be added: treat an unknown one like any other source) |
+| `id` | `cvelist`, `cisa-adp`, `kev`, `epss`, `metasploit`, `nuclei`, `exploitdb`, `eu-kev`, `circl-kev`, `siberkapan`, `poc-github`, `osv`, `wikidata`, `news` (new ids may be added: treat an unknown one like any other source) |
 | `name`, `url`, `license` | What the source is and its terms |
 | `ok` | Usable data was available this run. When `false`, scores show that source's evidence as unknown (`prior.unknown`, `x.too_new`), never as absent. `osv` is the exception: it only feeds `packages.json`, never a score, so its health never changes a CVE |
 | `stale` | The live fetch failed and the last good copy was used. For `nuclei` also when the template dates could not be brought up to date (then `error` says why); the templates themselves still count |
@@ -633,13 +634,42 @@ Licences differ by distro, so this data is kept apart from `packages.json`: the 
 files are CC-BY-SA-4.0 (share-alike), and Debian states no licence for its tracker data (see
 [ATTRIBUTIONS.md](../ATTRIBUTIONS.md)).
 
+## `names.json`
+
+Nicknames researchers and the press give CVEs: "Log4Shell", "Heartbleed", "NemesIIS". The site shows
+them as an "aka" tag and searches them; **a name never changes a score, tier or chip.**
+
+| Field | Meaning |
+|---|---|
+| `rule` | How a name is accepted, in plain words |
+| `names[]` | One entry per CVE that has a name, sorted by CVE ID. One name can cover several CVEs (ProxyShell) |
+| `names[].cve`, `names[].name` | The CVE ID and its nickname, as most sources spell it |
+| `names[].sources[]` | Who uses the name (at most 6): `kind` (`curated`, `wikidata` or `news`), `site`, `url`, and for news the headline (`title`) and the day the pipeline first saw it (`seen`) |
+
+A name is accepted from any one of:
+
+- the curated list in the repository, [`pipeline/data/names.json`](../pipeline/data/names.json),
+  reviewed in pull requests. It can also block a wrong name from the other sources;
+- a [Wikidata](https://www.wikidata.org/wiki/Property:P3587) vulnerability item with that CVE ID and
+  an English Wikipedia article (CC0, read once a day);
+- two independent sources that put the name next to the CVE ID: Wikidata without an article, and
+  security news and research sites (each site counts once). The feeds read are listed in
+  `NEWS_FEEDS` in [`pipeline/src/config.ts`](../pipeline/src/config.ts); only the headline, the
+  summary and the link of each item are read. A name a site gives must not be the CVE's vendor or
+  product name, and the CVE must be one the pipeline has a record for.
+
+```sh
+# Every nickname, tab-separated
+curl -s https://raw.githubusercontent.com/markusweldon/cverdict/data/v1/names.json | jq -r '.names[] | [.cve, .name] | @tsv'
+```
+
 ## `state.json` (internal)
 
 Pipeline state carried between hourly runs (the data branch keeps no history, so the next run
 reads it back through `--previous`). **It is not part of the API**: the format can change in any
 release, and the file only exists so the pipeline can remember what it saw. It carries
 `schema_version`, `generated_at`, `state_version` and `sections`, one per feature, each with its own
-`version` and `data`. Three sections today: `events` (every event id seen in the last 14 days, so an
+`version` and `data`. Four sections today: `names` (news sightings of a nickname next to a CVE ID, kept 400 days, since a feed only holds its last few dozen items), `events` (every event id seen in the last 14 days, so an
 event dropped by the cap never comes back), `woke` (for Metasploit and Nuclei, the CVE IDs with an
 artifact, when tracking started and when a fresh copy was last compared; recent first sightings;
 recent EPSS jumps) and `receipts` (version 2, times in minutes; the
