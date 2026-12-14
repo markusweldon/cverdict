@@ -21,7 +21,7 @@ import { Waterfall, type Annotation } from '../components/Waterfall';
 import { WokeCard } from '../components/WokeCard';
 import { data } from '../data';
 import { exploreDayHref } from '../drill';
-import { heatingUp } from '../heat';
+import { HEAT_MAX, heatLabeler, heatingUp } from '../heat';
 import {
   batchCounts,
   byScore,
@@ -440,7 +440,10 @@ export default function Today() {
   const receipts = useData(signal.status === 'ready' ? data.receipts : null);
   // events.json (about 9 KB gzip) only feeds the Heating up strip, so it waits for the feed.
   const events = useData(signal.status === 'ready' ? data.events : null);
-  const heat = useMemo(() => heatingUp(events.status === 'ready' ? events.data : null), [events]);
+  // Cards name the component that matters (an IIS bug, not "Visual Studio 2017"), from the titles and KEV entries already here.
+  const heatLabel = useMemo(() => heatLabeler(rows, kev.status === 'ready' ? kev.data.entries : null), [rows, kev]);
+  const heat = useMemo(() => heatingUp(events.status === 'ready' ? events.data : null, HEAT_MAX, { label: heatLabel }), [events, heatLabel]);
+  const heatTotal = useMemo(() => heatingUp(events.status === 'ready' ? events.data : null, Infinity, { fold: false }).length, [events]);
   const track = useMemo(
     () => {
       if (receipts.status === 'error') return null;
@@ -599,7 +602,7 @@ export default function Today() {
           )}
         </section>
 
-        <HeatStrip cards={heat} />
+        <HeatStrip cards={heat} total={heatTotal} />
 
         <Tour
           stats={stats.status === 'ready' ? stats.data : null}

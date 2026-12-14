@@ -305,9 +305,11 @@ What the card leaves out:
   deadline counting down to the receipts lit square by square. Paste a GitHub repo into the Check card and
   the Check page runs it (the name rides in the URL fragment, which browsers never send to a server). On
   phones each group is a row of cards to swipe.
-- **Today** also has **Heating up**: the four vendors with the most new exploitation evidence in the last
-  7 days (KEV and catalog listings and vendor reports first, then Metasploit, Exploit-DB and Nuclei), from
-  `events.json`. Newer evidence counts more; the fast lane counts for nothing, as it is not evidence of attacks.
+- **Today** also has **Heating up**: eight cards from the last 7 days of `events.json`, Exploited CVEs first,
+  then Likely next, each ranked by new evidence (KEV and catalog listings and vendor reports first, then
+  Metasploit, Exploit-DB and Nuclei). Newer evidence counts more; the fast lane counts for nothing, as it is not
+  evidence of attacks. One card per vendor, except that every Exploited CVE gets its own. **See all** opens
+  `/week`: every CVE with new evidence that week, one row each.
 - **Trends** (headed The Surge) reads as six numbered sections: the flood since 1999, **volume is not risk** (CISA KEV
   additions per 1,000 new CVEs, 6.5 in 2023 and 3.1 in 2026 so far), time to KEV, the last 30 days, who
   publishes and AI credits. Its charts draw themselves in as you scroll, unless you prefer reduced motion.

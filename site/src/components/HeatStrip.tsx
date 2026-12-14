@@ -6,12 +6,12 @@
  * meters fill; reduced motion shows it all at once.
  */
 import type { EventType } from '../../../shared/contract';
-import { fmtAge, vendorProduct } from '../format';
+import { fmtAge, fmtInt, vendorProduct } from '../format';
 import { HEAT_DAYS, HEAT_LABEL, type HeatCard } from '../heat';
 import { useNow, useReveal } from '../hooks';
-import { cveHref } from '../router';
+import { cveHref, href } from '../router';
 import { TierPill } from './Tier';
-import { IconFlame } from './icons';
+import { IconArrowRight, IconFlame } from './icons';
 
 /** Exploitation reports glow red, working exploit code orange, a tier change grey. */
 const KIND: Readonly<Record<EventType, 'hot' | 'code' | 'tier'>> = {
@@ -46,7 +46,7 @@ function Strip({ timeline }: { timeline: HeatCard['timeline'] }) {
   );
 }
 
-export function HeatStrip({ cards }: { cards: readonly HeatCard[] }) {
+export function HeatStrip({ cards, total }: { cards: readonly HeatCard[]; total: number }) {
   const now = useNow(60_000);
   const ref = useReveal<HTMLElement>([cards.length >= 2]);
   if (cards.length < 2) return null;
@@ -62,7 +62,12 @@ export function HeatStrip({ cards }: { cards: readonly HeatCard[] }) {
             Heating up
             <span class="heat__live mono">last {HEAT_DAYS} days</span>
           </h2>
-          <p class="panel__sub">The most new exploitation evidence: KEV and catalog listings and vendor reports first, then exploit code. Newer counts more.</p>
+          <p class="panel__sub">Exploited CVEs first, then Likely next, each by new evidence: KEV and catalog listings and vendor reports, then exploit code. Newer counts more.</p>
+          {total > cards.length && (
+            <a class="heat__all" href={href('week')}>
+              See all {fmtInt(total)} this week <IconArrowRight size={12} />
+            </a>
+          )}
         </div>
         <span class="heat__key mono" aria-hidden="true">
           <span>
