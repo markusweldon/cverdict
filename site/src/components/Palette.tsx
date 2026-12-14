@@ -29,6 +29,7 @@ const PAGES: readonly [string, string, string][] = [
   ['Check', 'check', 'Am I affected? A GitHub repo, lockfile or SBOM'],
   ['KEV Clock', 'kev', 'CISA KEV due dates'],
   ['Woke Up', 'woke', 'Old CVEs with new exploit evidence'],
+  ['Heating up', 'week', 'Every CVE with new exploit evidence this week'],
   ['Trends', 'surge', 'The Surge: CVE volume since 1999'],
   ['Explore', 'explore', 'Every CVE in the window'],
   ['Patch days', 'batches', 'Batches and bulk releases'],

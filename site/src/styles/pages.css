@@ -6216,3 +6216,131 @@ circle.dc__kev {
     gap: 4px;
   }
 }
+
+/* Heating up: the way to the full list, under the strip's description. */
+.heat__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.heat__all:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Heating up, in full (pages/Week.tsx): one row per CVE, a heat bar along the bottom edge.
+   --------------------------------------------------------------------------------------------- */
+.page--week .page__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weeklist {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weeklist__row {
+  --glow: var(--likely);
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1.6fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 14px 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--glow);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.weeklist__row--exploited {
+  --glow: var(--exploited);
+}
+
+.weeklist__rank {
+  color: var(--faint);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.weeklist__link {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: inherit;
+}
+
+.weeklist__who {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weeklist__link:hover .weeklist__who {
+  color: var(--accent);
+}
+
+.weeklist__id {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.weeklist__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.weeklist__what {
+  justify-content: flex-end;
+}
+
+.weeklist__meter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.weeklist__fill {
+  display: block;
+  width: var(--heat);
+  height: 100%;
+  background: linear-gradient(90deg, var(--watch), var(--glow));
+}
+
+@media (max-width: 900px) {
+  .weeklist__row {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 6px 10px;
+    padding: 10px 12px 12px;
+  }
+
+  .weeklist__rank {
+    grid-row: span 3;
+    align-self: start;
+    text-align: left;
+  }
+
+  .weeklist__what {
+    justify-content: flex-start;
+  }
+}

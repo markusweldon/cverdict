@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { EventItem, EventType, Tier } from '../../shared/contract';
-import { HEAT_DAYS, HEAT_MAX, heatingUp } from './heat';
+import { HEAT_DAYS, HEAT_MAX, heatingUp, productLabel } from './heat';
 
 const NOW = '2026-11-26T18:00:00Z';
 const hoursAgo = (h: number) => new Date(Date.parse(NOW) - h * 3_600_000).toISOString();
@@ -59,7 +59,7 @@ describe('heatingUp', () => {
 
   it('puts CVEs of one vendor on the hottest one\'s card', () => {
     const a = { ...ev('CVE-A1', 'kev_added', 1), vendor: 'Danfoss', product: 'AK-SM800A' };
-    const b = { ...ev('CVE-A2', 'kev_added', 2), vendor: 'danfoss ', product: 'AK-SM 8xxA Series' };
+    const b = { ...ev('CVE-A2', 'nuclei_template', 2, 'likely'), vendor: 'danfoss ', product: 'AK-SM 8xxA Series' };
     const c = { ...ev('CVE-B', 'nuclei_template', 1), vendor: 'OpenBSD', product: 'OpenSSH' };
     const cards = heatingUp(file([b, a, c]));
     expect(cards.map((x) => [x.cve, x.more])).toEqual([
@@ -69,7 +69,7 @@ describe('heatingUp', () => {
   });
 
   it('lays the evidence out by day for the strip, merged vendor CVEs included, the fast lane left out', () => {
-    const items = [ev('CVE-A', 'kev_added', 2), ev('CVE-A', 'nuclei_template', 3 * 24 + 1), ev('CVE-A', 'fast_lane', 4), ev('CVE-B', 'metasploit_module', 6 * 24 + 2)];
+    const items = [ev('CVE-A', 'kev_added', 2), ev('CVE-A', 'nuclei_template', 3 * 24 + 1), ev('CVE-A', 'fast_lane', 4), ev('CVE-B', 'metasploit_module', 6 * 24 + 2, 'likely')];
     items[3].vendor = items[0].vendor;
     const [card] = heatingUp(file(items));
     expect(card.more).toEqual(['CVE-B']);
@@ -80,8 +80,44 @@ describe('heatingUp', () => {
     ]);
   });
 
+  it('never folds an exploited CVE into another card, so a second KEV addition from one vendor shows', () => {
+    const iis = { ...ev('CVE-IIS', 'kev_added', 1), vendor: 'Microsoft' };
+    const net = { ...ev('CVE-NET', 'kev_added', 30), vendor: 'Microsoft' };
+    const tier = { ...ev('CVE-TIER', 'tier_up', 2, 'likely'), vendor: 'Microsoft' };
+    const cards = heatingUp(file([net, tier, iis]));
+    expect(cards.map((x) => [x.cve, x.more])).toEqual([
+      ['CVE-IIS', ['CVE-TIER']],
+      ['CVE-NET', []],
+    ]);
+  });
+
+  it('lists every CVE on its own with fold: false, and names products through label', () => {
+    const a = { ...ev('CVE-A1', 'kev_added', 1), vendor: 'Danfoss' };
+    const b = { ...ev('CVE-A2', 'nuclei_template', 2, 'likely'), vendor: 'Danfoss' };
+    const cards = heatingUp(file([a, b]), Infinity, { fold: false, label: (cve) => `P-${cve}` });
+    expect(cards.map((x) => [x.cve, x.product, x.more.length])).toEqual([
+      ['CVE-A1', 'P-CVE-A1', 0],
+      ['CVE-A2', 'P-CVE-A2', 0],
+    ]);
+  });
+
   it('copes with no file and a bad generated_at', () => {
     expect(heatingUp(null)).toEqual([]);
     expect(heatingUp({ generated_at: 'nope', items: [ev('CVE-A', 'kev_added', 1)] })).toEqual([]);
+  });
+});
+
+describe('productLabel', () => {
+  it('takes the component from a "<product> <impact> Vulnerability" title, without the vendor', () => {
+    expect(productLabel('Microsoft', 'Microsoft Visual Studio 2017 version 15.9', 'Microsoft Internet Information Services Remote Code Execution Vulnerability', 'Windows')).toBe('Internet Information Services');
+    expect(productLabel('Microsoft', 'Microsoft .NET Framework 3.5', '.NET Framework Remote Code Execution Vulnerability')).toBe('.NET Framework');
+    expect(productLabel('Microsoft', 'Windows 10', 'Windows Kernel Elevation of Privilege Vulnerability')).toBe('Windows Kernel');
+  });
+
+  it('falls back to the KEV product, then the record\'s', () => {
+    expect(productLabel('Palo Alto Networks', 'Cloud NGFW', 'PAN-OS: Authentication bypass in SAML', 'PAN-OS')).toBe('PAN-OS');
+    expect(productLabel('JetBrains', 'TeamCity', 'In JetBrains TeamCity before 2026.1 a path traversal was possible', null)).toBe('TeamCity');
+    expect(productLabel('Microsoft', 'Microsoft Exchange Server', null, null)).toBe('Exchange Server');
+    expect(productLabel('', '', null, null)).toBe('');
   });
 });

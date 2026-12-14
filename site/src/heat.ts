@@ -2,7 +2,7 @@
  * Heating up (Today): the few CVEs with the most new exploitation evidence in the last 7 days, from events.json.
  * Ranked by evidence only, never by how much a CVE is talked about, and no nicknames.
  */
-import type { EventItem, EventsFile, EventType, Tier } from '../../shared/contract';
+import type { EventItem, EventsFile, EventType, KevEntry, Row, Tier } from '../../shared/contract';
 
 /**
  * Points per event: exploitation reports weigh most, then working exploit code, then the tier moving up. The fast
@@ -58,8 +58,41 @@ export interface HeatCard {
   timeline: { day: number; type: EventType }[];
 }
 
-/** One card per vendor: three Danfoss controllers listed on the same day are one story. Case and spacing do not matter. */
+/**
+ * One card per vendor: twelve Apache Camel tier-ups are one story. Case and spacing do not matter. Exploited CVEs are
+ * the exception: each gets its own card, so a second KEV addition from a big vendor never hides behind "+N more".
+ */
 const vendorKey = (c: Pick<HeatCard, 'vendor' | 'product' | 'cve'>) => (c.vendor || c.product || c.cve).toLowerCase().replace(/\s+/g, ' ').trim();
+
+/** Microsoft-style titles, "<product> <impact> Vulnerability"; the product part names the component that matters. */
+const IMPACT_TITLE = /^(.+?)\s+(?:Remote Code Execution|Elevation of Privilege|Information Disclosure|Security Feature Bypass|Denial of Service|Spoofing|Tampering)\s+Vulnerability$/i;
+
+/**
+ * The product to show for a CVE. A CVE record's first affected product can be any of dozens (an IIS bug filed under
+ * "Visual Studio 2017"), so prefer, in order: the component a "<product> <impact> Vulnerability" title names, CISA
+ * KEV's product, then the record's. A leading vendor name is dropped, since the card shows the vendor already.
+ */
+export function productLabel(vendor: string, product: string, title?: string | null, kevProduct?: string | null): string {
+  const named = title ? IMPACT_TITLE.exec(title.trim())?.[1] : undefined;
+  let p = (named ?? kevProduct ?? product ?? '').trim();
+  const v = vendor.trim();
+  if (v && p.toLowerCase().startsWith(`${v.toLowerCase()} `)) p = p.slice(v.length + 1).trim();
+  return p || product;
+}
+
+/** A label function for heatingUp from the titles and KEV entries a page already has; either may be missing. */
+export function heatLabeler(rows: readonly Pick<Row, 'id' | 't'>[] | null | undefined, kev: readonly Pick<KevEntry, 'id' | 'product'>[] | null | undefined): NonNullable<HeatOptions['label']> {
+  const titles = new Map((rows ?? []).map((r) => [r.id, r.t]));
+  const kevProduct = new Map((kev ?? []).map((e) => [e.id, e.product]));
+  return (cve, vendor, product) => productLabel(vendor, product, titles.get(cve), kevProduct.get(cve));
+}
+
+export interface HeatOptions {
+  /** One card per vendor (the default); false lists every CVE on its own. */
+  fold?: boolean;
+  /** The product to show for a CVE; defaults to the event's. */
+  label?: (cve: string, vendor: string, product: string) => string;
+}
 
 const DAY_MS = 86_400_000;
 const ORDER = (Object.keys(HEAT_POINTS) as EventType[]).sort((a, b) => HEAT_POINTS[b] - HEAT_POINTS[a]);
@@ -69,7 +102,8 @@ const ORDER = (Object.keys(HEAT_POINTS) as EventType[]).sort((a, b) => HEAT_POIN
  * Exploited or Likely next now. Ties go to the newest evidence, then the CVE ID. Events from the future (clock skew)
  * count as new; a CVE with nothing but zero-point events is left out.
  */
-export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | null | undefined, max = HEAT_MAX): HeatCard[] {
+export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | null | undefined, max = HEAT_MAX, opts: HeatOptions = {}): HeatCard[] {
+  const { fold = true, label } = opts;
   if (!file) return [];
   const now = Date.parse(file.generated_at);
   if (!Number.isFinite(now)) return [];
@@ -94,7 +128,7 @@ export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | nul
     cards.push({
       cve,
       vendor: newest.vendor,
-      product: newest.product,
+      product: label ? label(cve, newest.vendor, newest.product) : newest.product,
       tier: newest.tier_after,
       score: newest.score,
       heat,
@@ -109,12 +143,12 @@ export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | nul
   const out: HeatCard[] = [];
   for (const c of cards) {
     const key = vendorKey(c);
-    const first = lead.get(key);
+    const first = fold && c.tier !== 'exploited' ? lead.get(key) : undefined;
     if (first) {
       first.more.push(c.cve);
       first.timeline.push(...c.timeline);
     } else {
-      lead.set(key, c);
+      if (!lead.has(key)) lead.set(key, c);
       out.push(c);
     }
   }

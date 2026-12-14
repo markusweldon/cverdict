@@ -58,6 +58,7 @@ const Woke = lazyPage(() => import('./pages/Woke'));
 const Receipts = lazyPage(() => import('./pages/Receipts'));
 const Batches = lazyPage(() => import('./pages/Batches'));
 const Explore = lazyPage(() => import('./pages/Explore'));
+const Week = lazyPage(() => import('./pages/Week'));
 const Check = lazyPage(() => import('./pages/Check'));
 const Surge = lazyPage(() => import('./pages/Surge'));
 const Method = lazyPage(() => import('./pages/Method'));
@@ -66,7 +67,7 @@ const Mcp = lazyPage(() => import('./pages/Mcp'));
 const NotFound = lazyPage(() => import('./pages/NotFound'));
 // Check is not warmed: its chunk (parsers and version orderings) would add a request to every
 // visit, and only people who open the page need it.
-const LAZY = [Cve, Kev, Woke, Receipts, Batches, Explore, Surge, Method, Feeds, Mcp, NotFound];
+const LAZY = [Cve, Kev, Woke, Week, Receipts, Batches, Explore, Surge, Method, Feeds, Mcp, NotFound];
 
 function RouteView({ route }: { route: Route }) {
   switch (route.name) {
@@ -78,6 +79,8 @@ function RouteView({ route }: { route: Route }) {
       return <Kev />;
     case 'woke':
       return <Woke />;
+    case 'week':
+      return <Week />;
     case 'receipts':
       return <Receipts />;
     case 'batches':
