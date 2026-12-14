@@ -37,6 +37,15 @@ export const HEAT_LABEL: Readonly<Record<EventType, string>> = {
   fast_lane: 'Fast lane',
 };
 
+/** A CVE folded into another CVE's card. */
+export interface FoldedCve {
+  cve: string;
+  product: string;
+  tier: Tier;
+  score: number;
+  latest: string;
+}
+
 export interface HeatCard {
   cve: string;
   vendor: string;
@@ -49,8 +58,10 @@ export interface HeatCard {
   what: EventType[];
   /** Newest event time (ISO). */
   latest: string;
-  /** Other heated CVEs of the same vendor, hottest first (shown as "+N more"). */
+  /** Other heated CVEs of the same vendor, hottest first. Always Likely next: Exploited CVEs never fold. */
   more: string[];
+  /** The same CVEs as `more`, with what the card's footer lists for each. */
+  folded: FoldedCve[];
   /**
    * The evidence behind the heat, for the card's 7-day strip: each event with points, by day
    * (0 is HEAT_DAYS - 1 days ago, HEAT_DAYS - 1 is the last 24 hours), the card's other CVEs included.
@@ -140,6 +151,7 @@ export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | nul
       what: ORDER.filter((t) => types.has(t) && HEAT_POINTS[t] > 0),
       latest: newest.at,
       more: [],
+      folded: [],
       timeline,
     });
   }
@@ -152,6 +164,7 @@ export function heatingUp(file: Pick<EventsFile, 'generated_at' | 'items'> | nul
     const first = fold && c.tier !== 'exploited' ? lead.get(key) : undefined;
     if (first) {
       first.more.push(c.cve);
+      first.folded.push({ cve: c.cve, product: c.product, tier: c.tier, score: c.score, latest: c.latest });
       first.timeline.push(...c.timeline);
     } else {
       if (!lead.has(key)) lead.set(key, c);

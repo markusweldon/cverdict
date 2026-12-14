@@ -325,14 +325,158 @@
 }
 
 .heat__id {
-  /* The nickname tag wraps under the ID on a narrow card instead of being cut off. */
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  min-width: 0;
+  overflow: hidden;
   color: var(--muted);
   font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A named CVE leads with its name ("NemesIIS"); the vendor and product drop to a second line. */
+.heat__link--named .heat__rank {
+  grid-row: span 3;
+}
+
+.heat__name {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heat__link--named .heat__who {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* The folded CVEs: a footer line to tap, pinned to the card's bottom, that opens the list on the card. */
+.heat__card:has(> .heat__more) {
+  grid-template-rows: repeat(5, auto) 1fr;
+}
+
+.heat__more {
+  align-self: end;
+  margin: 2px -12px -12px -13px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.heat__moresum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 9px 13px;
+  color: var(--text);
+  font-size: 12.5px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.heat__moresum::-webkit-details-marker {
+  display: none;
+}
+
+.heat__moresum:hover {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.heat__moresum:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.heat__morelabel {
+  min-width: 0;
+}
+
+.heat__morelabel > b {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.heat__moreincl {
+  color: var(--muted);
+}
+
+.heat__moreincl b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.heat__chev {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.18s var(--ease);
+}
+
+.heat__more[open] .heat__chev {
+  transform: rotate(180deg);
+}
+
+.heat__morewhy {
+  margin: 0;
+  padding: 0 12px 6px 13px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.heat__morelist {
+  display: grid;
+  margin: 0;
+  padding: 0 4px 6px;
+  list-style: none;
+}
+
+.heat__moreitem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1px 8px;
+  padding: 5px 8px 5px 9px;
+  border-radius: var(--r-xs);
+  color: inherit;
+  text-decoration: none;
+}
+
+.heat__moreitem:hover {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.heat__moreitem:hover .heat__moreid {
+  text-decoration: underline;
+}
+
+.heat__moreid {
+  font-size: 12px;
+}
+
+.heat__morescore {
+  color: var(--ink-likely);
+  font-size: 12px;
+}
+
+.heat__moreprod {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heat__chev {
+    transition: none;
+  }
 }
 
 .heat__meta {

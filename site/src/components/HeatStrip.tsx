@@ -5,14 +5,17 @@
  * against the hottest card. Once on screen the cards rise, the ticks light up day by day and the
  * meters fill; reduced motion shows it all at once.
  */
-import type { EventType } from '../../../shared/contract';
+import type { EventType, NameEntry } from '../../../shared/contract';
+import { data } from '../data';
 import { fmtAge, fmtInt, vendorProduct } from '../format';
 import { HEAT_DAYS, HEAT_LABEL, type HeatCard } from '../heat';
-import { useNow, useReveal } from '../hooks';
+import { useData, useNow, useReveal } from '../hooks';
 import { cveHref, href } from '../router';
-import { Aka, AkaFolded } from './Aka';
+import { nameSites } from './Aka';
 import { TierPill } from './Tier';
-import { IconArrowRight, IconFlame } from './icons';
+import { IconArrowRight, IconChevronDown, IconFlame } from './icons';
+
+const NO_NAMES: ReadonlyMap<string, NameEntry> = new Map();
 
 /** Exploitation reports glow red, working exploit code orange, a tier change grey. */
 const KIND: Readonly<Record<EventType, 'hot' | 'code' | 'tier'>> = {
@@ -47,8 +50,58 @@ function Strip({ timeline }: { timeline: HeatCard['timeline'] }) {
   );
 }
 
+/**
+ * The CVEs folded into a card, spelled out: a footer to tap ("+7 Likely next from Microsoft, incl. IIS2Bleed") that
+ * opens the list on the card, each CVE linked with its score, nickname and product. Tapping works on phones, where a
+ * hover tooltip never shows.
+ */
+function Folded({ card, names }: { card: HeatCard; names: ReadonlyMap<string, NameEntry> }) {
+  const n = card.folded.length;
+  if (n === 0) return null;
+  const from = card.vendor || card.product;
+  const named = [...new Set(card.folded.map((f) => names.get(f.cve)?.name).filter((x): x is string => !!x))];
+  return (
+    <details class="heat__more">
+      <summary class="heat__moresum">
+        <span class="heat__morelabel">
+          <b>+{n}</b> Likely next{from ? ` from ${from}` : ''}
+          {named.length > 0 && (
+            <span class="heat__moreincl">
+              , incl. <b>{named[0]}</b>
+              {named.length > 1 && ` +${named.length - 1}`}
+            </span>
+          )}
+        </span>
+        <IconChevronDown size={14} class="heat__chev" />
+      </summary>
+      <p class="heat__morewhy">Same vendor, not exploited yet. Folded into this card so one vendor does not fill the strip.</p>
+      <ul class="heat__morelist">
+        {card.folded.map((f) => {
+          const nick = names.get(f.cve);
+          return (
+            <li key={f.cve}>
+              <a class="heat__moreitem" href={cveHref(f.cve)}>
+                <span class="heat__moreid mono">{f.cve}</span>
+                <span class="heat__morescore mono" title="Score">
+                  {f.score}
+                </span>
+                <span class="heat__moreprod">
+                  {nick && <span class="aka aka--sm">{nick.name}</span>}
+                  {f.product || 'Unknown product'}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
 export function HeatStrip({ cards, total }: { cards: readonly HeatCard[]; total: number }) {
   const now = useNow(60_000);
+  const nameData = useData(data.names);
+  const names = nameData.status === 'ready' ? nameData.data : NO_NAMES;
   const ref = useReveal<HTMLElement>([cards.length >= 2]);
   if (cards.length < 2) return null;
   const top = Math.max(...cards.map((c) => c.heat), 1);
@@ -83,42 +136,46 @@ export function HeatStrip({ cards, total }: { cards: readonly HeatCard[]; total:
         </span>
       </header>
       <ol class="heat__list">
-        {cards.map((c, i) => (
-          <li key={c.cve} class={`heat__card heat__card--${c.tier}`} style={{ '--i': i, '--heat': `${Math.max(6, (c.heat / top) * 100)}%` }}>
-            <a class="heat__link" href={cveHref(c.cve)}>
-              <span class="heat__rank mono" aria-hidden="true">
-                {i + 1}
+        {cards.map((c, i) => {
+          const nick = names.get(c.cve);
+          return (
+            <li key={c.cve} class={`heat__card heat__card--${c.tier}`} style={{ '--i': i, '--heat': `${Math.max(6, (c.heat / top) * 100)}%` }}>
+              <a class={`heat__link${nick ? ' heat__link--named' : ''}`} href={cveHref(c.cve)}>
+                <span class="heat__rank mono" aria-hidden="true">
+                  {i + 1}
+                </span>
+                {nick && (
+                  <span class="heat__name" data-tip={`Nickname used by ${nameSites(nick)}. Names never change a score.`}>
+                    {nick.name}
+                  </span>
+                )}
+                <span class="heat__who">{vendorProduct(c.vendor, c.product) || c.cve}</span>
+                <span class="heat__id mono">{c.cve}</span>
+              </a>
+              <span class="heat__meta">
+                <TierPill tier={c.tier} size="sm" />
+                <span class="heat__score">
+                  <span class="muted">score</span> <span class="mono">{c.score}</span>
+                </span>
+                <time class="heat__at muted" dateTime={c.latest}>
+                  {fmtAge(c.latest, now)}
+                </time>
               </span>
-              <span class="heat__who">{vendorProduct(c.vendor, c.product) || c.cve}</span>
-              <span class="heat__id mono">
-                {c.cve}
-                {c.more.length > 0 && <span class="muted" title={c.more.join(', ')}> +{c.more.length} more</span>}
-                <Aka cve={c.cve} class="heat__aka" />
-                <AkaFolded cves={c.more} class="heat__aka" />
+              <Strip timeline={c.timeline} />
+              <span class="heat__meter" aria-hidden="true">
+                <span class="heat__fill" />
               </span>
-            </a>
-            <span class="heat__meta">
-              <TierPill tier={c.tier} size="sm" />
-              <span class="heat__score">
-                <span class="muted">score</span> <span class="mono">{c.score}</span>
-              </span>
-              <time class="heat__at muted" dateTime={c.latest}>
-                {fmtAge(c.latest, now)}
-              </time>
-            </span>
-            <Strip timeline={c.timeline} />
-            <span class="heat__meter" aria-hidden="true">
-              <span class="heat__fill" />
-            </span>
-            <ul class="heat__what" aria-label="New this week">
-              {c.what.map((t) => (
-                <li key={t} class={`heat__tag heat__tag--${t}`}>
-                  {HEAT_LABEL[t]}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
+              <ul class="heat__what" aria-label="New this week">
+                {c.what.map((t) => (
+                  <li key={t} class={`heat__tag heat__tag--${t}`}>
+                    {HEAT_LABEL[t]}
+                  </li>
+                ))}
+              </ul>
+              <Folded card={c} names={names} />
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

@@ -68,6 +68,15 @@ describe('heatingUp', () => {
     ]);
   });
 
+  it('keeps what the card footer lists for each folded CVE: its own product, tier and score', () => {
+    const a = { ...ev('CVE-A1', 'kev_added', 1), vendor: 'Danfoss', product: 'AK-SM800A' };
+    const b = { ...ev('CVE-A2', 'nuclei_template', 2, 'likely'), vendor: 'Danfoss', product: 'AK-SM 8xxA Series' };
+    const [card] = heatingUp(file([a, b]), HEAT_MAX, { label: (cve, _v, product) => `${product} (${cve})` });
+    expect(card.folded).toEqual([{ cve: 'CVE-A2', product: 'AK-SM 8xxA Series (CVE-A2)', tier: 'likely', score: b.score, latest: b.at }]);
+    expect(card.folded.map((f) => f.cve)).toEqual(card.more);
+    expect(heatingUp(file([a, b]), HEAT_MAX, { fold: false }).every((c) => c.folded.length === 0)).toBe(true);
+  });
+
   it('lays the evidence out by day for the strip, merged vendor CVEs included, the fast lane left out', () => {
     const items = [ev('CVE-A', 'kev_added', 2), ev('CVE-A', 'nuclei_template', 3 * 24 + 1), ev('CVE-A', 'fast_lane', 4), ev('CVE-B', 'metasploit_module', 6 * 24 + 2, 'likely')];
     items[3].vendor = items[0].vendor;
