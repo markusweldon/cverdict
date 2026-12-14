@@ -22,7 +22,8 @@ export const HEAT_POINTS: Readonly<Record<EventType, number>> = {
 /** Evidence loses half its weight every this many days, so this week's news outranks last week's. */
 export const HEAT_HALF_LIFE_DAYS = 3;
 export const HEAT_DAYS = 7;
-export const HEAT_MAX = 4;
+/** Two rows of four on desktop; tablets and phones swipe through them. */
+export const HEAT_MAX = 8;
 
 /** What happened, as the cards say it, most important first. */
 export const HEAT_LABEL: Readonly<Record<EventType, string>> = {

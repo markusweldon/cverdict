@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { EventItem, EventType, Tier } from '../../shared/contract';
-import { HEAT_DAYS, heatingUp } from './heat';
+import { HEAT_DAYS, HEAT_MAX, heatingUp } from './heat';
 
 const NOW = '2026-11-26T18:00:00Z';
 const hoursAgo = (h: number) => new Date(Date.parse(NOW) - h * 3_600_000).toISOString();
@@ -51,8 +51,9 @@ describe('heatingUp', () => {
 
   it('looks back HEAT_DAYS days, caps the list, and breaks ties by the newest then the ID', () => {
     const old = ev('CVE-OLD', 'kev_added', HEAT_DAYS * 24 + 1);
-    const same = [ev('CVE-2', 'kev_added', 4), ev('CVE-1', 'kev_added', 4), ev('CVE-3', 'kev_added', 4), ev('CVE-4', 'kev_added', 4), ev('CVE-5', 'kev_added', 4)];
-    expect(heatingUp(file([old, ...same])).map((c) => c.cve)).toEqual(['CVE-1', 'CVE-2', 'CVE-3', 'CVE-4']);
+    const ids = Array.from({ length: HEAT_MAX + 1 }, (_, i) => `CVE-${i + 1}`);
+    const same = [...ids].reverse().map((id) => ev(id, 'kev_added', 4));
+    expect(heatingUp(file([old, ...same])).map((c) => c.cve)).toEqual(ids.slice(0, HEAT_MAX));
     expect(heatingUp(file([old]))).toEqual([]);
   });
 

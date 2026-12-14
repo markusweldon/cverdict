@@ -49,7 +49,7 @@
   margin-top: 0;
 }
 
-/* Heating up: four cards in a row, two on tablets, one per row on phones. */
+/* Heating up: two rows of four on desktop; below that, one row to swipe through. */
 .heat__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -370,24 +370,34 @@
   color: var(--ink-likely);
 }
 
+/* Tablets and phones: one row that scrolls sideways, so every card is there and the strip stays one card tall.
+   The next card peeks in at the edge to say there is more. */
 @media (max-width: 1180px) {
   .heat__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 20px) / 2.4);
+    padding-bottom: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .heat__card {
+    scroll-snap-align: start;
   }
 }
 
-/* Phones: the top two, so the feed stays near the top. */
 @media (max-width: 639px) {
   .heat__key {
     display: none;
   }
 
   .heat__list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .heat__card:nth-child(n + 3) {
-    display: none;
+    grid-auto-columns: 84%;
   }
 }
 

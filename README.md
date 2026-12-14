@@ -305,7 +305,7 @@ What the card leaves out:
   deadline counting down to the receipts lit square by square. Paste a GitHub repo into the Check card and
   the Check page runs it (the name rides in the URL fragment, which browsers never send to a server). On
   phones each group is a row of cards to swipe.
-- **Today** also has **Heating up**: the four vendors with the most new exploitation evidence in the last
+- **Today** also has **Heating up**: the eight vendors with the most new exploitation evidence in the last
   7 days (KEV and catalog listings and vendor reports first, then Metasploit, Exploit-DB and Nuclei), from
   `events.json`. Newer evidence counts more; the fast lane counts for nothing, as it is not evidence of attacks.
 - **Trends** (headed The Surge) reads as six numbered sections: the flood since 1999, **volume is not risk** (CISA KEV
