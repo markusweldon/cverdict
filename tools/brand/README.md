@@ -1,14 +1,15 @@
 # CVErdict brand images
 
-The README's logo, diagrams, screenshots, demo GIF and the repository's social preview are made by
+The README's logo, diagrams, screenshots, demo GIF, the repository's social preview and the site's share image are made by
 the scripts in this folder, from the site's own tokens, fonts and icons and from real data. Do not
 hand-edit the files in `docs/assets/`; change a script and run it again.
 
 | Command | Writes | Needs |
 | --- | --- | --- |
-| `npm run brand` | `docs/assets/*-dark.svg`, `social-preview.svg` | nothing beyond `npm ci`; reads the live data branch, and OWASP NodeGoat's lockfile at a pinned commit for `check-terminal-*` |
+| `npm run brand` | `docs/assets/*-dark.svg`, `social-preview.svg` (1280x640) and `og-site.svg` (1200x630, the site's share image) | nothing beyond `npm ci`; reads the live data branch, and OWASP NodeGoat's lockfile at a pinned commit for `check-terminal-*` |
 | `npm run brand -- --data <dir>` | the same, from a local data tree (`site/public/data`, a pipeline `--out`) | |
-| `node tools/brand/render.mjs` | `docs/assets/social-preview.png` (1280x640) | Playwright with Chromium |
+| `node tools/brand/render.mjs` | `docs/assets/social-preview.png` (1280x640), to upload in the repository's settings | Playwright with Chromium |
+| `node tools/og/render.mjs` | `site/public/og/site.png` from `og-site.svg` (256 colours, under 120 KB), the tier images and `shared/share-images.ts` | `npm --prefix tools/og ci`, Playwright |
 | `node tools/brand/render.mjs --preview <dir>` | also every SVG as a 2x PNG on GitHub's light and dark page colours, to check by eye | Playwright |
 | `node tools/brand/screens.mjs --url <site>` | `docs/assets/screens/*.webp`, `docs/assets/demo-dark.gif` and `docs/assets/check-repo-dark.gif` from a running production build | Playwright, ffmpeg, git |
 | `node tools/brand/metrics.mjs` | `tools/brand/metrics.json`, the font widths `build.ts` lays text out with; only when the fonts change | Playwright |
@@ -37,7 +38,7 @@ used.
 - **Phones too.** The hero (`signal-*`) and the scoring card also come in a 540-wide
   `*-narrow-*` version that `<picture>` shows below 600 px, so their text stays readable on
   GitHub's mobile layout. The other diagrams scale down; their alt text carries every number.
-- **The site's waterfall.** The waterfall in `signal-*` and the social preview is drawn the way
+- **The site's waterfall.** The waterfall in `signal-*` and the share images is drawn the way
   `site/src/components/Waterfall.tsx` draws it: 2-hour slots, ticks by the square root of the
   count, lit ticks on top, and the ring for CVEs newly exploited in the last 72 hours.
 - **One screenshot shape.** Every still is cropped to 1216 by 684 CSS px (16:9, 2x) below the

@@ -27,7 +27,7 @@ shared/            contract.ts  model.ts  edge.ts  shard.ts  brand.ts  cna.ts   
                    versions.ts  packages.ts  mcp.ts             (version ranges and package keys; MCP copy)
                    atom.ts  slug.ts                             (Atom rendering and feed slugs; .js imports)
 api/               share.ts  feed.ts  _http.ts   (Vercel Functions: link previews, vendor feeds; tests in api/_test/)
-tools/og/          render.mjs (renders site/public/og/*.png by hand; own package.json and lockfile)
+tools/og/          render.mjs (renders site/public/og/*.png by hand, site.png from docs/assets/og-site.svg; own package.json and lockfile)
 pipeline/
   src/
     cli.ts                 entry: parses flags, runs the pipeline, prints a summary

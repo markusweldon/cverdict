@@ -109,17 +109,21 @@ of the run it was built from.
 `vercel.json` and redeploying: every link falls back to the site card. A fork needs no change for
 it: the function reads the data branch from `BRAND.repo` in `shared/brand.ts`.
 
-**Change the images** by editing `tools/og/render.mjs` (the words) or `site/src/styles/tokens.css`
-(the colours), then:
+**Change the images** by editing `tools/og/render.mjs` (the tier images' words),
+`tools/brand/build.ts` (the site image, `socialPreview`) or `site/src/styles/tokens.css` (the
+colours), then:
 
 ```sh
+npm run brand                # writes docs/assets/og-site.svg from the live data, among others
 npm --prefix tools/og ci
 node tools/og/render.mjs     # writes site/public/og/*.png and shared/share-images.ts
 ```
 
 and look at the PNGs before committing them. The renderer has its own lockfile; the root
-`npm ci` (CI, the hourly job, Vercel) never installs it. The images carry no CVE data, so they
-only change when the wording or the colours do. The `?v=` in their URLs is the start of each
+`npm ci` (CI, the hourly job, Vercel) never installs it. The tier images carry no CVE data, so they
+only change when the wording or the colours do. The site image is a dated snapshot: a newly
+exploited CVE's receipt over the last 30 days' waterfall, naming its run; it changes when it is
+drawn again. It needs Playwright's Chromium. The `?v=` in their URLs is the start of each
 file's SHA-256, so chat apps that cache by URL fetch a changed image; a test checks it.
 
 Every file directly in `api/` becomes a Vercel Function, so the functions' tests live in
