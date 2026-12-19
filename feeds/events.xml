@@ -1,0 +1,2147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>https://cverdict-psi.vercel.app/feeds/events.xml</id>
+<title type="text">CVErdict · verdict events</title>
+<subtitle type="text">Why verdicts moved in the last 7 days: CISA KEV and catalog listings, vendor reports, moves into Likely next or Exploited, the fast lane, and new exploit modules and templates. Up to 200, newest first.</subtitle>
+<link rel="self" type="application/atom+xml" href="https://cverdict.dev/feeds/events.xml"/>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/"/>
+<updated>2026-12-19T08:47:57Z</updated>
+<author><name>CVErdict</name><uri>https://github.com/markusweldon/cverdict</uri></author>
+<generator uri="https://github.com/markusweldon/cverdict">cverdict-pipeline</generator>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-120523:likely</id>
+<title type="text">CVE-2026-120523 · UserPro - Community and User Profile WordPress Plugin · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-120523"/>
+<updated>2026-12-19T08:47:57Z</updated>
+<published>2026-12-19T08:47:57Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 62/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-122186:likely</id>
+<title type="text">CVE-2026-122186 · Microsoft Dataverse · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-122186"/>
+<updated>2026-12-19T05:47:32Z</updated>
+<published>2026-12-19T05:47:32Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-118323:likely</id>
+<title type="text">CVE-2026-118323 · ZKTeco BioTime Pro · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-118323"/>
+<updated>2026-12-18T22:47:38Z</updated>
+<published>2026-12-18T22:47:38Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 4.0% · 91st pct. Tier: Watch → Likely next · score 58/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-146857</id>
+<title type="text">CVE-2026-146857 · Mitel MiCollab · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146857"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146857"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Dec 21. Known ransomware use: Unknown. Tier: Exploited · score 98/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-146859</id>
+<title type="text">CVE-2026-146859 · Mitel MiCollab · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146859"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146859"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Dec 21. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-146868</id>
+<title type="text">CVE-2026-146868 · Mitel MiCollab · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146868"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146868"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Dec 21. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-146879</id>
+<title type="text">CVE-2026-146879 · Mitel MiCollab · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146879"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146879"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Dec 21. Known ransomware use: Unknown. Tier: Exploited · score 90/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-146888</id>
+<title type="text">CVE-2026-146888 · Mitel MiCollab · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146888"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146888"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Dec 21. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-152070</id>
+<title type="text">CVE-2026-152070 · Acronis Backup plugin for cPanel &amp; WHM · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-152070"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152070"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Jan 1, 2027. Known ransomware use: Unknown. Tier: Watch → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-152079</id>
+<title type="text">CVE-2026-152079 · Acronis Backup plugin for cPanel &amp; WHM · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-152079"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Jan 1, 2027. Known ransomware use: Unknown. Tier: Watch → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-155111</id>
+<title type="text">CVE-2026-155111 · Mitel MiCollab · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155111"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155111"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Dec 21. Known ransomware use: Unknown. Tier: Exploited · score 98/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-155112</id>
+<title type="text">CVE-2026-155112 · Mitel MiCollab · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155112"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155112"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Dec 21. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-155117</id>
+<title type="text">CVE-2026-155117 · Mitel MiCollab · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155117"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155117"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 18, due Dec 21. Known ransomware use: Unknown. Tier: Exploited · score 98/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-113929:likely</id>
+<title type="text">CVE-2026-113929 · Apple macOS · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-113929"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 51/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-155178:likely</id>
+<title type="text">CVE-2026-155178 · DrayTek Vigor2960 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155178"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact. Tier: Watch → Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-155182:likely</id>
+<title type="text">CVE-2026-155182 · DrayTek Vigor2960 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155182"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact. Tier: Watch → Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-155217:likely</id>
+<title type="text">CVE-2026-155217 · Tenda HG9 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155217"/>
+<updated>2026-12-18T20:47:41Z</updated>
+<published>2026-12-18T20:47:41Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-136456:likely</id>
+<title type="text">CVE-2026-136456 · Apache Software Foundation Apache Pinot · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136456"/>
+<updated>2026-12-18T19:47:41Z</updated>
+<published>2026-12-18T19:47:41Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Quiet to Likely next. New evidence: Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact. Tier: Quiet → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-144415:likely</id>
+<title type="text">CVE-2026-144415 · Apache Software Foundation Apache Pinot · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-144415"/>
+<updated>2026-12-18T19:47:41Z</updated>
+<published>2026-12-18T19:47:41Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Quiet to Likely next. New evidence: Critical 9.1 · network (v3.1); CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact. Tier: Quiet → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-147536:likely</id>
+<title type="text">CVE-2026-147536 · Crebri Technologies ERP · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-147536"/>
+<updated>2026-12-18T18:06:07Z</updated>
+<published>2026-12-18T18:06:07Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-153349:likely</id>
+<title type="text">CVE-2026-153349 · Tenda AC6 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-153349"/>
+<updated>2026-12-18T18:06:07Z</updated>
+<published>2026-12-18T18:06:07Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-153405:likely</id>
+<title type="text">CVE-2026-153405 · Tenda AC18 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-153405"/>
+<updated>2026-12-18T18:06:07Z</updated>
+<published>2026-12-18T18:06:07Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-154140:likely</id>
+<title type="text">CVE-2026-154140 · Tenda AC18 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-154140"/>
+<updated>2026-12-18T18:06:07Z</updated>
+<published>2026-12-18T18:06:07Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-145441:likely</id>
+<title type="text">CVE-2026-145441 · Apple HomeView Software · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145441"/>
+<updated>2026-12-18T17:47:36Z</updated>
+<published>2026-12-18T17:47:36Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-146857</id>
+<title type="text">CVE-2026-146857 · Mitel MiCollab · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146857"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-146857"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 18. Mitre says exploited in the wild · Dec 18. Tier: Exploited · score 98/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-146859</id>
+<title type="text">CVE-2026-146859 · Mitel MiCollab · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146859"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-146859"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 18. Mitre says exploited in the wild · Dec 18. Tier: Exploited · score 98/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-146868</id>
+<title type="text">CVE-2026-146868 · Mitel MiCollab · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146868"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-146868"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 18. Mitre says exploited in the wild · Dec 18. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-146879</id>
+<title type="text">CVE-2026-146879 · Mitel MiCollab · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146879"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-146879"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 18. Mitre says exploited in the wild · Dec 18. Tier: Exploited · score 90/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-146888</id>
+<title type="text">CVE-2026-146888 · Mitel MiCollab · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146888"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-146888"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 18. Mitre says exploited in the wild · Dec 18. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-155111</id>
+<title type="text">CVE-2026-155111 · Mitel MiCollab · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155111"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-155111"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 18. Mitre says exploited in the wild · Dec 18. Tier: Exploited · score 98/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-155112</id>
+<title type="text">CVE-2026-155112 · Mitel MiCollab · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155112"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-155112"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 18. Mitre says exploited in the wild · Dec 18. Tier: Exploited · score 98/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-155117</id>
+<title type="text">CVE-2026-155117 · Mitel MiCollab · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155117"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-155117"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 18. Mitre says exploited in the wild · Dec 18. Tier: Exploited · score 98/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-146888</id>
+<title type="text">CVE-2026-146888 · Mitel MiCollab · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-146888"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="fast_lane"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 18. Fast lane: network, CVSS 9.0, no SSVC yet, product in KEV. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-155114</id>
+<title type="text">CVE-2026-155114 · Mitel MiCollab · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155114"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 18. Fast lane: network, CVSS 9.1, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-155119</id>
+<title type="text">CVE-2026-155119 · Mitel MiCollab · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155119"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 18. Fast lane: network, CVSS 9.8, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-155120</id>
+<title type="text">CVE-2026-155120 · Mitel MiCollab · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155120"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 18. Fast lane: network, CVSS 10.0, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-155121</id>
+<title type="text">CVE-2026-155121 · Mitel MiCollab · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155121"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 18. Fast lane: network, CVSS 10.0, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-152160:likely</id>
+<title type="text">CVE-2026-152160 · Netis NC63 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-152160"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-152164:likely</id>
+<title type="text">CVE-2026-152164 · D-Link AQUILA PRO AI M60 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-152164"/>
+<updated>2026-12-18T15:47:58Z</updated>
+<published>2026-12-18T15:47:58Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-136824</id>
+<title type="text">CVE-2026-136824 · Apache Software Foundation Apache Tomcat · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136824"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-18T14:47:43Z</updated>
+<published>2026-12-18T14:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-155183:likely</id>
+<title type="text">CVE-2026-155183 · DrayTek Vigor2960 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155183"/>
+<updated>2026-12-18T13:47:47Z</updated>
+<published>2026-12-18T13:47:47Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact. Tier: Watch → Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-155218:likely</id>
+<title type="text">CVE-2026-155218 · Tenda HG9 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155218"/>
+<updated>2026-12-18T13:47:47Z</updated>
+<published>2026-12-18T13:47:47Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 18; CISA SSVC: total technical impact. Tier: Watch → Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2021-24908</id>
+<title type="text">CVE-2021-24908 · Check &amp; Log Email · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2021-24908"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-24908.yaml"/>
+<updated>2026-12-18T09:47:40Z</updated>
+<published>2026-12-18T09:47:40Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published Nov 29, 2021. First Nuclei template. Tier: Likely next · score 45/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2022-1547</id>
+<title type="text">CVE-2022-1547 · Check &amp; Log Email · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-1547"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-1547.yaml"/>
+<updated>2026-12-18T09:47:40Z</updated>
+<published>2026-12-18T09:47:40Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published May 23, 2022. First Nuclei template. Tier: Likely next · score 45/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-116165</id>
+<title type="text">CVE-2026-116165 · parse-community parse-server · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-116165"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-116165.yaml"/>
+<updated>2026-12-18T09:47:40Z</updated>
+<published>2026-12-18T09:47:40Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published Oct 25. First Nuclei template. Tier: Likely next · score 32/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-118421</id>
+<title type="text">CVE-2026-118421 · WP Directory Kit · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-118421"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-118421.yaml"/>
+<updated>2026-12-18T09:47:40Z</updated>
+<published>2026-12-18T09:47:40Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published Nov 12. First Nuclei template. Tier: Likely next · score 24/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-77790</id>
+<title type="text">CVE-2026-77790 · RegistrationMagic · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-77790"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-77790.yaml"/>
+<updated>2026-12-18T09:47:40Z</updated>
+<published>2026-12-18T09:47:40Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published Aug 26. First Nuclei template. Tier: Likely next · score 24/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-125148:likely</id>
+<title type="text">CVE-2026-125148 · Microsoft Purview · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-125148"/>
+<updated>2026-12-18T08:47:44Z</updated>
+<published>2026-12-18T08:47:44Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-135702:likely</id>
+<title type="text">CVE-2026-135702 · ueberauth_apple · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-135702"/>
+<updated>2026-12-18T08:47:44Z</updated>
+<published>2026-12-18T08:47:44Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-143945:likely</id>
+<title type="text">CVE-2026-143945 · nodejs node · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-143945"/>
+<updated>2026-12-18T08:47:44Z</updated>
+<published>2026-12-18T08:47:44Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-112363</id>
+<title type="text">CVE-2026-112363 · unclecode crawl4ai · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-112363"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-112363.yaml"/>
+<updated>2026-12-18T05:17:47Z</updated>
+<published>2026-12-18T05:17:47Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published Oct 19. First Nuclei template. Tier: Likely next · score 26/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-151973:likely</id>
+<title type="text">CVE-2026-151973 · net-snmp · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151973"/>
+<updated>2026-12-18T02:48:00Z</updated>
+<published>2026-12-18T02:48:00Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-155183</id>
+<title type="text">CVE-2026-155183 · DrayTek Vigor2960 · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155183"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-18T01:47:39Z</updated>
+<published>2026-12-18T01:47:39Z</published>
+<category term="fast_lane"/>
+<category term="watch"/>
+<summary type="text">New CVE, published Dec 18. Fast lane: network, CVSS 9.4, no SSVC yet, on an edge device. Tier: Watch · score 48/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-155181</id>
+<title type="text">CVE-2026-155181 · DrayTek Vigor2960 · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155181"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-18T00:47:40Z</updated>
+<published>2026-12-18T00:47:40Z</published>
+<category term="fast_lane"/>
+<category term="watch"/>
+<summary type="text">New CVE, published Dec 18. Fast lane: network, CVSS 9.4, no SSVC yet, on an edge device. Tier: Watch · score 48/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-155182</id>
+<title type="text">CVE-2026-155182 · DrayTek Vigor2960 · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155182"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-18T00:47:40Z</updated>
+<published>2026-12-18T00:47:40Z</published>
+<category term="fast_lane"/>
+<category term="watch"/>
+<summary type="text">New CVE, published Dec 18. Fast lane: network, CVSS 9.4, no SSVC yet, on an edge device. Tier: Watch · score 48/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-155178</id>
+<title type="text">CVE-2026-155178 · DrayTek Vigor2960 · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155178"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T23:37:46Z</updated>
+<published>2026-12-17T23:37:46Z</published>
+<category term="fast_lane"/>
+<category term="watch"/>
+<summary type="text">New CVE, published Dec 17. Fast lane: network, CVSS 9.4, no SSVC yet, on an edge device. Tier: Watch · score 48/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-118743:likely</id>
+<title type="text">CVE-2026-118743 · Microsoft Copilot · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-118743"/>
+<updated>2026-12-17T23:37:46Z</updated>
+<published>2026-12-17T23:37:46Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 1.5% · 74th pct. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-133300:likely</id>
+<title type="text">CVE-2026-133300 · Microsoft Azure Center for SAP Solutions · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133300"/>
+<updated>2026-12-17T23:37:46Z</updated>
+<published>2026-12-17T23:37:46Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 4.5% · 91st pct. Tier: Watch → Likely next · score 58/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-154293</id>
+<title type="text">CVE-2026-154293 · XStream · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-154293"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T22:47:33Z</updated>
+<published>2026-12-17T22:47:33Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 17. Fast lane: network, CVSS 9.2, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-149771:likely</id>
+<title type="text">CVE-2026-149771 · The OpenNMS Group Meridian · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-149771"/>
+<updated>2026-12-17T22:47:33Z</updated>
+<published>2026-12-17T22:47:33Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132474</id>
+<title type="text">CVE-2026-132474 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132474"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T21:47:35Z</updated>
+<published>2026-12-17T21:47:35Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132477</id>
+<title type="text">CVE-2026-132477 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132477"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T21:47:35Z</updated>
+<published>2026-12-17T21:47:35Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-108183:likely</id>
+<title type="text">CVE-2026-108183 · IBM i · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-108183"/>
+<updated>2026-12-17T21:47:35Z</updated>
+<published>2026-12-17T21:47:35Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 1.2% · 69th pct. Tier: Watch → Likely next · score 58/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-133146</id>
+<title type="text">CVE-2026-133146 · Ping Identity PingAM · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133146"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133146"/>
+<updated>2026-12-17T20:47:37Z</updated>
+<published>2026-12-17T20:47:37Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 17, due Dec 20. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-154269:exploited</id>
+<title type="text">CVE-2026-154269 · Drupal core · now Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-154269"/>
+<updated>2026-12-17T20:47:37Z</updated>
+<published>2026-12-17T20:47:37Z</published>
+<category term="tier_up"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 17. New evidence: CISA KEV · added Dec 17 · due Dec 20; 2 PoC repos (1 vetted), unverified, may be malware; Product in KEV (×7): Drupal Core. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-125526:likely</id>
+<title type="text">CVE-2026-125526 · Microsoft Windows 10 Version 1607 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-125526"/>
+<updated>2026-12-17T20:47:37Z</updated>
+<published>2026-12-17T20:47:37Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-151616:likely</id>
+<title type="text">CVE-2026-151616 · D-Link DIR-651 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151616"/>
+<updated>2026-12-17T20:47:37Z</updated>
+<published>2026-12-17T20:47:37Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 17; CISA SSVC: total technical impact. Tier: Watch → Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-145379</id>
+<title type="text">CVE-2026-145379 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145379"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T19:44:39Z</updated>
+<published>2026-12-17T19:44:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-145389</id>
+<title type="text">CVE-2026-145389 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145389"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T19:44:39Z</updated>
+<published>2026-12-17T19:44:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-145390</id>
+<title type="text">CVE-2026-145390 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145390"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T19:44:39Z</updated>
+<published>2026-12-17T19:44:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-145399</id>
+<title type="text">CVE-2026-145399 · Apple iOS and iPadOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145399"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T19:44:39Z</updated>
+<published>2026-12-17T19:44:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-145401</id>
+<title type="text">CVE-2026-145401 · Apple HomeView Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145401"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T19:44:39Z</updated>
+<published>2026-12-17T19:44:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-145426</id>
+<title type="text">CVE-2026-145426 · Apple HomeView Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145426"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T19:44:39Z</updated>
+<published>2026-12-17T19:44:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-145436</id>
+<title type="text">CVE-2026-145436 · Apple HomeView Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145436"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T19:44:39Z</updated>
+<published>2026-12-17T19:44:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132526</id>
+<title type="text">CVE-2026-132526 · Apple HomeView Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132526"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T18:47:43Z</updated>
+<published>2026-12-17T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132533</id>
+<title type="text">CVE-2026-132533 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132533"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T18:47:43Z</updated>
+<published>2026-12-17T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132534</id>
+<title type="text">CVE-2026-132534 · Apple HomeView Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132534"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T18:47:43Z</updated>
+<published>2026-12-17T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132541</id>
+<title type="text">CVE-2026-132541 · Apple iOS and iPadOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132541"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T18:47:43Z</updated>
+<published>2026-12-17T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132546</id>
+<title type="text">CVE-2026-132546 · Apple HomeView Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132546"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T18:47:43Z</updated>
+<published>2026-12-17T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132555</id>
+<title type="text">CVE-2026-132555 · Apple iOS and iPadOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132555"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T18:47:43Z</updated>
+<published>2026-12-17T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-145376</id>
+<title type="text">CVE-2026-145376 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145376"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T18:47:43Z</updated>
+<published>2026-12-17T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-145378</id>
+<title type="text">CVE-2026-145378 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145378"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T18:47:43Z</updated>
+<published>2026-12-17T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-151754</id>
+<title type="text">CVE-2026-151754 · Barracuda Networks Email Security Gateway (ESG) · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151754"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754"/>
+<updated>2026-12-17T17:47:32Z</updated>
+<published>2026-12-17T17:47:32Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 17, due Dec 20. Known ransomware use: Unknown. Tier: Likely next → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-154160:likely</id>
+<title type="text">CVE-2026-154160 · D-Link DIR-615 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-154160"/>
+<updated>2026-12-17T17:47:32Z</updated>
+<published>2026-12-17T17:47:32Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 17; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-133146</id>
+<title type="text">CVE-2026-133146 · Ping Identity PingAM · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133146"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-133146"/>
+<updated>2026-12-17T16:47:40Z</updated>
+<published>2026-12-17T16:47:40Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 17. Vendor CVSS: exploitation reported (E:A). Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-145930:likely</id>
+<title type="text">CVE-2026-145930 · Linux · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145930"/>
+<updated>2026-12-17T16:47:40Z</updated>
+<published>2026-12-17T16:47:40Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: total technical impact; CISA SSVC: public PoC · Dec 17. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-128988</id>
+<title type="text">CVE-2026-128988 · PHP Group PHP · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-128988"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T14:25:39Z</updated>
+<published>2026-12-17T14:25:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 17. Fast lane: network, CVSS 9.2, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-150630</id>
+<title type="text">CVE-2026-150630 · PHP Group PHP · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-150630"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T14:25:39Z</updated>
+<published>2026-12-17T14:25:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 17. Fast lane: network, CVSS 9.2, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-150691</id>
+<title type="text">CVE-2026-150691 · PHP Group PHP · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-150691"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T14:25:39Z</updated>
+<published>2026-12-17T14:25:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 17. Fast lane: network, CVSS 9.2, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-151070</id>
+<title type="text">CVE-2026-151070 · PHP Group PHP · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151070"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T14:25:39Z</updated>
+<published>2026-12-17T14:25:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 17. Fast lane: network, CVSS 9.3, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-151113</id>
+<title type="text">CVE-2026-151113 · PHP Group PHP · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151113"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T14:25:39Z</updated>
+<published>2026-12-17T14:25:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 17. Fast lane: network, CVSS 9.2, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-103934:likely</id>
+<title type="text">CVE-2026-103934 · agentfront enclave · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-103934"/>
+<updated>2026-12-17T14:25:39Z</updated>
+<published>2026-12-17T14:25:39Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-127507</id>
+<title type="text">CVE-2026-127507 · Oracle Corporation Oracle Database Server · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-127507"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/commit/db67039a82c8034ac8d73a86a5404272fc7c4dc3"/>
+<updated>2026-12-17T12:47:46Z</updated>
+<published>2026-12-17T12:47:46Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Nuclei template (javascript · critical) · added Dec 17: scannable at scale. Tier: Likely next · score 80/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-145179</id>
+<title type="text">CVE-2026-145179 · Kodezen StoreEngine · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145179"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/commit/77e830e6eefbf731ec2a1de584bacf28bbdabcd5"/>
+<updated>2026-12-17T12:47:46Z</updated>
+<published>2026-12-17T12:47:46Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Nuclei template (http · high) · added Dec 17: scannable at scale. Tier: Quiet → Likely next · score 40/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-149344</id>
+<title type="text">CVE-2026-149344 · regularlabs.com Regular Labs Library extension for Joomla · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-149344"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-149344"/>
+<updated>2026-12-17T11:47:39Z</updated>
+<published>2026-12-17T11:47:39Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 17. Vendor CVSS: exploitation reported (E:A). Tier: Exploited · score 94/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-154961</id>
+<title type="text">CVE-2026-154961 · xwiki-platform · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-154961"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-17T11:47:39Z</updated>
+<published>2026-12-17T11:47:39Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 17. Fast lane: network, CVSS 9.3, no SSVC yet, product in KEV. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2021-45788</id>
+<title type="text">CVE-2021-45788 · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2021-45788"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-45788.yaml"/>
+<updated>2026-12-17T10:47:42Z</updated>
+<published>2026-12-17T10:47:42Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published Dec 27, 2021. First Nuclei template. Tier: Likely next · score 45/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/catalog_listed:eu-kev:CVE-2026-107101</id>
+<title type="text">CVE-2026-107101 · Trellix HX Console · listed as exploited by EU KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-107101"/>
+<link rel="related" href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155652"/>
+<updated>2026-12-17T09:47:22Z</updated>
+<published>2026-12-17T09:47:22Z</published>
+<category term="catalog_listed"/>
+<category term="exploited"/>
+<summary type="text">EU KEV lists it as exploited, added Dec 16. Tier: Quiet → Exploited · score 94/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/catalog_listed:eu-kev:CVE-2026-13403</id>
+<title type="text">CVE-2026-13403 · Trellix HX Console · listed as exploited by EU KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-13403"/>
+<link rel="related" href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155649"/>
+<updated>2026-12-17T09:47:22Z</updated>
+<published>2026-12-17T09:47:22Z</published>
+<category term="catalog_listed"/>
+<category term="exploited"/>
+<summary type="text">EU KEV lists it as exploited, added Dec 16. Tier: Watch → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-111975</id>
+<title type="text">CVE-2026-111975 · GiveWP · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-111975"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/commit/b65a258692eabb95245276662eb2beca4b022261"/>
+<updated>2026-12-17T09:47:22Z</updated>
+<published>2026-12-17T09:47:22Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Nuclei template (http · medium) · added Dec 17: scannable at scale. Tier: Quiet → Likely next · score 32/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-137189</id>
+<title type="text">CVE-2026-137189 · datalayer jupyter-mcp-server · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-137189"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/commit/36f41375ceae90fd69fb2f8a767de57f319332bf"/>
+<updated>2026-12-17T09:47:22Z</updated>
+<published>2026-12-17T09:47:22Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Nuclei template (http · critical) · added Dec 17: scannable at scale. Tier: Likely next · score 66/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-142383</id>
+<title type="text">CVE-2026-142383 · Fortinet FortiWeb · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-142383"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/commit/c25efd639b5ff9ea1e68fd4eacf04787efdbeaca"/>
+<updated>2026-12-17T09:47:22Z</updated>
+<published>2026-12-17T09:47:22Z</published>
+<category term="nuclei_template"/>
+<category term="exploited"/>
+<summary type="text">Nuclei template (http · critical) · added Dec 17: scannable at scale. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-86934</id>
+<title type="text">CVE-2026-86934 · Claris FileMaker Server · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-86934"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-86934.yaml"/>
+<updated>2026-12-17T09:47:22Z</updated>
+<published>2026-12-17T09:47:22Z</published>
+<category term="nuclei_template"/>
+<category term="exploited"/>
+<summary type="text">Published Sep 23. First Nuclei template. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-115487:likely</id>
+<title type="text">CVE-2026-115487 · Google MCP Toolbox · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-115487"/>
+<updated>2026-12-17T08:47:34Z</updated>
+<published>2026-12-17T08:47:34Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. Score 47 to 50. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-135352:likely</id>
+<title type="text">CVE-2026-135352 · Microsoft .NET 10.0 installed on Windows · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-135352"/>
+<updated>2026-12-17T08:47:34Z</updated>
+<published>2026-12-17T08:47:34Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. Score 47 to 50. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-151154:likely</id>
+<title type="text">CVE-2026-151154 · fusionpbx · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151154"/>
+<updated>2026-12-17T04:47:38Z</updated>
+<published>2026-12-17T04:47:38Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 3 PoC repos (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-84976:likely</id>
+<title type="text">CVE-2026-84976 · hestiacp · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-84976"/>
+<updated>2026-12-17T04:47:38Z</updated>
+<published>2026-12-17T04:47:38Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-115550:likely</id>
+<title type="text">CVE-2026-115550 · IBM Langflow OSS · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-115550"/>
+<updated>2026-12-17T02:47:35Z</updated>
+<published>2026-12-17T02:47:35Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 1.1% · 67th pct. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-115555:likely</id>
+<title type="text">CVE-2026-115555 · IBM Langflow OSS · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-115555"/>
+<updated>2026-12-17T02:47:35Z</updated>
+<published>2026-12-17T02:47:35Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 1.1% · 67th pct. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-130526:likely</id>
+<title type="text">CVE-2026-130526 · Adobe ColdFusion 2025 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-130526"/>
+<updated>2026-12-17T02:47:35Z</updated>
+<published>2026-12-17T02:47:35Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 70/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-141123:likely</id>
+<title type="text">CVE-2026-141123 · Citrix NetScaler Console · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-141123"/>
+<updated>2026-12-17T02:47:35Z</updated>
+<published>2026-12-17T02:47:35Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 55/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-119106:likely</id>
+<title type="text">CVE-2026-119106 · IBM AIX · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-119106"/>
+<updated>2026-12-17T01:47:35Z</updated>
+<published>2026-12-17T01:47:35Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 1.1% · 67th pct. Tier: Watch → Likely next · score 58/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-121835:likely</id>
+<title type="text">CVE-2026-121835 · IBM AIX · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-121835"/>
+<updated>2026-12-17T01:47:35Z</updated>
+<published>2026-12-17T01:47:35Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 2.1% · 82nd pct. Tier: Watch → Likely next · score 58/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-13136:likely</id>
+<title type="text">CVE-2026-13136 · Synology MailPlus Server · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-13136"/>
+<updated>2026-12-17T01:47:35Z</updated>
+<published>2026-12-17T01:47:35Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 1.6% · 77th pct. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-118580</id>
+<title type="text">CVE-2026-118580 · Apache Software Foundation Apache Tomcat · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-118580"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T22:47:35Z</updated>
+<published>2026-12-16T22:47:35Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-94232</id>
+<title type="text">CVE-2026-94232 · Apache Software Foundation Apache Tomcat · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-94232"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T22:47:35Z</updated>
+<published>2026-12-16T22:47:35Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-145705</id>
+<title type="text">CVE-2026-145705 · Microsoft Windows 10 Version 1809 · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145705"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705"/>
+<updated>2026-12-16T21:47:41Z</updated>
+<published>2026-12-16T21:47:41Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Watch → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132491</id>
+<title type="text">CVE-2026-132491 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132491"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T21:47:41Z</updated>
+<published>2026-12-16T21:47:41Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132508</id>
+<title type="text">CVE-2026-132508 · Apple iOS and iPadOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132508"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T21:47:41Z</updated>
+<published>2026-12-16T21:47:41Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-135329</id>
+<title type="text">CVE-2026-135329 · Apache Software Foundation Apache Tomcat · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-135329"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T21:47:41Z</updated>
+<published>2026-12-16T21:47:41Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-135902</id>
+<title type="text">CVE-2026-135902 · Apache Software Foundation Apache Tomcat · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-135902"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T21:47:41Z</updated>
+<published>2026-12-16T21:47:41Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-136767</id>
+<title type="text">CVE-2026-136767 · Apache Software Foundation Apache Tomcat · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136767"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T21:47:41Z</updated>
+<published>2026-12-16T21:47:41Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-136989</id>
+<title type="text">CVE-2026-136989 · Apache Software Foundation Apache Tomcat · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136989"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T21:47:41Z</updated>
+<published>2026-12-16T21:47:41Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-138046</id>
+<title type="text">CVE-2026-138046 · Apache Software Foundation Apache Tomcat · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138046"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T21:47:41Z</updated>
+<published>2026-12-16T21:47:41Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-140028</id>
+<title type="text">CVE-2026-140028 · Apache Software Foundation Apache Tomcat · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-140028"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T21:47:41Z</updated>
+<published>2026-12-16T21:47:41Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-127227:likely</id>
+<title type="text">CVE-2026-127227 · Red Hat New Red Hat build of Keycloak 26.4.19 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-127227"/>
+<updated>2026-12-16T20:47:33Z</updated>
+<published>2026-12-16T20:47:33Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 2 PoC repos (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-135648:likely</id>
+<title type="text">CVE-2026-135648 · wedevs User Frontend – Membership, User Registration, User Profile, User Directory &amp; Content Restriction with Frontend Post Submission · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-135648"/>
+<updated>2026-12-16T20:47:33Z</updated>
+<published>2026-12-16T20:47:33Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-150649:likely</id>
+<title type="text">CVE-2026-150649 · letta-ai letta · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-150649"/>
+<updated>2026-12-16T20:47:33Z</updated>
+<published>2026-12-16T20:47:33Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: total technical impact; CISA SSVC: automatable; CISA SSVC: public PoC · Dec 16. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-150724:likely</id>
+<title type="text">CVE-2026-150724 · D-Link E15 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-150724"/>
+<updated>2026-12-16T20:47:33Z</updated>
+<published>2026-12-16T20:47:33Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 16; CISA SSVC: total technical impact. Tier: Watch → Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-151754</id>
+<title type="text">CVE-2026-151754 · Barracuda Networks Email Security Gateway (ESG) · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151754"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T19:47:32Z</updated>
+<published>2026-12-16T19:47:32Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">New CVE, published Dec 16. Fast lane: network, CVSS 9.2, no SSVC yet, on an edge device. Tier: Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-151571:likely</id>
+<title type="text">CVE-2026-151571 · D-Link DIR-651 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151571"/>
+<updated>2026-12-16T19:47:32Z</updated>
+<published>2026-12-16T19:47:32Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 16; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-151994:likely</id>
+<title type="text">CVE-2026-151994 · D-Link AQUILA PRO AI M32 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151994"/>
+<updated>2026-12-16T19:47:32Z</updated>
+<published>2026-12-16T19:47:32Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 16; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-152161:likely</id>
+<title type="text">CVE-2026-152161 · Netis NC63 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-152161"/>
+<updated>2026-12-16T19:47:32Z</updated>
+<published>2026-12-16T19:47:32Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 16; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-152603:likely</id>
+<title type="text">CVE-2026-152603 · D-Link DIR-629 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-152603"/>
+<updated>2026-12-16T19:47:32Z</updated>
+<published>2026-12-16T19:47:32Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 16; CISA SSVC: total technical impact. Tier: Watch → Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2022-0342</id>
+<title type="text">CVE-2022-0342 · Zyxel USG/ZyWALL series firmware · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-0342"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-0342"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2022-26771</id>
+<title type="text">CVE-2022-26771 · Apple watchOS · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-26771"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-26771"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2022-32793</id>
+<title type="text">CVE-2022-32793 · Apple macOS · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-32793"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2023-45648</id>
+<title type="text">CVE-2023-45648 · Apache Software Foundation Apache Tomcat · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-45648"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2023-45648"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2024-25608</id>
+<title type="text">CVE-2024-25608 · Liferay Portal · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-25608"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-25608"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 30. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2024-3157</id>
+<title type="text">CVE-2024-3157 · Google Chrome · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-3157"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-3157"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 30. Known ransomware use: Unknown. Tier: Exploited · score 93/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2024-37152</id>
+<title type="text">CVE-2024-37152 · argoproj argo-cd · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-37152"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-37152"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2024-38474</id>
+<title type="text">CVE-2024-38474 · Apache Software Foundation Apache HTTP Server · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-38474"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-38474"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2025-29927</id>
+<title type="text">CVE-2025-29927 · vercel next.js · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-29927"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2025-4123</id>
+<title type="text">CVE-2025-4123 · Grafana · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-4123"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4123"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 30. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2025-4388</id>
+<title type="text">CVE-2025-4388 · Liferay Portal · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-4388"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4388"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2025-4576</id>
+<title type="text">CVE-2025-4576 · Liferay Portal · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-4576"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4576"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2025-46337</id>
+<title type="text">CVE-2025-46337 · ADOdb · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-46337"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-46337"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 97/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2025-54249</id>
+<title type="text">CVE-2025-54249 · Adobe Experience Manager · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-54249"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-54249"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 30. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-120017</id>
+<title type="text">CVE-2026-120017 · SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider) · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-120017"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-131524</id>
+<title type="text">CVE-2026-131524 · Cisco Secure Firewall Adaptive Security Appliance (ASA) Software · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-131524"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Watch → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-142383</id>
+<title type="text">CVE-2026-142383 · Fortinet FortiWeb · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-142383"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Likely next → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-41225</id>
+<title type="text">CVE-2026-41225 · F5 BIG-IP · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-41225"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-41225"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 93/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-58072</id>
+<title type="text">CVE-2026-58072 · Veeam Service Provider Console · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-58072"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58072"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-58073</id>
+<title type="text">CVE-2026-58073 · Veeam Service Provider Console · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-58073"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58073"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-86934</id>
+<title type="text">CVE-2026-86934 · Claris FileMaker Server · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-86934"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-86934"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 16, due Dec 19. Known ransomware use: Unknown. Tier: Exploited · score 97/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-112597</id>
+<title type="text">CVE-2026-112597 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-112597"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132292</id>
+<title type="text">CVE-2026-132292 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132292"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132312</id>
+<title type="text">CVE-2026-132312 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132312"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132318</id>
+<title type="text">CVE-2026-132318 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132318"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-132322</id>
+<title type="text">CVE-2026-132322 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132322"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T18:47:43Z</updated>
+<published>2026-12-16T18:47:43Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-112411</id>
+<title type="text">CVE-2026-112411 · Apple HomeView Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-112411"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T17:47:48Z</updated>
+<published>2026-12-16T17:47:48Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-112422</id>
+<title type="text">CVE-2026-112422 · Apple iOS and iPadOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-112422"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T17:47:48Z</updated>
+<published>2026-12-16T17:47:48Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-112564</id>
+<title type="text">CVE-2026-112564 · Apple iOS and iPadOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-112564"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T17:47:48Z</updated>
+<published>2026-12-16T17:47:48Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-113920</id>
+<title type="text">CVE-2026-113920 · Apple HomeView Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-113920"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T17:47:48Z</updated>
+<published>2026-12-16T17:47:48Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-113925</id>
+<title type="text">CVE-2026-113925 · Apple iOS and iPadOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-113925"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T17:47:48Z</updated>
+<published>2026-12-16T17:47:48Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-113926</id>
+<title type="text">CVE-2026-113926 · Apple HomeView Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-113926"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T17:47:48Z</updated>
+<published>2026-12-16T17:47:48Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-113988</id>
+<title type="text">CVE-2026-113988 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-113988"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T17:47:48Z</updated>
+<published>2026-12-16T17:47:48Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-114013</id>
+<title type="text">CVE-2026-114013 · Apple macOS · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-114013"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T17:47:48Z</updated>
+<published>2026-12-16T17:47:48Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-131524</id>
+<title type="text">CVE-2026-131524 · Cisco Secure Firewall Adaptive Security Appliance (ASA) Software · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-131524"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-16T16:47:43Z</updated>
+<published>2026-12-16T16:47:43Z</published>
+<category term="fast_lane"/>
+<category term="watch"/>
+<summary type="text">New CVE, published Dec 16. Fast lane: network, CVSS 10.0, no SSVC yet, on an edge device. Tier: Watch · score 48/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-138716:likely</id>
+<title type="text">CVE-2026-138716 · WatchGuard Endpoint Security · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138716"/>
+<updated>2026-12-16T16:47:43Z</updated>
+<published>2026-12-16T16:47:43Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 1.5% · 76th pct. Tier: Watch → Likely next · score 58/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/metasploit_module:CVE-2026-142748</id>
+<title type="text">CVE-2026-142748 · Microsoft .NET Framework 3.5 · Metasploit module</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-142748"/>
+<link rel="related" href="https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/iis/iis_nemesiis.rb"/>
+<updated>2026-12-16T15:47:50Z</updated>
+<published>2026-12-16T15:47:50Z</published>
+<category term="metasploit_module"/>
+<category term="exploited"/>
+<summary type="text">Metasploit: exploit/windows/iis/iis_nemesiis (excellent). Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/catalog_listed:eu-kev:CVE-2026-107105</id>
+<title type="text">CVE-2026-107105 · Trellix HX Console · listed as exploited by EU KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-107105"/>
+<link rel="related" href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155651"/>
+<updated>2026-12-16T14:47:31Z</updated>
+<published>2026-12-16T14:47:31Z</published>
+<category term="catalog_listed"/>
+<category term="exploited"/>
+<summary type="text">EU KEV lists it as exploited, added Dec 16. Tier: Quiet → Exploited · score 94/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/catalog_listed:eu-kev:CVE-2026-4373</id>
+<title type="text">CVE-2026-4373 · jetmonsters JetFormBuilder — Dynamic Blocks Form Builder · listed as exploited by EU KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-4373"/>
+<link rel="related" href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-14240"/>
+<updated>2026-12-16T14:47:31Z</updated>
+<published>2026-12-16T14:47:31Z</published>
+<category term="catalog_listed"/>
+<category term="exploited"/>
+<summary type="text">EU KEV lists it as exploited, added Dec 16. Tier: Exploited · score 90/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/catalog_listed:eu-kev:CVE-2026-54196</id>
+<title type="text">CVE-2026-54196 · Jetmonsters JetFormBuilder · listed as exploited by EU KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-54196"/>
+<link rel="related" href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-37637"/>
+<updated>2026-12-16T14:47:31Z</updated>
+<published>2026-12-16T14:47:31Z</published>
+<category term="catalog_listed"/>
+<category term="exploited"/>
+<summary type="text">EU KEV lists it as exploited, added Dec 16. Tier: Exploited · score 90/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-123910:exploited</id>
+<title type="text">CVE-2026-123910 · VMware ESX · now Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-123910"/>
+<updated>2026-12-16T14:47:31Z</updated>
+<published>2026-12-16T14:47:31Z</published>
+<category term="tier_up"/>
+<category term="exploited"/>
+<summary type="text">Rose from Likely next to Exploited. New evidence: Listed in ENISA EU KEV · added Nov 24. Tier: Likely next → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2023-3533</id>
+<title type="text">CVE-2023-3533 · Chamilo · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-3533"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2023/CVE-2023-3533.yaml"/>
+<updated>2026-12-16T11:47:37Z</updated>
+<published>2026-12-16T11:47:37Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published Nov 28, 2023. First Nuclei template. Tier: Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-126380</id>
+<title type="text">CVE-2026-126380 · givanz Vvveb · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-126380"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-126380.yaml"/>
+<updated>2026-12-16T11:47:37Z</updated>
+<published>2026-12-16T11:47:37Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published Nov 13. First Nuclei template. Tier: Likely next · score 58/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-125682:likely</id>
+<title type="text">CVE-2026-125682 · Zohocorp ADManager Plus · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-125682"/>
+<updated>2026-12-16T10:47:34Z</updated>
+<published>2026-12-16T10:47:34Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 23.5% · 97th pct. Tier: Watch → Likely next · score 57/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-132165</id>
+<title type="text">CVE-2026-132165 · Drupal core · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132165"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/commit/34209f3c060df8e429ef586457b80af5970f60c0"/>
+<updated>2026-12-16T08:47:32Z</updated>
+<published>2026-12-16T08:47:32Z</published>
+<category term="nuclei_template"/>
+<category term="exploited"/>
+<summary type="text">Nuclei template (http · critical) · added Dec 16: scannable at scale. Tier: Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2026-83529</id>
+<title type="text">CVE-2026-83529 · rustaurius Front End Users · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-83529"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/commit/e0a5f3aa2abf6a7b74a3b0d3ec946aa84c1e3f88"/>
+<updated>2026-12-16T08:47:32Z</updated>
+<published>2026-12-16T08:47:32Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Nuclei template (http · critical) · added Dec 16: scannable at scale. Tier: Likely next · score 66/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-127507:likely</id>
+<title type="text">CVE-2026-127507 · Oracle Corporation Oracle Database Server · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-127507"/>
+<updated>2026-12-16T08:03:36Z</updated>
+<published>2026-12-16T08:03:36Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. Score 47 to 50. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-83529:likely</id>
+<title type="text">CVE-2026-83529 · rustaurius Front End Users · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-83529"/>
+<updated>2026-12-16T08:03:36Z</updated>
+<published>2026-12-16T08:03:36Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/nuclei_template:CVE-2025-64164</id>
+<title type="text">CVE-2025-64164 · dataease · Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-64164"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-64164.yaml"/>
+<updated>2026-12-16T07:47:42Z</updated>
+<published>2026-12-16T07:47:42Z</published>
+<category term="nuclei_template"/>
+<category term="likely"/>
+<summary type="text">Published Nov 6, 2025. First Nuclei template. Tier: Likely next · score 46/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-112445:likely</id>
+<title type="text">CVE-2026-112445 · Apple macOS · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-112445"/>
+<updated>2026-12-16T05:47:30Z</updated>
+<published>2026-12-16T05:47:30Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: total technical impact. Tier: Watch → Likely next · score 51/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-96785:likely</id>
+<title type="text">CVE-2026-96785 · dromara MaxKey · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-96785"/>
+<updated>2026-12-16T04:47:34Z</updated>
+<published>2026-12-16T04:47:34Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-147105</id>
+<title type="text">CVE-2026-147105 · Mozilla Firefox · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-147105"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-15T23:47:48Z</updated>
+<published>2026-12-15T23:47:48Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-147121</id>
+<title type="text">CVE-2026-147121 · Mozilla Firefox · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-147121"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-15T22:47:32Z</updated>
+<published>2026-12-15T22:47:32Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-147123</id>
+<title type="text">CVE-2026-147123 · Mozilla Firefox · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-147123"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-15T22:47:32Z</updated>
+<published>2026-12-15T22:47:32Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-147124</id>
+<title type="text">CVE-2026-147124 · Mozilla Firefox · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-147124"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-15T22:47:32Z</updated>
+<published>2026-12-15T22:47:32Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-147130</id>
+<title type="text">CVE-2026-147130 · Mozilla Firefox · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-147130"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-15T22:47:32Z</updated>
+<published>2026-12-15T22:47:32Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/fast_lane:CVE-2026-147131</id>
+<title type="text">CVE-2026-147131 · Mozilla Firefox · fast lane</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-147131"/>
+<link rel="related" href="https://github.com/markusweldon/cverdict/blob/main/docs/SCORING.md#fast-lane"/>
+<updated>2026-12-15T22:47:32Z</updated>
+<published>2026-12-15T22:47:32Z</published>
+<category term="fast_lane"/>
+<category term="likely"/>
+<summary type="text">Fast lane: network, automatable, total impact, product in KEV. Tier: Quiet → Likely next · score 64/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-151308:likely</id>
+<title type="text">CVE-2026-151308 · D-Link DCS-6501LH · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-151308"/>
+<updated>2026-12-15T22:47:32Z</updated>
+<published>2026-12-15T22:47:32Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 15; CISA SSVC: total technical impact. Tier: Watch → Likely next · score 52/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-137288:likely</id>
+<title type="text">CVE-2026-137288 · Hewlett Packard Enterprise (HPE) Central On-Premises (COP) · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-137288"/>
+<updated>2026-12-15T20:47:33Z</updated>
+<published>2026-12-15T20:47:33Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: EPSS 1.2% · 69th pct. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-143951:likely</id>
+<title type="text">CVE-2026-143951 · Red Hat Enterprise Linux 10 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-143951"/>
+<updated>2026-12-15T20:47:33Z</updated>
+<published>2026-12-15T20:47:33Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 50/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-152159:likely</id>
+<title type="text">CVE-2026-152159 · Netis NC63 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-152159"/>
+<updated>2026-12-15T20:47:33Z</updated>
+<published>2026-12-15T20:47:33Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: public PoC · Dec 15; CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 60/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-18407:likely</id>
+<title type="text">CVE-2026-18407 · node-wkhtmltopdf · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-18407"/>
+<updated>2026-12-15T20:47:33Z</updated>
+<published>2026-12-15T20:47:33Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: 1 PoC repo (1 vetted), unverified, may be malware. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/tier_up:CVE-2026-145783:likely</id>
+<title type="text">CVE-2026-145783 · pgadmin.org pgAdmin 4 · now Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145783"/>
+<updated>2026-12-15T19:47:21Z</updated>
+<published>2026-12-15T19:47:21Z</published>
+<category term="tier_up"/>
+<category term="likely"/>
+<summary type="text">Rose from Watch to Likely next. New evidence: CISA SSVC: total technical impact; CISA SSVC: automatable. Tier: Watch → Likely next · score 56/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-123903</id>
+<title type="text">CVE-2026-123903 · VMware vCenter Server · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-123903"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903"/>
+<updated>2026-12-15T18:47:40Z</updated>
+<published>2026-12-15T18:47:40Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 15, due Dec 18. Known ransomware use: Unknown. Tier: Likely next → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/kev_added:CVE-2026-142119</id>
+<title type="text">CVE-2026-142119 · OnlyOffice Workspace · added to CISA KEV</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-142119"/>
+<link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119"/>
+<updated>2026-12-15T18:47:40Z</updated>
+<published>2026-12-15T18:47:40Z</published>
+<category term="kev_added"/>
+<category term="exploited"/>
+<summary type="text">Added Dec 15, due Dec 18. Known ransomware use: Unknown. Tier: Likely next → Exploited · score 100/100.</summary>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/event/vendor_exploited:CVE-2026-107118</id>
+<title type="text">CVE-2026-107118 · Pandora FMS Pandora ITSM · vendor reports exploitation</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-107118"/>
+<link rel="related" href="https://www.cve.org/CVERecord?id=CVE-2026-107118"/>
+<updated>2026-12-15T09:47:42Z</updated>
+<published>2026-12-15T09:47:42Z</published>
+<category term="vendor_exploited"/>
+<category term="exploited"/>
+<summary type="text">New CVE, published Dec 15. Vendor CVSS: exploitation reported (E:A). Tier: Exploited · score 90/100.</summary>
+</entry>
+</feed>
