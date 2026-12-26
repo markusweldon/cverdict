@@ -1,0 +1,1317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>https://cverdict-psi.vercel.app/feeds/woke.xml</id>
+<title type="text">CVErdict · old CVEs that woke up</title>
+<subtitle type="text">CVEs published before the last 30 days that gained exploitation evidence in that time. Up to 100: every CISA KEV, EU KEV and CIRCL listing and Exploit-DB entry, and a PoC repo alone only when rated Likely next or Exploited.</subtitle>
+<link rel="self" type="application/atom+xml" href="https://cverdict.dev/feeds/woke.xml"/>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/woke"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<author><name>CVErdict</name><uri>https://github.com/markusweldon/cverdict</uri></author>
+<generator uri="https://github.com/markusweldon/cverdict">cverdict-pipeline</generator>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-123903</id>
+<title type="text">CVE-2026-123903 · VMware VMware vCenter Server · woke up: EPSS rose from 0.61% to 83.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-123903"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-123903&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-15T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Nov 26. Dec 15: added to CISA KEV. Dec 26: EPSS rose from 0.61% to 83.1% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">vCenter authentication-bypass vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-129514</id>
+<title type="text">CVE-2026-129514 · hexpm hexpm · woke up: EPSS rose from 3.2% to 11.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-129514"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-129514&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Nov 24. Dec 26: EPSS rose from 3.2% to 11.1% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Unauthenticated remote code execution through struct values in Erlang term request bodies</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-136716</id>
+<title type="text">CVE-2026-136716 · Drupal Drupal core · woke up: EPSS rose from 1.0% to 65.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-136716"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-136716&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-11-27T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Nov 26. Nov 27: added to CISA KEV. Dec 26: EPSS rose from 1.0% to 65.1% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Drupal core - Highly critical - Access bypass - SA-CORE-2026-019</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-133493</id>
+<title type="text">CVE-2026-133493 · D-Link DIR-600L · woke up: EPSS rose from 4.2% to 17.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133493"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-133493&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Nov 20. Dec 26: EPSS rose from 4.2% to 17.9% in 30 days (the day we first saw it). Likely next · score 77/100.</summary>
+<content type="text">D-Link DIR-600L GENA gena.cgi genacgi_main os command injection</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-107328</id>
+<title type="text">CVE-2026-107328 · IBM Langflow OSS · woke up: EPSS rose from 0.81% to 42.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-107328"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-107328&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 29. Dec 26: EPSS rose from 0.81% to 42.5% in 30 days (the day we first saw it). Likely next · score 72/100.</summary>
+<content type="text">Langflow OSS is affected by multiple vulnerabilities</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-121385</id>
+<title type="text">CVE-2026-121385 · User Registration Aide · woke up: EPSS rose from 0.5% to 11.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-121385"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-121385&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Nov 20. Dec 26: EPSS rose from 0.5% to 11.4% in 30 days (the day we first saw it). Likely next · score 69/100.</summary>
+<content type="text">User Registration Aide &lt;= 1.5.3.8 - Unauthenticated Account Takeover via Password Update Page</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-133680</id>
+<title type="text">CVE-2026-133680 · D-Link DCS-935L · woke up: EPSS rose from 2.6% to 14.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-133680"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-133680&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Nov 20. Dec 26: EPSS rose from 2.6% to 14.0% in 30 days (the day we first saw it). Likely next · score 69/100.</summary>
+<content type="text">D-Link DCS-935L Local Recording CGI setconf.cgi loginRouter os command injection</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-125812</id>
+<title type="text">CVE-2026-125812 · WP Media WP Rocket · woke up: EPSS rose from 1.0% to 51.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-125812"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-125812&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Nov 25. Dec 26: EPSS rose from 1.0% to 51.6% in 30 days (the day we first saw it). Likely next · score 66/100.</summary>
+<content type="text">WordPress WP Rocket plugin &lt; 3.24.2 - Remote Code Execution (RCE) vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-10891</id>
+<title type="text">CVE-2025-10891 · Google Chrome · woke up: EPSS rose from 0.42% to 10.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-10891"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-10891&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Sep 24, 2025. Dec 26: EPSS rose from 0.42% to 10.6% in 30 days (the day we first saw it). Likely next · score 59/100.</summary>
+<content type="text">Integer overflow in V8 in Google Chrome prior to 140.0.7339.207 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page.…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-50656</id>
+<title type="text">CVE-2026-50656 · Microsoft Microsoft Malware Protection Engine · woke up: EPSS rose from 0.37% to 10.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-50656"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-50656&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jun 16. Dec 26: EPSS rose from 0.37% to 10.9% in 30 days (the day we first saw it). Likely next · score 59/100.</summary>
+<content type="text">Microsoft Defender Elevation of Privilege Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-30089</id>
+<title type="text">CVE-2024-30089 · Microsoft Windows 10 Version 1809 · woke up: EPSS rose from 0.66% to 14.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-30089"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-30089&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jun 11, 2024. Dec 26: EPSS rose from 0.66% to 14.4% in 30 days (the day we first saw it). Likely next · score 57/100.</summary>
+<content type="text">Microsoft Streaming Service Elevation of Privilege Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-20860</id>
+<title type="text">CVE-2026-20860 · Microsoft Windows 10 Version 1607 · woke up: EPSS rose from 0.41% to 15.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-20860"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-20860&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 13. Dec 26: EPSS rose from 0.41% to 15.9% in 30 days (the day we first saw it). Likely next · score 57/100.</summary>
+<content type="text">Windows Ancillary Function Driver for WinSock Elevation of Privilege Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-32267</id>
+<title type="text">CVE-2026-32267 · craftcms cms · woke up: EPSS rose from 0.57% to 12.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-32267"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-32267&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Mar 16. Dec 26: EPSS rose from 0.57% to 12.9% in 30 days (the day we first saw it). Likely next · score 57/100.</summary>
+<content type="text">Craft CMS Vulnerable to Privilege Escalation/Bypass through UsersController-&gt;actionImpersonateWithToken()</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-63132</id>
+<title type="text">CVE-2026-63132 · openbao openbao · woke up: EPSS rose from 0.63% to 11.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-63132"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-63132&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Sep 23. Dec 26: EPSS rose from 0.63% to 11.2% in 30 days (the day we first saw it). Likely next · score 55/100.</summary>
+<content type="text">OpenBao&apos;s Recovery Mode Vulnerable To Token Leakage via Timing Attack</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-30037</id>
+<title type="text">CVE-2024-30037 · Microsoft Windows 10 Version 1809 · woke up: EPSS rose from 0.73% to 11.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-30037"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-30037&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published May 14, 2024. Dec 26: EPSS rose from 0.73% to 11.5% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">Windows Common Log File System Driver Elevation of Privilege Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-36911</id>
+<title type="text">CVE-2025-36911 · Google Android · woke up: EPSS rose from 0.19% to 11.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-36911"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-36911&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jan 15. Dec 26: EPSS rose from 0.19% to 11.1% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">In key-based pairing, there is a possible ID due to a logic error in the code. This could lead to remote (proximal/adjacent) information disclosure of user&apos;s…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-6204</id>
+<title type="text">CVE-2026-6204 · librenms librenms · woke up: EPSS rose from 0.97% to 12.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-6204"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-6204&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Apr 13. Dec 26: EPSS rose from 0.97% to 12.5% in 30 days (the day we first saw it). Watch · score 43/100.</summary>
+<content type="text">LibreNMS versions before 26.3.0 are affected by an authenticated remote code execution vulnerability by abusing the Binary Locations config and the Netcommand…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-100669</id>
+<title type="text">CVE-2026-100669 · getgrav grav · woke up: EPSS rose from 0.58% to 17.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-100669"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-100669&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Sep 26. Dec 26: EPSS rose from 0.58% to 17.5% in 30 days (the day we first saw it). Watch · score 37/100.</summary>
+<content type="text">Grav before 2.0.25 Sensitive File Disclosure via Case-Variation Bypass</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-36713</id>
+<title type="text">CVE-2023-36713 · Microsoft Windows 10 Version 1809 · woke up: EPSS rose from 0.73% to 12.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-36713"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-36713&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Oct 10, 2023. Dec 26: EPSS rose from 0.73% to 12.6% in 30 days (the day we first saw it). Watch · score 29/100.</summary>
+<content type="text">Windows Common Log File System Driver Information Disclosure Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-7407</id>
+<title type="text">CVE-2025-7407 · Netgear D6400 · woke up: EPSS rose from 5.2% to 17.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-7407"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-7407&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="watch"/>
+<summary type="text">Published Jul 10, 2025. Dec 26: EPSS rose from 5.2% to 17.1% in 30 days (the day we first saw it). Watch · score 29/100.</summary>
+<content type="text">Netgear D6400 diag.cgi os command injection</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-23334</id>
+<title type="text">CVE-2024-23334 · aio-libs aiohttp · woke up: EPSS rose from 26.3% to 85.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-23334"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-23334&amp;scope=time-series"/>
+<updated>2026-12-26T00:00:00.000Z</updated>
+<published>2026-12-26T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 29, 2024. Dec 26: EPSS rose from 26.3% to 85.3% in 30 days (the day we first saw it). Likely next · score 18/100.</summary>
+<content type="text">aiohttp.web.static(follow_symlinks=True) is vulnerable to directory traversal</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-44573</id>
+<title type="text">CVE-2026-44573 · vercel next.js · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-44573"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-44573.yaml"/>
+<updated>2026-12-25T07:47:44.352Z</updated>
+<published>2026-12-18T19:59:36.000Z</published>
+<category term="woke"/>
+<category term="poc"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published May 13. Dec 18: first PoC repo on GitHub (unverified). Dec 25: first Nuclei template (the day we first saw it). Likely next · score 56/100.</summary>
+<content type="text">Next.js: Middleware / Proxy bypass in Pages Router applications using i18n</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-119155</id>
+<title type="text">CVE-2026-119155 · tomdever wpForo Forum · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-119155"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-119155.yaml"/>
+<updated>2026-12-25T07:47:44.352Z</updated>
+<published>2026-12-25T07:47:44.352Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Nov 7. Dec 25: first Nuclei template (the day we first saw it). Likely next · score 40/100.</summary>
+<content type="text">wpForo Forum &lt;= 3.2.2 - Unauthenticated SQL Injection via &apos;href[locale]&apos; Parameter</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-94599</id>
+<title type="text">CVE-2026-94599 · nukeviet nukeviet · woke up: first Nuclei template</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-94599"/>
+<link rel="related" href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2026/CVE-2026-94599.yaml"/>
+<updated>2026-12-25T07:47:44.352Z</updated>
+<published>2026-12-25T07:47:44.352Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="likely"/>
+<summary type="text">Published Nov 20. Dec 25: first Nuclei template (the day we first saw it). Likely next · score 18/100.</summary>
+<content type="text">NukeViet CMS: Reflected XSS in news module search via double URL decoding of the q parameter</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-0342</id>
+<title type="text">CVE-2022-0342 · Zyxel USG/ZyWALL series firmware · woke up: EPSS rose from 12.1% to 99.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-0342"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-0342&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-16T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Mar 28, 2022. Dec 16: added to CISA KEV. Dec 25: EPSS rose from 12.1% to 99.8% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">An authentication bypass vulnerability in the CGI program of Zyxel USG/ZyWALL series firmware versions 4.20 through 4.70, USG FLEX series firmware versions…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-21894</id>
+<title type="text">CVE-2022-21894 · Microsoft Windows 10 Version 1809 · woke up: EPSS rose from 2.3% to 14.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-21894"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-21894&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Jan 11, 2022. Dec 25: EPSS rose from 2.3% to 14.8% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Secure Boot Security Feature Bypass Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-24932</id>
+<title type="text">CVE-2023-24932 · Microsoft Windows Server 2025 (Server Core installation) · woke up: EPSS rose from 0.7% to 11.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-24932"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-24932&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published May 9, 2023. Dec 25: EPSS rose from 0.7% to 11.8% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Secure Boot Security Feature Bypass Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-28725</id>
+<title type="text">CVE-2023-28725 · woke up: EPSS rose from 1.2% to 20.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-28725"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-28725&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Mar 21, 2023. Dec 25: EPSS rose from 1.2% to 20.6% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">General Bytes Crypto Application Server (CAS) 20230120, as distributed with General Bytes BATM devices, allows remote attackers to execute arbitrary Java code…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-3460</id>
+<title type="text">CVE-2023-3460 · Ultimate Member · woke up: EPSS rose from 24.0% to 72.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-3460"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-3460&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Jul 4, 2023. Dec 25: EPSS rose from 24.0% to 72.3% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Ultimate Member &lt; 2.6.7 - Unauthenticated Privilege Escalation</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-35042</id>
+<title type="text">CVE-2023-35042 · woke up: EPSS rose from 2.6% to 64.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-35042"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-35042&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-04T06:47:38.436Z</published>
+<category term="woke"/>
+<category term="nuclei"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Jun 12, 2023. Dec 4: first Nuclei template (the day we first saw it). Dec 25: EPSS rose from 2.6% to 64.4% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">GeoServer 2, in some configurations, allows remote attackers to execute arbitrary code via java.lang.Runtime.getRuntime().exec in wps:LiteralData within a…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-48766</id>
+<title type="text">CVE-2024-48766 · NetAlertX NetAlertX · woke up: EPSS rose from 15.4% to 67.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-48766"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-48766&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published May 13, 2025. Dec 25: EPSS rose from 15.4% to 67.9% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">NetAlertX 24.7.18 before 24.10.12 allows unauthenticated file reading because an HTTP client can ignore a redirect, and because of factors related to strpos…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-58274</id>
+<title type="text">CVE-2024-58274 · Hikvision CSMP iSecure Center · woke up: EPSS rose from 0.65% to 24.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-58274"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-58274&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Oct 22, 2025. Dec 25: EPSS rose from 0.65% to 24.9% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Hikvision CSMP (Comprehensive Security Management Platform) iSecure Center through 2024-08-01 allows execution of a command within $( ) in…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-30349</id>
+<title type="text">CVE-2025-30349 · Horde IMP · woke up: EPSS rose from 1.6% to 31.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-30349"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-30349&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Mar 21, 2025. Dec 25: EPSS rose from 1.6% to 31.3% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Horde IMP through 6.2.27, as used with Horde Application Framework through 5.2.23, allows XSS that leads to account takeover via a crafted text/html e-mail…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-4123</id>
+<title type="text">CVE-2025-4123 · Grafana Grafana · woke up: EPSS rose from 8.6% to 98.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-4123"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-4123&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-16T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="kev"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published May 22, 2025. Dec 16: added to CISA KEV. Dec 25: EPSS rose from 8.6% to 98.8% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">A cross-site scripting (XSS) vulnerability exists in Grafana caused by combining a client path traversal and open redirect. This allows attackers to redirect…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-48827</id>
+<title type="text">CVE-2025-48827 · vBulletin vBulletin · woke up: EPSS rose from 15.6% to 76.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-48827"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-48827&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published May 27, 2025. Dec 25: EPSS rose from 15.6% to 76.2% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">vBulletin 5.0.0 through 5.7.5 and 6.0.0 through 6.0.3 allows unauthenticated users to invoke protected API controllers&apos; methods when running on PHP 8.1 or…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-48828</id>
+<title type="text">CVE-2025-48828 · vBulletin vBulletin · woke up: EPSS rose from 12.8% to 58.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-48828"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-48828&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published May 27, 2025. Dec 25: EPSS rose from 12.8% to 58.2% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Certain vBulletin versions might allow attackers to execute arbitrary PHP code by abusing Template Conditionals in the template engine. By crafting template…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-25137</id>
+<title type="text">CVE-2026-25137 · NixOS nixpkgs · woke up: EPSS rose from 0.88% to 10.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-25137"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-25137&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Feb 2. Dec 25: EPSS rose from 0.88% to 10.0% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">NixOs Odoo database and filestore publicly accessible with default odoo configuration</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-57827</id>
+<title type="text">CVE-2026-57827 · rsjoomla.com rsjoomla.com RSFiles extension for Joomla · woke up: EPSS rose from 2.3% to 16.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-57827"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-57827&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="exploited"/>
+<summary type="text">Published Jul 11. Dec 25: EPSS rose from 2.3% to 16.9% in 30 days (the day we first saw it). Exploited · score 100/100.</summary>
+<content type="text">Joomla Extension - rsjoomla.com - Unauthenticated file upload in RSFiles component &lt; 1.17.12</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-2992</id>
+<title type="text">CVE-2022-2992 · GitLab GitLab · woke up: EPSS rose from 25.2% to 86.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-2992"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-2992&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 17, 2022. Dec 25: EPSS rose from 25.2% to 86.8% in 30 days (the day we first saw it). Likely next · score 86/100.</summary>
+<content type="text">A vulnerability in GitLab CE/EE affecting all versions from 11.10 prior to 15.1.6, 15.2 to 15.2.4, 15.3 to 15.3.2 allows an authenticated user to achieve…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-0768</id>
+<title type="text">CVE-2026-0768 · Langflow Langflow · woke up: EPSS rose from 13.0% to 41.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-0768"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-0768&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 23. Dec 25: EPSS rose from 13.0% to 41.0% in 30 days (the day we first saw it). Likely next · score 86/100.</summary>
+<content type="text">Langflow code Code Injection Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-0769</id>
+<title type="text">CVE-2026-0769 · Langflow Langflow · woke up: EPSS rose from 13.0% to 81.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-0769"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-0769&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 23. Dec 25: EPSS rose from 13.0% to 81.2% in 30 days (the day we first saw it). Likely next · score 86/100.</summary>
+<content type="text">Langflow eval_custom_component_code Eval Injection Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-27966</id>
+<title type="text">CVE-2026-27966 · langflow-ai langflow · woke up: EPSS rose from 3.0% to 35.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-27966"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-27966&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Feb 26. Dec 25: EPSS rose from 3.0% to 35.3% in 30 days (the day we first saw it). Likely next · score 86/100.</summary>
+<content type="text">Langflow has Remote Code Execution in CSV Agent</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-59774</id>
+<title type="text">CVE-2026-59774 · Gitea Gitea · woke up: EPSS rose from 7.7% to 29.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-59774"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-59774&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 14. Dec 25: EPSS rose from 7.7% to 29.2% in 30 days (the day we first saw it). Likely next · score 86/100.</summary>
+<content type="text">Gitea Org-mode file disclosure and code execution</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-43781</id>
+<title type="text">CVE-2022-43781 · Atlassian Bitbucket Data Center · woke up: EPSS rose from 11.7% to 98.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-43781"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-43781&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Nov 17, 2022. Dec 25: EPSS rose from 11.7% to 98.0% in 30 days (the day we first saw it). Likely next · score 84/100.</summary>
+<content type="text">There is a command injection vulnerability using environment variables in Bitbucket Server and Data Center. An attacker with permission to control their…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-1133</id>
+<title type="text">CVE-2023-1133 · Delta Electronics InfraSuite Device Master · woke up: EPSS rose from 13.1% to 50.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-1133"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-1133&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Mar 27, 2023. Dec 25: EPSS rose from 13.1% to 50.0% in 30 days (the day we first saw it). Likely next · score 84/100.</summary>
+<content type="text">CVE-2023-1133</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-2917</id>
+<title type="text">CVE-2023-2917 · Rockwell Automation ThinManager ThinServer · woke up: EPSS rose from 20.9% to 72.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-2917"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-2917&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Aug 17, 2023. Dec 25: EPSS rose from 20.9% to 72.0% in 30 days (the day we first saw it). Likely next · score 84/100.</summary>
+<content type="text">Rockwell Automation ThinManager Thinserver Software Vulnerable to Input Validation Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-38096</id>
+<title type="text">CVE-2023-38096 · NETGEAR ProSAFE Network Management System · woke up: EPSS rose from 5.8% to 82.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-38096"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-38096&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published May 3, 2024. Dec 25: EPSS rose from 5.8% to 82.0% in 30 days (the day we first saw it). Likely next · score 84/100.</summary>
+<content type="text">NETGEAR ProSAFE Network Management System MyHandlerInterceptor Authentication Bypass Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-40498</id>
+<title type="text">CVE-2023-40498 · LG Simple Editor · woke up: EPSS rose from 10.4% to 86.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-40498"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-40498&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published May 3, 2024. Dec 25: EPSS rose from 10.4% to 86.8% in 30 days (the day we first saw it). Likely next · score 84/100.</summary>
+<content type="text">LG Simple Editor cp Command Directory Traversal Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-5276</id>
+<title type="text">CVE-2024-5276 · Fortra FileCatalyst Workflow · woke up: EPSS rose from 17.4% to 90.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-5276"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-5276&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jun 25, 2024. Dec 25: EPSS rose from 17.4% to 90.1% in 30 days (the day we first saw it). Likely next · score 84/100.</summary>
+<content type="text">SQL Injection Vulnerability in FileCatalyst Workflow 5.1.6 Build 135 (and earlier)</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-0826</id>
+<title type="text">CVE-2026-0826 · HP Inc. poly_trio_8300 · woke up: EPSS rose from 1.1% to 32.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-0826"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-0826&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jun 1. Dec 25: EPSS rose from 1.1% to 32.2% in 30 days (the day we first saw it). Likely next · score 84/100.</summary>
+<content type="text">Poly Voice – Possible Remote Control of Certain Poly Devices</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-2329</id>
+<title type="text">CVE-2026-2329 · Grandstream GXP1610 · woke up: EPSS rose from 3.1% to 41.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-2329"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-2329&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Feb 18. Dec 25: EPSS rose from 3.1% to 41.7% in 30 days (the day we first saw it). Likely next · score 84/100.</summary>
+<content type="text">Grandstream GXP1600 VoIP Phones - Unauthenticated stack buffer overflow</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-66066</id>
+<title type="text">CVE-2026-66066 · rails rails · woke up: EPSS rose from 2.9% to 32.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-66066"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-66066&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jul 30. Dec 25: EPSS rose from 2.9% to 32.9% in 30 days (the day we first saw it). Likely next · score 84/100.</summary>
+<content type="text">Action Pack: Possible arbitrary file read and remote code execution in Active Storage variant processing</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-37582</id>
+<title type="text">CVE-2023-37582 · Apache Software Foundation Apache RocketMQ · woke up: EPSS rose from 24.8% to 91.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-37582"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-37582&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jul 12, 2023. Dec 25: EPSS rose from 24.8% to 91.1% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">Apache RocketMQ: Possible remote code execution when using the update configuration function</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-3765</id>
+<title type="text">CVE-2023-3765 · mlflow mlflow/mlflow · woke up: EPSS rose from 6.1% to 67.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-3765"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-3765&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jul 19, 2023. Dec 25: EPSS rose from 6.1% to 67.3% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">Absolute Path Traversal in mlflow/mlflow</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-23917</id>
+<title type="text">CVE-2024-23917 · JetBrains TeamCity · woke up: EPSS rose from 6.9% to 54.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-23917"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-23917&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Feb 6, 2024. Dec 25: EPSS rose from 6.9% to 54.0% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">In JetBrains TeamCity before 2023.11.3 authentication bypass leading to RCE was possible</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-43441</id>
+<title type="text">CVE-2024-43441 · Apache Software Foundation Apache HugeGraph-Server · woke up: EPSS rose from 7.6% to 73.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-43441"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-43441&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Dec 24, 2024. Dec 25: EPSS rose from 7.6% to 73.1% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">Apache HugeGraph-Server: Fixed JWT Token(Secret)</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-45216</id>
+<title type="text">CVE-2024-45216 · Apache Software Foundation Apache Solr · woke up: EPSS rose from 15.8% to 92.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-45216"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-45216&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 16, 2024. Dec 25: EPSS rose from 15.8% to 92.7% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">Apache Solr: Authentication bypass possible using a fake URL Path ending</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-6671</id>
+<title type="text">CVE-2024-6671 · Progress Software Corporation WhatsUp Gold · woke up: EPSS rose from 3.8% to 19.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-6671"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-6671&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Aug 29, 2024. Dec 25: EPSS rose from 3.8% to 19.0% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">WhatsUp Gold GetStatisticalMonitorList SQL Injection Authentication Bypass Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-7591</id>
+<title type="text">CVE-2024-7591 · Progress LoadMaster · woke up: EPSS rose from 6.5% to 39.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-7591"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-7591&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Sep 5, 2024. Dec 25: EPSS rose from 6.5% to 39.2% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">Improper Input Validation vulnerability in Progress LoadMaster allows OS Command Injection</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-20188</id>
+<title type="text">CVE-2025-20188 · Cisco Cisco IOS XE Software · woke up: EPSS rose from 7.7% to 28.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-20188"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-20188&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published May 7, 2025. Dec 25: EPSS rose from 7.7% to 28.4% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">A vulnerability in the Out-of-Band Access Point (AP) Image Download, the Clean Air Spectral Recording, and the client debug bundles features of Cisco IOS XE…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-32429</id>
+<title type="text">CVE-2025-32429 · xwiki xwiki-platform · woke up: EPSS rose from 10.3% to 85.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-32429"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-32429&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jul 24, 2025. Dec 25: EPSS rose from 10.3% to 85.3% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">XWiki Platform vulnerable to SQL injection through getdeleteddocuments.vm template sort parameter</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-32969</id>
+<title type="text">CVE-2025-32969 · xwiki xwiki-platform · woke up: EPSS rose from 9.5% to 80.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-32969"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-32969&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Apr 23, 2025. Dec 25: EPSS rose from 9.5% to 80.0% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">org.xwiki.platform:xwiki-platform-rest-server allows SQL injection in query endpoint of REST API</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-34027</id>
+<title type="text">CVE-2025-34027 · Versa Concerto · woke up: EPSS rose from 3.3% to 49.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-34027"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-34027&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published May 21, 2025. Dec 25: EPSS rose from 3.3% to 49.0% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">Versa Concerto Authentication Bypass File Write Remote Code Execution</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-40552</id>
+<title type="text">CVE-2025-40552 · SolarWinds Web Help Desk · woke up: EPSS rose from 4.1% to 52.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-40552"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-40552&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 28. Dec 25: EPSS rose from 4.1% to 52.0% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">SolarWinds Web Help Desk Authentication Bypass Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-40553</id>
+<title type="text">CVE-2025-40553 · SolarWinds Web Help Desk · woke up: EPSS rose from 7.8% to 70.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-40553"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-40553&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 28. Dec 25: EPSS rose from 7.8% to 70.6% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">SolarWinds Web Help Desk Deserialization of Untrusted Data Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-40554</id>
+<title type="text">CVE-2025-40554 · SolarWinds Web Help Desk · woke up: EPSS rose from 3.7% to 61.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-40554"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-40554&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 28. Dec 25: EPSS rose from 3.7% to 61.7% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">SolarWinds Web Help Desk Authentication Bypass Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-21858</id>
+<title type="text">CVE-2026-21858 · n8n-io n8n · woke up: EPSS rose from 3.2% to 71.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-21858"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-21858&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 7. Dec 25: EPSS rose from 3.2% to 71.7% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">n8n Vulnerable to Unauthenticated File Access via Improper Webhook Request Handling</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-61511</id>
+<title type="text">CVE-2026-61511 · vBulletin vBulletin · woke up: EPSS rose from 5.6% to 73.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-61511"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-61511&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jul 27. Dec 25: EPSS rose from 5.6% to 73.0% in 30 days (the day we first saw it). Likely next · score 82/100.</summary>
+<content type="text">vBulletin &lt; 6.2.2 Eval Injection RCE via vb5/template/runtime.php</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-2884</id>
+<title type="text">CVE-2022-2884 · GitLab GitLab · woke up: EPSS rose from 14.4% to 76.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-2884"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-2884&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 17, 2022. Dec 25: EPSS rose from 14.4% to 76.2% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">A vulnerability in GitLab CE/EE affecting all versions from 11.3.4 prior to 15.1.5, 15.2 to 15.2.3, 15.3 to 15.3 to 15.3.1 allows an an authenticated user to…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-34990</id>
+<title type="text">CVE-2023-34990 · Fortinet FortiWLM · woke up: EPSS rose from 3.2% to 25.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-34990"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-34990&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Dec 18, 2024. Dec 25: EPSS rose from 3.2% to 25.2% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">A relative path traversal in Fortinet FortiWLM version 8.6.0 through 8.6.5 and 8.5.0 through 8.5.4 allows attacker to execute unauthorized code or commands…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-34992</id>
+<title type="text">CVE-2023-34992 · Fortinet FortiSIEM · woke up: EPSS rose from 13.1% to 81.7% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-34992"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-34992&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 10, 2023. Dec 25: EPSS rose from 13.1% to 81.7% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">A improper neutralization of special elements used in an os command (&apos;os command injection&apos;) vulnerability in Fortinet allows attacker to execute unauthorized…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-5074</id>
+<title type="text">CVE-2023-5074 · D-Link D-View 8 · woke up: EPSS rose from 14.5% to 69.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-5074"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-5074&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Sep 20, 2023. Dec 25: EPSS rose from 14.5% to 69.0% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">Authentication Bypass in D-Link D-View 8</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-22320</id>
+<title type="text">CVE-2024-22320 · IBM Operational Decision Manager · woke up: EPSS rose from 12.7% to 73.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-22320"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-22320&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Feb 2, 2024. Dec 25: EPSS rose from 12.7% to 73.4% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">IBM Operational Decision Manager code execution</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-23108</id>
+<title type="text">CVE-2024-23108 · Fortinet FortiSIEM · woke up: EPSS rose from 16.8% to 80.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-23108"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-23108&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Feb 5, 2024. Dec 25: EPSS rose from 16.8% to 80.3% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">An improper neutralization of special elements used in an os command (&apos;os command injection&apos;) vulnerability in Fortinet allows attacker to execute…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-28000</id>
+<title type="text">CVE-2024-28000 · LiteSpeed Technologies LiteSpeed Cache · woke up: EPSS rose from 19.6% to 69.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-28000"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-28000&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Aug 21, 2024. Dec 25: EPSS rose from 19.6% to 69.0% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">WordPress LiteSpeed Cache plugin &lt;= 6.3.0.1 - Unauthenticated Privilege Escalation vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-2862</id>
+<title type="text">CVE-2024-2862 · LG Electronics LG LED Assistant · woke up: EPSS rose from 3.5% to 51.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-2862"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-2862&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Mar 25, 2024. Dec 25: EPSS rose from 3.5% to 51.0% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">Password reset vulnerability without authorization on LG LED Assistant</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-3080</id>
+<title type="text">CVE-2024-3080 · ASUS ZenWiFi XT8 · woke up: EPSS rose from 4.7% to 43.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-3080"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-3080&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jun 14, 2024. Dec 25: EPSS rose from 4.7% to 43.5% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">ASUS Router - Improper Authentication</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-56325</id>
+<title type="text">CVE-2024-56325 · Apache Software Foundation Apache Pinot · woke up: EPSS rose from 4.8% to 80.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-56325"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-56325&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Apr 1, 2025. Dec 25: EPSS rose from 4.8% to 80.2% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">Apache Pinot: Authentication bypass issue. If the path does not contain / and contain . authentication is not required</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2024-6886</id>
+<title type="text">CVE-2024-6886 · Gitea Gitea Open Source Git Server · woke up: EPSS rose from 6.3% to 52.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2024-6886"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2024-6886&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Aug 6, 2024. Dec 25: EPSS rose from 6.3% to 52.8% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">Inproper Sanitation of field leading to stored XSS</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-20282</id>
+<title type="text">CVE-2025-20282 · Cisco Cisco Identity Services Engine Software · woke up: EPSS rose from 4.3% to 42.2% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-20282"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-20282&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jun 25, 2025. Dec 25: EPSS rose from 4.3% to 42.2% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">Cisco ISE API Unauthenticated Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-25256</id>
+<title type="text">CVE-2025-25256 · Fortinet FortiSIEM · woke up: EPSS rose from 12.4% to 67.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-25256"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-25256&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Aug 12, 2025. Dec 25: EPSS rose from 12.4% to 67.3% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">An improper neutralization of special elements used in an OS command (&apos;OS Command Injection&apos;) vulnerability [CWE-78] vulnerability in Fortinet FortiSIEM 7.3.0…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-49533</id>
+<title type="text">CVE-2025-49533 · Adobe Adobe Experience Manager (MS) · woke up: EPSS rose from 14.1% to 54.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-49533"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-49533&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jul 8, 2025. Dec 25: EPSS rose from 14.1% to 54.3% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">Adobe Experience Manager (MS) | Deserialization of Untrusted Data (CWE-502)</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-52665</id>
+<title type="text">CVE-2025-52665 · Ubiquiti Inc UniFi Access Application · woke up: EPSS rose from 3.2% to 46.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-52665"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-52665&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 30, 2025. Dec 25: EPSS rose from 3.2% to 46.5% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">A malicious actor with access to the management network could exploit a misconfiguration in UniFi’s door access application, UniFi Access, that exposed a…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2025-8868</id>
+<title type="text">CVE-2025-8868 · Progress Software Chef Automate · woke up: EPSS rose from 3.2% to 35.5% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2025-8868"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2025-8868&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Sep 29, 2025. Dec 25: EPSS rose from 3.2% to 35.5% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">Chef Automate compliance service SQL Injection Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-22557</id>
+<title type="text">CVE-2026-22557 · Ubiquiti Inc UniFi Network Application · woke up: EPSS rose from 3.2% to 28.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-22557"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-22557&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Mar 19. Dec 25: EPSS rose from 3.2% to 28.9% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">A malicious actor with access to the network could exploit a Path Traversal vulnerability found in the UniFi Network Application to access files on the…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-2699</id>
+<title type="text">CVE-2026-2699 · Progress ShareFile Storage Zones Controller · woke up: EPSS rose from 3.3% to 59.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-2699"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-2699&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Apr 2. Dec 25: EPSS rose from 3.3% to 59.4% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">EAR vulnerability in Progress ShareFile Storage Zones Controller (SZC)</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-32746</id>
+<title type="text">CVE-2026-32746 · GNU inetutils · woke up: EPSS rose from 2.8% to 45.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-32746"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-32746&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Mar 13. Dec 25: EPSS rose from 2.8% to 45.3% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">telnetd in GNU inetutils through 2.7 allows an out-of-bounds write in the LINEMODE SLC (Set Local Characters) suboption handler because add_slc does not check…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2026-59309</id>
+<title type="text">CVE-2026-59309 · VMware Cloud Foundation · woke up: EPSS rose from 2.3% to 56.0% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-59309"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2026-59309&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jul 30. Dec 25: EPSS rose from 2.3% to 56.0% in 30 days (the day we first saw it). Likely next · score 80/100.</summary>
+<content type="text">vCenter authentication-bypass vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-2024</id>
+<title type="text">CVE-2022-2024 · gogs gogs/gogs · woke up: EPSS rose from 4.2% to 97.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-2024"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-2024&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Feb 25, 2023. Dec 25: EPSS rose from 4.2% to 97.8% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">OS Command Injection in gogs/gogs</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-2068</id>
+<title type="text">CVE-2022-2068 · OpenSSL OpenSSL · woke up: EPSS rose from 9.3% to 96.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-2068"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-2068&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jun 21, 2022. Dec 25: EPSS rose from 9.3% to 96.4% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">The c_rehash script allows command injection</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-23521</id>
+<title type="text">CVE-2022-23521 · git git · woke up: EPSS rose from 3.1% to 56.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-23521"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-23521&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 17, 2023. Dec 25: EPSS rose from 3.1% to 56.3% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">gitattributes parsing integer overflow in git</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-24697</id>
+<title type="text">CVE-2022-24697 · Apache Software Foundation Apache Kylin · woke up: EPSS rose from 4.1% to 84.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-24697"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-24697&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 13, 2022. Dec 25: EPSS rose from 4.1% to 84.8% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">Apache Kylin prior to 4.0.2 allows command injection when the configuration overwrites function overwrites system parameters</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-35690</id>
+<title type="text">CVE-2022-35690 · Adobe ColdFusion · woke up: EPSS rose from 3.5% to 73.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-35690"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-35690&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 14, 2022. Dec 25: EPSS rose from 3.5% to 73.3% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">Adobe ColdFusion ODBC Agent Stack-based Buffer Overflow Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-35710</id>
+<title type="text">CVE-2022-35710 · Adobe ColdFusion · woke up: EPSS rose from 3.5% to 44.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-35710"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-35710&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 14, 2022. Dec 25: EPSS rose from 3.5% to 44.3% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">Adobe ColdFusion ODBC Server Stack-based Buffer Overflow Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-35711</id>
+<title type="text">CVE-2022-35711 · Adobe ColdFusion · woke up: EPSS rose from 3.5% to 74.6% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-35711"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-35711&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 14, 2022. Dec 25: EPSS rose from 3.5% to 74.6% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">Adobe ColdFusion ODBC Server Heap-based Buffer Overflow Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-35712</id>
+<title type="text">CVE-2022-35712 · Adobe ColdFusion · woke up: EPSS rose from 3.5% to 38.4% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-35712"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-35712&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 14, 2022. Dec 25: EPSS rose from 3.5% to 38.4% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">Adobe ColdFusion ODBC Agent Heap-based Buffer Overflow Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-38418</id>
+<title type="text">CVE-2022-38418 · Adobe ColdFusion · woke up: EPSS rose from 3.3% to 80.8% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-38418"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-38418&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Oct 14, 2022. Dec 25: EPSS rose from 3.3% to 80.8% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">Adobe ColdFusion Application Server Directory Traversal Remote Code Execution Vulnerability</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2022-41903</id>
+<title type="text">CVE-2022-41903 · git git · woke up: EPSS rose from 3.6% to 44.3% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2022-41903"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2022-41903&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Jan 17, 2023. Dec 25: EPSS rose from 3.6% to 44.3% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">Integer overflow in `git archive`, `git log --format` leading to RCE in git</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-20238</id>
+<title type="text">CVE-2023-20238 · Cisco Cisco BroadWorks · woke up: EPSS rose from 1.3% to 15.1% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-20238"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-20238&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Sep 6, 2023. Dec 25: EPSS rose from 1.3% to 15.1% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">A vulnerability in the single sign-on (SSO) implementation of Cisco BroadWorks Application Delivery Platform and Cisco BroadWorks Xtended Services Platform…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/woke/CVE-2023-23368</id>
+<title type="text">CVE-2023-23368 · QNAP Systems Inc. QTS · woke up: EPSS rose from 2.6% to 17.9% in 30 days</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2023-23368"/>
+<link rel="related" href="https://api.first.org/data/v1/epss?cve=CVE-2023-23368&amp;scope=time-series"/>
+<updated>2026-12-25T00:00:00.000Z</updated>
+<published>2026-12-25T00:00:00.000Z</published>
+<category term="woke"/>
+<category term="epss"/>
+<category term="likely"/>
+<summary type="text">Published Nov 3, 2023. Dec 25: EPSS rose from 2.6% to 17.9% in 30 days (the day we first saw it). Likely next · score 79/100.</summary>
+<content type="text">QTS, QuTS hero, QuTScloud</content>
+</entry>
+</feed>
