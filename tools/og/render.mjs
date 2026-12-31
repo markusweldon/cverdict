@@ -3,8 +3,9 @@
 // Run by hand when the wording, the colours or the logo change, then commit both:
 //   npm --prefix tools/og ci && node tools/og/render.mjs
 //
-// The images carry no CVE data and no numbers, so they are true for every CVE of their tier at any
-// time. The colours are the dark theme's, read from site/src/styles/tokens.css.
+// The tier images carry no CVE data and no numbers, so they are true for every CVE of their tier at
+// any time. The site's own card, site.png, shows the real waterfall and is drawn by tools/brand/
+// (npm run brand && node tools/brand/render.mjs); run that first. The colours are the dark theme's, read from site/src/styles/tokens.css.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -12,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import satori from 'satori';
+import sharp from 'sharp';
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -93,10 +95,7 @@ const LOGO = `data:image/svg+xml;base64,${Buffer.from(
 
 /** The words on each image. Plain copy, no em dashes; the alt text repeats them. */
 const SITE = {
-  title: 'Every CVE gets a verdict.',
-  title2: 'Every verdict comes with receipts.',
-  line: 'Open-source CVE triage from CISA KEV, EPSS and public exploit feeds. Every score is a sum of reasons you can check.',
-  alt: 'CVErdict: every CVE gets a verdict, and every verdict comes with receipts. Tiers: Exploited, Likely next, Watch, Quiet.',
+  alt: 'CVErdict: every CVE gets a verdict, and every verdict comes with receipts. Below, 30 days of new CVEs as a chart, with a red pulse on one that was just exploited.',
 };
 const TIERS = {
   exploited: { name: 'Exploited', line: 'Confirmed exploitation: CISA KEV, CISA SSVC or the vendor.' },
@@ -112,20 +111,6 @@ const h = (type, style, ...children) => {
 };
 const logoRow = (size, fontSize) =>
   h('div', { display: 'flex', alignItems: 'center' }, { type: 'img', props: { src: LOGO, width: size, height: size, style: { marginRight: Math.round(size / 3) } } }, h('div', { display: 'flex', fontSize }, h('div', { display: 'flex', fontWeight: 600 }, 'CVE'), h('div', { display: 'flex', fontWeight: 400 }, 'rdict')));
-
-function siteTree() {
-  const swatch = (label, color) =>
-    h('div', { display: 'flex', alignItems: 'center', marginRight: 32 }, h('div', { display: 'flex', width: 18, height: 18, borderRadius: 4, background: color, marginRight: 12 }), h('div', { display: 'flex', fontSize: 26 }, label));
-  return h(
-    'div',
-    { width: WIDTH, height: HEIGHT, display: 'flex', flexDirection: 'column', background: T.bg, color: T.text, fontFamily: 'Geist', padding: '64px 72px' },
-    logoRow(72, 56),
-    h('div', { display: 'flex', marginTop: 56, fontSize: 52, fontWeight: 600, lineHeight: 1.15 }, SITE.title),
-    h('div', { display: 'flex', fontSize: 52, fontWeight: 600, lineHeight: 1.15, color: T.accent }, SITE.title2),
-    h('div', { display: 'flex', marginTop: 28, fontSize: 28, color: T.muted, maxWidth: 1000, lineHeight: 1.4 }, SITE.line),
-    h('div', { display: 'flex', marginTop: 'auto' }, ...Object.entries(TIERS).map(([tier, t]) => swatch(t.name, TIER_STRIPE[tier]))),
-  );
-}
 
 function tierTree(tier) {
   const ink = TIER_INK[tier];
@@ -146,17 +131,21 @@ function tierTree(tier) {
 }
 
 const images = [
-  { key: 'site', tree: siteTree(), alt: SITE.alt },
+  { key: 'site', alt: SITE.alt },
   ...Object.keys(TIERS).map((tier) => ({ key: tier, tree: tierTree(tier), alt: `CVErdict verdict: ${TIERS[tier].name}. ${TIERS[tier].line}` })),
 ];
 for (const img of images) if (/\u2014/.test(img.alt)) throw new Error(`em dash in the ${img.key} image text`);
+
+/** site.png comes from tools/brand/render.mjs in full colour. 256 colours keep it under the test's 120 kB; a file already done is left alone. */
+const toPalette = (png) => (png[25] === 3 ? png : sharp(png).png({ palette: true, colours: 256, dither: 1, effort: 10 }).toBuffer());
 
 mkdirSync(OUT_DIR, { recursive: true });
 const table = [];
 for (const img of images) {
   const t0 = performance.now();
-  const png = new Resvg(await satori(img.tree, { width: WIDTH, height: HEIGHT, fonts })).render().asPng();
-  writeFileSync(join(OUT_DIR, `${img.key}.png`), png);
+  const file = join(OUT_DIR, `${img.key}.png`);
+  const png = img.tree ? new Resvg(await satori(img.tree, { width: WIDTH, height: HEIGHT, fonts })).render().asPng() : await toPalette(readFileSync(file));
+  writeFileSync(file, png);
   const v = createHash('sha256').update(png).digest('hex').slice(0, 8);
   table.push({ key: img.key, path: `/og/${img.key}.png`, v, alt: img.alt });
   console.log(`${img.key}.png ${png.length} B v=${v} ${Math.round(performance.now() - t0)} ms`);
