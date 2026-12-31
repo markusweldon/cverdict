@@ -52,7 +52,7 @@ async function siteCard() {
 await shot('social-preview.svg', join(ASSETS, 'social-preview.png'), { scale: 1, bg: '#0a0b0d', width: 1280 });
 console.log('wrote docs/assets/social-preview.png');
 await siteCard();
-console.log('wrote site/public/og/site.png; now run node tools/og/render.mjs to shrink it and update its hash');
+console.log('wrote site/public/og/site.png; now run node tools/og/render.mjs to update its hash');
 
 if (preview) {
   mkdirSync(preview, { recursive: true });

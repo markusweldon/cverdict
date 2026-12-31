@@ -13,7 +13,6 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import satori from 'satori';
-import sharp from 'sharp';
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -136,16 +135,14 @@ const images = [
 ];
 for (const img of images) if (/\u2014/.test(img.alt)) throw new Error(`em dash in the ${img.key} image text`);
 
-/** site.png comes from tools/brand/render.mjs in full colour. 256 colours keep it under the test's 120 kB; a file already done is left alone. */
-const toPalette = (png) => (png[25] === 3 ? png : sharp(png).png({ palette: true, colours: 256, dither: 1, effort: 10 }).toBuffer());
-
 mkdirSync(OUT_DIR, { recursive: true });
 const table = [];
 for (const img of images) {
   const t0 = performance.now();
   const file = join(OUT_DIR, `${img.key}.png`);
-  const png = img.tree ? new Resvg(await satori(img.tree, { width: WIDTH, height: HEIGHT, fonts })).render().asPng() : await toPalette(readFileSync(file));
-  writeFileSync(file, png);
+  // site.png is drawn by tools/brand/render.mjs; only its hash is taken here.
+  const png = img.tree ? new Resvg(await satori(img.tree, { width: WIDTH, height: HEIGHT, fonts })).render().asPng() : readFileSync(file);
+  if (img.tree) writeFileSync(file, png);
   const v = createHash('sha256').update(png).digest('hex').slice(0, 8);
   table.push({ key: img.key, path: `/og/${img.key}.png`, v, alt: img.alt });
   console.log(`${img.key}.png ${png.length} B v=${v} ${Math.round(performance.now() - t0)} ms`);
