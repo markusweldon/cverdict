@@ -227,11 +227,12 @@ export function Header({ route }: { route: Route }) {
   );
 }
 
-/** The sibling projects, as on openfix.dev and pqcshift.dev: one rule, three tools. */
+/** The sibling projects, as on openfix.dev, pqcshift.dev and raidar.dev: one rule for all of them. */
 const FAMILY = [
   { name: 'CVErdict', line: 'Every CVE gets a verdict, with receipts.', url: null },
   { name: 'OpenFix', line: 'Scanner findings in, verified fixes out.', url: 'https://openfix.dev' },
   { name: 'PQCShift', line: 'Every key that breaks on Q-Day, found, planned and verified.', url: 'https://pqcshift.dev' },
+  { name: 'Raidar', line: 'Real AI-run attacks, rebuilt from the evidence.', url: 'https://raidar.dev' },
 ] as const;
 
 function Family() {
