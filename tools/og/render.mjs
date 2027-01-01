@@ -5,7 +5,7 @@
 //
 // The tier images carry no CVE data and no numbers, so they are true for every CVE of their tier at
 // any time. The site's own card, site.png, shows the real waterfall and is drawn by tools/brand/
-// (npm run brand && node tools/brand/render.mjs); run that first. The colours are the dark theme's, read from site/src/styles/tokens.css.
+// (npm run brand -- --card && node tools/brand/render.mjs); run that first. The colours are the dark theme's, read from site/src/styles/tokens.css.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

@@ -5,6 +5,7 @@
  *   npm run brand                          # reads the live data branch
  *   npm run brand -- --data <dir>          # or a local data tree (its v1/ folder or the folder above)
  *   npm run brand -- --data <dir> --out <dir>   # and write somewhere else
+ *   npm run brand -- --card                # also redraw the share card, which otherwise never changes
  *
  * Every number in the images comes from the data (meta.json, stats.json, receipts.json,
  * batches.json and one CVE shard) or from the code (shared/model.ts, shared/contract.ts), and each
@@ -1519,7 +1520,8 @@ for (const T of THEMES) {
   write(`surfaces-${T.name}.svg`, surfaces(T));
   write(`check-terminal-${T.name}.svg`, terminal(T, demo));
 }
-write('social-preview.svg', socialPreview());
+// The share card is a fixed picture: it is redrawn, with the run's data, only when asked.
+if (process.argv.includes('--card')) write('social-preview.svg', socialPreview());
 console.log(written.join('\n'));
 console.log(`\ndata: run of ${RUN} (${meta.score_model}); example ${ex.id} = ${ex.score.value}`);
 console.log(`demo: ${DEMO.owner}/${DEMO.repo} ${fmt(demo.checked)} packages, ${JSON.stringify(demo.groups)}`);

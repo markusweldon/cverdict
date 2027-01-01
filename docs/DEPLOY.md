@@ -119,8 +119,8 @@ node tools/og/render.mjs     # writes site/public/og/*.png and shared/share-imag
 
 and look at the PNGs before committing them. The renderer has its own lockfile; the root
 `npm ci` (CI, the hourly job, Vercel) never installs it. The tier images carry no CVE data, so they
-only change when the wording or the colours do. The site card, `site.png`, shows the real waterfall:
-to redraw it, run `npm run brand && node tools/brand/render.mjs` before the commands above. The `?v=` in their URLs is the start of each
+only change when the wording or the colours do. The site card, `site.png`, is a fixed picture:
+to redraw it, run `npm run brand -- --card && node tools/brand/render.mjs` before the commands above. The `?v=` in their URLs is the start of each
 file's SHA-256, so chat apps that cache by URL fetch a changed image; a test checks it.
 
 Every file directly in `api/` becomes a Vercel Function, so the functions' tests live in
