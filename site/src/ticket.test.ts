@@ -1,7 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { CveDetail } from '../../shared/contract';
 import { feedbackIssueUrl, mdCode, mdEscape, ticketMarkdown } from './ticket';
 import { detailTier, verdict } from './tiers';
+
+// Dates in the current year are written without it, so read the clock as the year of the test data.
+beforeAll(() => {
+  vi.useFakeTimers({ now: Date.parse('2026-10-26T12:00:00Z'), toFake: ['Date'] });
+});
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 const detail: CveDetail = {
   id: 'CVE-2026-112850',
@@ -78,7 +86,10 @@ describe('feedbackIssueUrl', () => {
 });
 
 describe('ticketMarkdown', () => {
-  const md = ticketMarkdown(detail, detailTier(detail, 50), 50, 'https://site.example/cve/CVE-2026-112850');
+  let md = '';
+  beforeAll(() => {
+    md = ticketMarkdown(detail, detailTier(detail, 50), 50, 'https://site.example/cve/CVE-2026-112850');
+  });
 
   it('leads with the verdict, deadline and score', () => {
     expect(md).toContain('### CVE-2026-112850 · code-projects · Shop');
