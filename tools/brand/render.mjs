@@ -1,4 +1,4 @@
-// Renders docs/assets/social-preview.svg to docs/assets/social-preview.png (1280x640) for the
+// Renders the share card, tools/brand/card.html, to docs/assets/social-preview.png (1280x640) for the
 // repository's social preview (Settings, General, Social preview), and the same picture to
 // site/public/og/site.png (1200x630) for links to the site. With --preview <dir> it also
 // renders every SVG in docs/assets/ at 2x on GitHub's light and dark page colours, loaded through
@@ -37,21 +37,19 @@ async function shot(file, out, { scale, bg, width }) {
   await page.close();
 }
 
-/** The site's own share card: the same picture, 630 high with the sides trimmed to 1200. */
-async function siteCard() {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  const html = join(TMP, 'card.html');
-  writeFileSync(html, `<body style="margin:0;overflow:hidden"><img id="i" src="${pathToFileURL(join(ASSETS, 'social-preview.svg'))}" style="display:block;width:1260px;margin-left:-30px"></body>`);
-  await page.goto(pathToFileURL(html).href);
-  await page.waitForFunction(() => { const i = document.getElementById('i'); return i.complete && i.naturalWidth > 0; });
-  await page.waitForTimeout(150);
-  await page.screenshot({ path: join(ROOT, 'site', 'public', 'og', 'site.png') });
+/** The share card at 1200 CSS px wide, scaled to `width` and cut to `height` from the top. */
+async function card(out, width, height) {
+  const scale = width / 1200;
+  const page = await browser.newPage({ deviceScaleFactor: scale, viewport: { width: 1200, height: Math.round(height / scale) } });
+  await page.goto(pathToFileURL(join(HERE, 'card.html')).href);
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: out });
   await page.close();
 }
 
-await shot('social-preview.svg', join(ASSETS, 'social-preview.png'), { scale: 1, bg: '#0a0b0d', width: 1280 });
+await card(join(ASSETS, 'social-preview.png'), 1280, 640);
 console.log('wrote docs/assets/social-preview.png');
-await siteCard();
+await card(join(ROOT, 'site', 'public', 'og', 'site.png'), 1200, 630);
 console.log('wrote site/public/og/site.png; now run node tools/og/render.mjs to update its hash');
 
 if (preview) {

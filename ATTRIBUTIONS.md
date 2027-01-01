@@ -344,3 +344,4 @@ the Latin variable files of Geist and Geist Mono from `@fontsource-variable/geis
 `@fontsource-variable/geist-mono` as data URIs (SIL Open Font License 1.1, as above), so the text
 renders the same inside GitHub's image sandbox. The numbers in them come from the data branch, under
 the terms listed above.
+The share card is the exception: `tools/brand/card.html` is a fixed illustration, not a data run.
