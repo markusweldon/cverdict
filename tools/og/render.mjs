@@ -4,8 +4,8 @@
 //   npm --prefix tools/og ci && node tools/og/render.mjs
 //
 // The tier images carry no CVE data and no numbers, so they are true for every CVE of their tier at
-// any time. The site's own card, site.png, shows the real waterfall and is drawn by tools/brand/
-// (npm run brand -- --card && node tools/brand/render.mjs); run that first. The colours are the dark theme's, read from site/src/styles/tokens.css.
+// any time. The site's own card, site.png, is drawn from tools/brand/card.html by
+// tools/brand/render.mjs; run that first. The colours are the dark theme's, read from site/src/styles/tokens.css.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -94,7 +94,7 @@ const LOGO = `data:image/svg+xml;base64,${Buffer.from(
 
 /** The words on each image. Plain copy, no em dashes; the alt text repeats them. */
 const SITE = {
-  alt: 'CVErdict: every CVE gets a verdict, and every verdict comes with receipts. Below, 30 days of new CVEs as a chart, with a red pulse on one that was just exploited.',
+  alt: 'CVErdict: every CVE gets a verdict, and every verdict comes with receipts. Below, a chart of new CVEs in the style of the site, with a red pulse on one that is exploited.',
 };
 const TIERS = {
   exploited: { name: 'Exploited', line: 'Confirmed exploitation: CISA KEV, CISA SSVC or the vendor.' },

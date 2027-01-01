@@ -5,7 +5,6 @@
  *   npm run brand                          # reads the live data branch
  *   npm run brand -- --data <dir>          # or a local data tree (its v1/ folder or the folder above)
  *   npm run brand -- --data <dir> --out <dir>   # and write somewhere else
- *   npm run brand -- --card                # also redraw the share card, which otherwise never changes
  *
  * Every number in the images comes from the data (meta.json, stats.json, receipts.json,
  * batches.json and one CVE shard) or from the code (shared/model.ts, shared/contract.ts), and each
@@ -16,7 +15,7 @@
  * and dark pages (as openfix.dev's do). The SVGs embed Geist
  * and Geist Mono (SIL OFL 1.1, from @fontsource-variable) as data URIs and contain no scripts, no
  * external references and no foreignObject, so they render the same inside GitHub's image sandbox.
- * tools/brand/render.mjs turns social-preview.svg into the PNG for the repository settings.
+ * The share card is separate: tools/brand/card.html, turned into PNGs by tools/brand/render.mjs.
  * Brand rules: tools/brand/README.md. Do not hand-edit the SVGs; change this file and rerun it.
  */
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -969,9 +968,8 @@ interface Ring {
  * (Quiet, then Watch) at the bottom and the passed ticks (Likely next, then Exploited) lit on top
  * with a glow. Columns holding a CVE newly exploited in the last 72 hours get the site's halo and
  * ring. Each tier is one dashed path, which keeps the file small.
- * `onePulse` marks only the group that stands highest, for a picture too small to show them all.
  */
-function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts: { labels?: number; axis?: boolean; id: string; glow?: number; onePulse?: boolean }): { svg: string; slotHours: number; fresh: number; rings: Ring[] } {
+function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts: { labels?: number; axis?: boolean; id: string; glow?: number }): { svg: string; slotHours: number; fresh: number } {
   const hourly = stats.hourly;
   const start = Date.parse(hourly.start);
   const per = Math.max(1, Math.ceil((hourly.counts.length * WF_PITCH) / w));
@@ -1040,11 +1038,6 @@ function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts:
       last.half = (r - l) / 2;
     } else rings.push({ ...s });
   }
-  if (opts.onePulse && rings.length) {
-    const top = rings.reduce((a, r) => (r.cy < a.cy ? r : a));
-    rings.splice(0, rings.length, top);
-    spots.splice(0, spots.length, top);
-  }
   for (const s of spots) b += `<circle cx="${r1(s.cx)}" cy="${r1(s.cy)}" r="${r1(WF_HALO_R + s.half)}" fill="url(#${opts.id}-halo)"/>`;
   const noiseQuiet = T.wfQuiet;
   b += `<path d="${paths.quiet}" stroke="${noiseQuiet}" ${dash}/>`;
@@ -1095,7 +1088,7 @@ function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts:
       }
     }
   }
-  return { svg: b, slotHours: per, fresh: freshCol.reduce((s, n) => s + n, 0), rings };
+  return { svg: b, slotHours: per, fresh: freshCol.reduce((s, n) => s + n, 0) };
 }
 
 /** The site's waterfall legend: a short dash per tier, and the ring for newly exploited CVEs. */
@@ -1368,42 +1361,7 @@ function surfaces(T: Theme): string {
 }
 
 // ------------------------------------------------------------------------------------------------
-// 8. Social preview (dark only; rendered to PNG by render.mjs)
-// ------------------------------------------------------------------------------------------------
-
-function socialPreview(): string {
-  const T = THEMES[0];
-  const W = 1280;
-  const H = 640;
-  // The site's hero background: a line grid that fades in from the left and a lime glow top right.
-  let b =
-    `<defs><pattern id="og-grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity="0.045"/></pattern>` +
-    `<linearGradient id="og-fade"><stop offset="0.15" stop-color="#000"/><stop offset="0.6" stop-color="#fff"/></linearGradient><mask id="og-mask">${rect(0, 0, W, H, 0, 'url(#og-fade)')}</mask>` +
-    `<radialGradient id="og-lime" gradientUnits="userSpaceOnUse" cx="${W * 0.92}" cy="0" r="480"><stop offset="0" stop-color="${T.accent}" stop-opacity="0.15"/><stop offset="1" stop-color="${T.accent}" stop-opacity="0"/></radialGradient></defs>` +
-    rect(0, 0, W, H, 0, T.bg) +
-    rect(0, 0, W, H, 0, 'url(#og-lime)') +
-    rect(0, 0, W, H, 0, 'url(#og-grid)', undefined, 'mask="url(#og-mask)"');
-  b += mark(66, 48, 100, T.accent);
-  b += wordmark(180, 121, 68, T.text, -2)[0];
-  b += text(74, 222, 'Every CVE gets a verdict.', { size: 70, weight: 700, font: 'display', fill: T.text, ls: -2.1 });
-  b += text(74, 298, 'Every verdict comes with receipts.', { size: 70, weight: 700, font: 'display', fill: T.accent, ls: -2.1 });
-
-  // The real waterfall, edge to edge, scaled up so a tick still reads at the size LinkedIn shows.
-  const k = 2.5;
-  const top = 372;
-  const wf = waterfall({ ...T, wfQuiet: mix(T.wfQuiet, T.muted, 0.72) }, 0, 0, W / k, (H - top) / k, { id: 'og', glow: 1.6, onePulse: true });
-  b += `<g transform="translate(0 ${top}) scale(${k})">${wf.svg}</g>`;
-  // One pulse, as on the site, around the newly exploited CVEs that stand highest.
-  const hero = wf.rings.at(0);
-  if (hero) {
-    const [cx, cy] = [r1(hero.cx * k), r1(top + hero.cy * k)];
-    for (const [r, w, o] of [[44, 2.5, 0.6], [64, 1.5, 0.3]]) b += `<circle cx="${cx}" cy="${cy}" r="${r1(hero.half * k + r)}" fill="none" stroke="${T.exploited}" stroke-width="${w}" opacity="${o}"/>`;
-  }
-  return svgDoc(W, H, 'CVErdict social preview', 'CVErdict: every CVE gets a verdict, every verdict comes with receipts.', b);
-}
-
-// ------------------------------------------------------------------------------------------------
-// 9. The dependency check in a terminal, on a real public repository
+// 8. The dependency check in a terminal, on a real public repository
 // ------------------------------------------------------------------------------------------------
 
 /** OWASP NodeGoat, an intentionally vulnerable app, at a pinned commit, so the image can be made again. */
@@ -1520,8 +1478,6 @@ for (const T of THEMES) {
   write(`surfaces-${T.name}.svg`, surfaces(T));
   write(`check-terminal-${T.name}.svg`, terminal(T, demo));
 }
-// The share card is a fixed picture: it is redrawn, with the run's data, only when asked.
-if (process.argv.includes('--card')) write('social-preview.svg', socialPreview());
 console.log(written.join('\n'));
 console.log(`\ndata: run of ${RUN} (${meta.score_model}); example ${ex.id} = ${ex.score.value}`);
 console.log(`demo: ${DEMO.owner}/${DEMO.repo} ${fmt(demo.checked)} packages, ${JSON.stringify(demo.groups)}`);
