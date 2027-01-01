@@ -6,9 +6,10 @@ hand-edit the files in `docs/assets/`; change a script and run it again.
 
 | Command | Writes | Needs |
 | --- | --- | --- |
-| `npm run brand` | `docs/assets/*-dark.svg`, `social-preview.svg` | nothing beyond `npm ci`; reads the live data branch, and OWASP NodeGoat's lockfile at a pinned commit for `check-terminal-*` |
+| `npm run brand` | `docs/assets/*-dark.svg` | nothing beyond `npm ci`; reads the live data branch, and OWASP NodeGoat's lockfile at a pinned commit for `check-terminal-*` |
 | `npm run brand -- --data <dir>` | the same, from a local data tree (`site/public/data`, a pipeline `--out`) | |
-| `node tools/brand/render.mjs` | `docs/assets/social-preview.png` (1280x640) | Playwright with Chromium |
+| `npm run brand -- --card` | also `social-preview.svg`, the share card; without the flag it stays as it is | |
+| `node tools/brand/render.mjs` | `docs/assets/social-preview.png` (1280x640) and `site/public/og/site.png` (1200x630); then run `node tools/og/render.mjs` to update its hash | Playwright with Chromium |
 | `node tools/brand/render.mjs --preview <dir>` | also every SVG as a 2x PNG on GitHub's light and dark page colours, to check by eye | Playwright |
 | `node tools/brand/screens.mjs --url <site>` | `docs/assets/screens/*.webp`, `docs/assets/demo-dark.gif` and `docs/assets/check-repo-dark.gif` from a running production build | Playwright, ffmpeg, git |
 | `node tools/brand/metrics.mjs` | `tools/brand/metrics.json`, the font widths `build.ts` lays text out with; only when the fonts change | Playwright |

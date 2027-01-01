@@ -1,5 +1,6 @@
 // Renders docs/assets/social-preview.svg to docs/assets/social-preview.png (1280x640) for the
-// repository's social preview (Settings, General, Social preview). With --preview <dir> it also
+// repository's social preview (Settings, General, Social preview), and the same picture to
+// site/public/og/site.png (1200x630) for links to the site. With --preview <dir> it also
 // renders every SVG in docs/assets/ at 2x on GitHub's light and dark page colours, loaded through
 // <img> as GitHub shows them, so they can be checked by eye. Needs Playwright with Chromium:
 //   node tools/brand/render.mjs [--preview <dir>]
@@ -10,7 +11,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ASSETS = join(HERE, '..', '..', 'docs', 'assets');
+const ROOT = join(HERE, '..', '..');
+const ASSETS = join(ROOT, 'docs', 'assets');
 const require = createRequire(import.meta.url);
 let chromium;
 try {
@@ -35,8 +37,22 @@ async function shot(file, out, { scale, bg, width }) {
   await page.close();
 }
 
+/** The site's own share card: the same picture, 630 high with the sides trimmed to 1200. */
+async function siteCard() {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  const html = join(TMP, 'card.html');
+  writeFileSync(html, `<body style="margin:0;overflow:hidden"><img id="i" src="${pathToFileURL(join(ASSETS, 'social-preview.svg'))}" style="display:block;width:1260px;margin-left:-30px"></body>`);
+  await page.goto(pathToFileURL(html).href);
+  await page.waitForFunction(() => { const i = document.getElementById('i'); return i.complete && i.naturalWidth > 0; });
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: join(ROOT, 'site', 'public', 'og', 'site.png') });
+  await page.close();
+}
+
 await shot('social-preview.svg', join(ASSETS, 'social-preview.png'), { scale: 1, bg: '#0a0b0d', width: 1280 });
 console.log('wrote docs/assets/social-preview.png');
+await siteCard();
+console.log('wrote site/public/og/site.png; now run node tools/og/render.mjs to update its hash');
 
 if (preview) {
   mkdirSync(preview, { recursive: true });

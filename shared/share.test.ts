@@ -509,7 +509,7 @@ describe('share images', () => {
       expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
       expect(png.subarray(12, 16).toString('latin1')).toBe('IHDR');
       expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([SHARE_IMAGE_WIDTH, SHARE_IMAGE_HEIGHT]);
-      expect(png.length).toBeLessThan(120_000);
+      expect(png.length).toBeLessThan(500_000);
       expect(img.alt).not.toContain('\u2014');
     }
   });

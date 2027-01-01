@@ -5,6 +5,7 @@
  *   npm run brand                          # reads the live data branch
  *   npm run brand -- --data <dir>          # or a local data tree (its v1/ folder or the folder above)
  *   npm run brand -- --data <dir> --out <dir>   # and write somewhere else
+ *   npm run brand -- --card                # also redraw the share card, which otherwise never changes
  *
  * Every number in the images comes from the data (meta.json, stats.json, receipts.json,
  * batches.json and one CVE shard) or from the code (shared/model.ts, shared/contract.ts), and each
@@ -955,14 +956,22 @@ function spikeLabels(): { at: number; text: string }[] {
     });
 }
 
+/** Where the ring around newly exploited ticks goes: its centre, and half its span. */
+interface Ring {
+  cx: number;
+  cy: number;
+  half: number;
+}
+
 /**
  * The signal waterfall as the site draws it (site/src/components/Waterfall.tsx): one column per
  * time slot, LED-style ticks of 2 units every 3, height by the square root of the count, noise
  * (Quiet, then Watch) at the bottom and the passed ticks (Likely next, then Exploited) lit on top
  * with a glow. Columns holding a CVE newly exploited in the last 72 hours get the site's halo and
  * ring. Each tier is one dashed path, which keeps the file small.
+ * `onePulse` marks only the group that stands highest, for a picture too small to show them all.
  */
-function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts: { labels?: number; axis?: boolean; id: string; glow?: number }): { svg: string; slotHours: number; fresh: number } {
+function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts: { labels?: number; axis?: boolean; id: string; glow?: number; onePulse?: boolean }): { svg: string; slotHours: number; fresh: number; rings: Ring[] } {
   const hourly = stats.hourly;
   const start = Date.parse(hourly.start);
   const per = Math.max(1, Math.ceil((hourly.counts.length * WF_PITCH) / w));
@@ -1021,7 +1030,7 @@ function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts:
   b += `<radialGradient id="${opts.id}-halo"><stop offset="0" stop-color="${T.exploited}" stop-opacity="0.5"/><stop offset="0.3" stop-color="${T.exploited}" stop-opacity="0.36"/><stop offset="0.65" stop-color="${T.exploited}" stop-opacity="0.14"/><stop offset="1" stop-color="${T.exploited}" stop-opacity="0"/></radialGradient></defs>`;
   b += `<rect x="${x0}" y="${base + 1}" width="${w}" height="1" fill="${T.border}"/>`;
   // One ring per group of neighbouring columns, as the site draws them.
-  const rings: { cx: number; cy: number; half: number }[] = [];
+  const rings: Ring[] = [];
   for (const s of spots) {
     const last = rings[rings.length - 1];
     if (last && Math.abs(s.cx - last.cx) < WF_RING_R) {
@@ -1030,6 +1039,11 @@ function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts:
       last.cx = (l + r) / 2;
       last.half = (r - l) / 2;
     } else rings.push({ ...s });
+  }
+  if (opts.onePulse && rings.length) {
+    const top = rings.reduce((a, r) => (r.cy < a.cy ? r : a));
+    rings.splice(0, rings.length, top);
+    spots.splice(0, spots.length, top);
   }
   for (const s of spots) b += `<circle cx="${r1(s.cx)}" cy="${r1(s.cy)}" r="${r1(WF_HALO_R + s.half)}" fill="url(#${opts.id}-halo)"/>`;
   const noiseQuiet = T.wfQuiet;
@@ -1081,7 +1095,7 @@ function waterfall(T: Theme, x0: number, y0: number, w: number, h: number, opts:
       }
     }
   }
-  return { svg: b, slotHours: per, fresh: freshCol.reduce((s, n) => s + n, 0) };
+  return { svg: b, slotHours: per, fresh: freshCol.reduce((s, n) => s + n, 0), rings };
 }
 
 /** The site's waterfall legend: a short dash per tier, and the ring for newly exploited CVEs. */
@@ -1361,20 +1375,30 @@ function socialPreview(): string {
   const T = THEMES[0];
   const W = 1280;
   const H = 640;
-  let b = frame(T, W, H, 'og').replace(/rx="20"/g, 'rx="0"');
-  b += mark(80, 74, 88, T.accent);
-  b += wordmark(190, 140, 72, T.text, -1.5)[0];
-  b += text(80, 250, 'Every CVE gets a verdict.', { size: 56, weight: 700, font: 'display', fill: T.text, ls: -1.4 });
-  b += text(80, 318, 'Every verdict comes with receipts.', { size: 56, weight: 700, font: 'display', fill: T.accent, ls: -1.4 });
-  b += text(80, 372, 'Open-source CVE triage from CISA KEV, EPSS and public exploit feeds.', { size: 26, fill: T.muted });
-  let x = 80;
-  for (const t of ['exploited', 'likely', 'watch', 'quiet'] as Tier[]) {
-    b += rect(x, 408, 18, 18, 4, t === 'quiet' ? T.faintUi : T[t]);
-    b += text(x + 28, 424, TIER_NAME[t], { size: 24, fill: T.text });
-    x += 28 + measure(TIER_NAME[t], 24) + 40;
+  // The site's hero background: a line grid that fades in from the left and a lime glow top right.
+  let b =
+    `<defs><pattern id="og-grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity="0.045"/></pattern>` +
+    `<linearGradient id="og-fade"><stop offset="0.15" stop-color="#000"/><stop offset="0.6" stop-color="#fff"/></linearGradient><mask id="og-mask">${rect(0, 0, W, H, 0, 'url(#og-fade)')}</mask>` +
+    `<radialGradient id="og-lime" gradientUnits="userSpaceOnUse" cx="${W * 0.92}" cy="0" r="480"><stop offset="0" stop-color="${T.accent}" stop-opacity="0.15"/><stop offset="1" stop-color="${T.accent}" stop-opacity="0"/></radialGradient></defs>` +
+    rect(0, 0, W, H, 0, T.bg) +
+    rect(0, 0, W, H, 0, 'url(#og-lime)') +
+    rect(0, 0, W, H, 0, 'url(#og-grid)', undefined, 'mask="url(#og-mask)"');
+  b += mark(66, 48, 100, T.accent);
+  b += wordmark(180, 121, 68, T.text, -2)[0];
+  b += text(74, 222, 'Every CVE gets a verdict.', { size: 70, weight: 700, font: 'display', fill: T.text, ls: -2.1 });
+  b += text(74, 298, 'Every verdict comes with receipts.', { size: 70, weight: 700, font: 'display', fill: T.accent, ls: -2.1 });
+
+  // The real waterfall, edge to edge, scaled up so a tick still reads at the size LinkedIn shows.
+  const k = 2.5;
+  const top = 372;
+  const wf = waterfall({ ...T, wfQuiet: mix(T.wfQuiet, T.muted, 0.72) }, 0, 0, W / k, (H - top) / k, { id: 'og', glow: 1.6, onePulse: true });
+  b += `<g transform="translate(0 ${top}) scale(${k})">${wf.svg}</g>`;
+  // One pulse, as on the site, around the newly exploited CVEs that stand highest.
+  const hero = wf.rings.at(0);
+  if (hero) {
+    const [cx, cy] = [r1(hero.cx * k), r1(top + hero.cy * k)];
+    for (const [r, w, o] of [[44, 2.5, 0.6], [64, 1.5, 0.3]]) b += `<circle cx="${cx}" cy="${cy}" r="${r1(hero.half * k + r)}" fill="none" stroke="${T.exploited}" stroke-width="${w}" opacity="${o}"/>`;
   }
-  b += waterfall(T, 80, 466, W - 160, 114, { id: 'og' }).svg;
-  b += text(W - 80, 140 - 26, BRAND.siteUrl.replace('https://', ''), { size: 26, font: 'mono', weight: 500, fill: T.muted, anchor: 'end' });
   return svgDoc(W, H, 'CVErdict social preview', 'CVErdict: every CVE gets a verdict, every verdict comes with receipts.', b);
 }
 
@@ -1496,7 +1520,8 @@ for (const T of THEMES) {
   write(`surfaces-${T.name}.svg`, surfaces(T));
   write(`check-terminal-${T.name}.svg`, terminal(T, demo));
 }
-write('social-preview.svg', socialPreview());
+// The share card is a fixed picture: it is redrawn, with the run's data, only when asked.
+if (process.argv.includes('--card')) write('social-preview.svg', socialPreview());
 console.log(written.join('\n'));
 console.log(`\ndata: run of ${RUN} (${meta.score_model}); example ${ex.id} = ${ex.score.value}`);
 console.log(`demo: ${DEMO.owner}/${DEMO.repo} ${fmt(demo.checked)} packages, ${JSON.stringify(demo.groups)}`);
