@@ -1,0 +1,1468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>https://cverdict-psi.vercel.app/feeds/signal.xml</id>
+<title type="text">CVErdict · exploited and likely-next CVEs</title>
+<subtitle type="text">Every CVE gets a verdict. Every verdict comes with receipts.</subtitle>
+<link rel="self" type="application/atom+xml" href="https://cverdict.dev/feeds/signal.xml"/>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/"/>
+<updated>2027-01-01T11:31:05.100Z</updated>
+<author><name>CVErdict</name><uri>https://github.com/markusweldon/cverdict</uri></author>
+<generator uri="https://github.com/markusweldon/cverdict">cverdict-pipeline</generator>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-149358/exploited</id>
+<title type="text">CVE-2026-149358 · CAREL Industries S.p.A. boss · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-149358"/>
+<updated>2027-01-01T11:31:05.100Z</updated>
+<published>2027-01-01T11:31:05.100Z</published>
+<category term="exploited"/>
+<category term="ENISA"/>
+<summary type="text">Exploited · score 97/100. CISA KEV · added Dec 29, 2026 · due Jan 1; Critical 9.3 · network (v4.0); KEV due Jan 1 · 1 day ago; CISA asks for forensic triage (BOD 26-04)</summary>
+<content type="text">Predictable privileged account credentials in CAREL boss supervisors
+
+CAREL boss, boss one and boss micro before Service Pack 1.15.0, and CAREL boss mini before Service Pack 1.15.0 hotfix 20260501, contain a built-in privileged service account with predictable credentials. An unauthenticated remote attacker with network access to the web management interface can obtain administrative access to the supervisor. Exploitation was observed in November 2026.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-163527/likely</id>
+<title type="text">CVE-2026-163527 · Project-MONAI MONAI Label · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-163527"/>
+<updated>2026-12-31T13:03:20.053Z</updated>
+<published>2026-12-31T13:03:20.053Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 50/100. Critical 9.3 · network (v4.0); Fast lane: network, CVSS 9.3, no SSVC yet, product in KEV; Product in KEV (×1): Project MONAI MONAI Label; Part of VulnCheck bulk release · Dec 31 (229)</summary>
+<content type="text">MONAI Label 0.1.0 before 0.8.9 Unauthenticated Access via Insecure Default Bind Address
+
+MONAI Label 0.1.0 before 0.8.9 contains an insecure default initialization vulnerability that allows unauthenticated attackers to access the server because start_server binds to all interfaces while MONAI_LABEL_AUTH_ENABLE defaults to false. Attackers with network access can read and modify studies, images and labels through datastore endpoints and invoke administrative API operations.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160777/exploited</id>
+<title type="text">CVE-2026-160777 · Halo Service Solutions HaloPSA · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160777"/>
+<updated>2026-12-31T00:00:00.000Z</updated>
+<published>2026-12-28T21:24:52.319Z</published>
+<category term="exploited"/>
+<category term="VulnCheck"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 31, 2026 · due Jan 3; 2 PoC repos (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact</summary>
+<content type="text">HaloPSA &lt; 2.250.115 and Beta &lt; 2.264.9 Unauthenticated Authentication Bypass via Slack Import in /api/Tickets
+
+HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose sqllookup value runs arbitrary SQL as the HaloPSA database login, to create an Administrator API application, reset administrator passwords, and delete tickets.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-158540/likely</id>
+<title type="text">CVE-2026-158540 · Tenda AC8 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-158540"/>
+<updated>2026-12-30T18:58:23.436Z</updated>
+<published>2026-12-23T16:30:15.809Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 30, 2026; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda AC8 setWizard stack-based overflow
+
+A vulnerability was found in Tenda AC8 02.03.01.90_multi. Affected is an unknown function of the file /goform/setWizard. Performing a manipulation of the argument wifiSSID/wifiPwd results in stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-161499/likely</id>
+<title type="text">CVE-2026-161499 · Netis WF2419E · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-161499"/>
+<updated>2026-12-30T18:56:42.082Z</updated>
+<published>2026-12-29T17:30:14.650Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Dec 30, 2026; CISA SSVC: total technical impact; Vendor in KEV (×1): Netis</summary>
+<content type="text">Netis WF2419E Diagnostic Tools cscripts network_test_sh os command injection
+
+A vulnerability was detected in Netis WF2419E 2.2.40982/3.2.40537. This issue affects the function network_test_sh of the file /bin/cscripts of the component Diagnostic Tools. The manipulation of the argument tools_ip_url results in os command injection. The attack can be launched remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-162357/likely</id>
+<title type="text">CVE-2026-162357 · Ubiquiti Inc Cloud Keys · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-162357"/>
+<updated>2026-12-30T13:19:42.000Z</updated>
+<published>2026-12-30T08:18:30.247Z</published>
+<category term="likely"/>
+<category term="Ubiquiti"/>
+<summary type="text">Likely next · score 62/100. 2 PoC repos (2 vetted), unverified, may be malware; Critical 9.0 · network (v3.1); CISA SSVC: total technical impact; Vendor in KEV (×4): Ubiquiti</summary>
+<content type="text">A malicious actor with access to the network could, under certain conditions, exploit a Session Isolation vulnerability found in UniFi OS to bypass authentication and gain unauthorized access to the host device.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-162129/likely</id>
+<title type="text">CVE-2026-162129 · Vantiva SBG10 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-162129"/>
+<updated>2026-12-30T11:30:15.119Z</updated>
+<published>2026-12-30T11:30:15.119Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 10.0 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Vantiva SBG10 CM Web UI credential handler libarris_web.so cmWEB_ValidCredential stack-based overflow
+
+A security flaw has been discovered in Vantiva SBG10 9.1.103AA72. This issue affects the function cmWEB_ValidCredential in the library libarris_web.so of the component CM Web UI credential handler. Performing a manipulation of the argument credential results in stack-based buffer overflow. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The vendor explains: &quot;The cited SURFboard device is no longer supported or in production and is not sold through our authorized retail channels. Units may still be available through third-party sellers; however, such sales do not change the device&apos;s support status or extend its product lifecycle. Because the device is out of support, we do not provide ongoing maintenance, security updates, or firmware updates for it. We recommend replacing it with a currently supported product.&quot; This vulnerability only affects products that are no longer supported by the maintainer.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-162164/likely</id>
+<title type="text">CVE-2026-162164 · meteor meteor · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-162164"/>
+<updated>2026-12-30T11:03:50.000Z</updated>
+<published>2026-12-29T21:41:07.652Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Meteor before 3.4.4 and 3.5.5 NoSQL Injection via requestLoginTokenForUser selector.id
+
+Meteor before 3.4.4 and 3.5 before 3.5.5 contains a NoSQL injection vulnerability in the accounts-passwordless requestLoginTokenForUser DDP method that allows unauthenticated attackers to inject MongoDB queries via an object-valued selector.id. Attackers can submit $expr predicates over private account fields and use differing 500 and 403 error responses as a Boolean oracle to recover password-reset tokens and TOTP secrets for account takeover.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138348/likely</id>
+<title type="text">CVE-2026-138348 · Apache Software Foundation Apache Pinot · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138348"/>
+<updated>2026-12-30T09:37:53.000Z</updated>
+<published>2026-12-17T09:40:26.823Z</published>
+<category term="likely"/>
+<category term="apache"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×45): Apache; High 8.8 · network (v3.1)</summary>
+<content type="text">Apache Pinot: Unsafe handling of time-series query plans in the server worker
+
+Apache Pinot 1.3.0 through 1.6.0 accepts unregistered plan-node types during time-series worker plan deserialization and allows Groovy script functions in time-series leaf expressions. A caller who can submit plans to a worker configured to execute those expressions could run code with the privileges of the Pinot server process. Code execution was reported on version 1.6.0.
+Restrict inbound access to each server’s query-worker port to trusted Pinot workloads. Where both multi-stage SQL and time-series execution can be disabled, set pinot.multistage.engine.enabled=false on every server and restart the servers. Disabling time-series queries on the broker alone leaves the worker decoder reachable.
+Apache Pinot 1.6.1, released on December 16, 2026, is the first release containing the fix. Users running Apache Pinot 1.3.0 through 1.6.0 should upgrade to 1.6.1.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-157840/likely</id>
+<title type="text">CVE-2026-157840 · Linux Linux · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-157840"/>
+<updated>2026-12-30T02:12:25.000Z</updated>
+<published>2026-12-29T11:53:21.738Z</published>
+<category term="likely"/>
+<category term="Linux"/>
+<summary type="text">Likely next · score 56/100. 5 PoC repos (4 vetted), unverified, may be malware; Critical 9.8 · network (v3.1); Vendor in KEV (×33): Linux; Part of Linux kernel patch day · Dec 29 (307)</summary>
+<content type="text">ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4
+
+In the Linux kernel, the following vulnerability has been resolved:
+
+ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4
+
+tcp_v4_err() and udp_err() look up the socket that sent the quoted
+packet by its IPv4 address fields, and can find an IPv6 socket that
+never sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder
+(127.0.0.6) in those fields, which a remote sender can write in the
+quoted header, and a UDP socket bound to :: is found by port alone.
+
+The IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed
+caches an IPv4 route in it, which the next IPv6 transmit reads as an
+rt6_info, 32 bytes past the end of the rtable:
+
+BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020
+Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239
+
+A destination unreachable aborts a pending IPv6 handshake, and
+ipv4_sk_update_pmtu() reads a cached rt6_info as an rtable.
+
+This is remotely reachable in at least three ways. A TCP child that
+cookie_v6_check()…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-107101/exploited</id>
+<title type="text">CVE-2026-107101 · Trellix Trellix HX Console · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-107101"/>
+<updated>2026-12-30T00:00:00.000Z</updated>
+<published>2026-12-14T19:34:50.574Z</published>
+<category term="exploited"/>
+<category term="trellix"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 30, 2026 · due Jan 2; Critical 9.2 · network (v4.0); Product in KEV (×2): Trellix HX Console; EPSS 1.3% · 73rd pct</summary>
+<content type="text">An authentication bypass via host header injection vulnerability, exists in HX version 10.0.5. It leads to the attacker gaining the protected information.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-107105/exploited</id>
+<title type="text">CVE-2026-107105 · Trellix Trellix HX Console · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-107105"/>
+<updated>2026-12-30T00:00:00.000Z</updated>
+<published>2026-12-14T19:31:07.098Z</published>
+<category term="exploited"/>
+<category term="trellix"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 30, 2026 · due Jan 2; Critical 9.2 · network (v4.0); Product in KEV (×2): Trellix HX Console; EPSS 1.4% · 74th pct</summary>
+<content type="text">An unauthenticated remote attacker with access to an HX Console 10.0.5, may send specially-crafted data to the HX console which bypasses all authorization controls across the application. This bypass enables uploading arbitrary files to the security content update directory with no restrictions.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-13403/exploited</id>
+<title type="text">CVE-2026-13403 · Trellix Trellix HX Console · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-13403"/>
+<updated>2026-12-30T00:00:00.000Z</updated>
+<published>2026-12-14T19:30:02.692Z</published>
+<category term="exploited"/>
+<category term="trellix"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 30, 2026 · due Jan 2; Critical 10.0 · network (v4.0); Product in KEV (×2): Trellix HX Console; EPSS 3.2% · 88th pct</summary>
+<content type="text">An unauthenticated user executes arbitrary commands on the Trellix HX Console 10.0.5, it exposes a PDF generation endpoint and that can be accessed without authentication by supplying an arbitrary code query parameter which causes the server side request forgery.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-145930/exploited</id>
+<title type="text">CVE-2026-145930 · Linux Linux · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145930"/>
+<updated>2026-12-30T00:00:00.000Z</updated>
+<published>2026-12-16T15:12:16.406Z</published>
+<category term="exploited"/>
+<category term="Linux"/>
+<summary type="text">Exploited · score 100/100. Listed in ENISA EU KEV · added Dec 30, 2026; 32 PoC repos (32 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×33): Linux</summary>
+<content type="text">tls: set the copy cursor before cloning plaintext
+
+In the Linux kernel, the following vulnerability has been resolved:
+
+tls: set the copy cursor before cloning plaintext
+
+tls_sw_sendmsg_locked() copies into the open record by cloning space
+with tls_clone_plaintext_msg() and filling it with
+sk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak
+as left by whatever last added to the record. The copy trusts other
+paths to leave that cursor in the right state, and they have not.
+
+Since commit d829e9c4112b (&quot;tls: convert to generic sk_msg interface&quot;),
+the path that adds the caller&apos;s own pages (sendpage, later splice) did
+not move sg.curr, so the next copy wrote into those pages. Commit
+c5a595000e26 (&quot;net: tls, update curr on splice as well&quot;) fixed that by
+making the splice path leave sg.curr at sg.end with copybreak 0. That
+is only correct if the clone adds a new element. sk_msg_clone() instead
+grows the last element when the cloned range is contiguous with it, so
+sg.end does not move, and the copy starts at an unused slot,…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-149566/exploited</id>
+<title type="text">CVE-2026-149566 · VMware VMware vCenter · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-149566"/>
+<updated>2026-12-30T00:00:00.000Z</updated>
+<published>2026-12-17T16:55:06.198Z</published>
+<category term="exploited"/>
+<category term="vmware"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 30, 2026 · due Jan 2; Product in KEV (×2): Broadcom VMware vCenter; EPSS 4.5% · 92nd pct; CISA SSVC: total technical impact</summary>
+<content type="text">VMware vCenter sendmail authenticated command-injection vulnerability
+
+VMware vCenter contains an authenticated command-injection vulnerability in the sendmail workflow. A malicious actor with network access to vCenter and administrative privileges may be able to run arbitrary commands on vCenter.
+VMware vCenter 9.1.x.x: fixed in 9.1.2.0100
+VMware vCenter 9.0.x.x: affected (see advisory for remediation)
+VMware vCenter 8.0: fixed in 8.0 U3n
+VMware Cloud Foundation (vCenter) 5.x: affected (see advisory for remediation)
+VMware Telco Cloud Platform (vCenter) 3.0: affected (see advisory for remediation)
+VMware Telco Cloud Platform (vCenter) 4.x: affected (see advisory for remediation)
+VMware Telco Cloud Platform (vCenter) 5.0.x: affected (see advisory for remediation)
+VMware Telco Cloud Platform (vCenter) 5.1.x: affected (see advisory for remediation)
+VMware Telco Cloud Platform (vCenter) 5.2: affected (see advisory for remediation)
+VMware Telco Cloud Infrastructure (vCenter) 3.0: affected (see advisory for remediation)</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160619/exploited</id>
+<title type="text">CVE-2026-160619 · PaperCut NG, MF · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160619"/>
+<updated>2026-12-30T00:00:00.000Z</updated>
+<published>2026-12-28T23:17:01.480Z</published>
+<category term="exploited"/>
+<category term="PaperCut"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 30, 2026 · due Jan 2; 2 PoC repos (1 vetted), unverified, may be malware; Critical 9.2 · network (v4.0); Product in KEV (×7): PaperCut NG/MF</summary>
+<content type="text">Under some circumstances, a PaperCut MF device integration will deserialize untrusted data.
+This allows an unauthenticated attacker with network access and the ability to write a crafted file into a sensitive location to execute arbitrary code with the privileges of the application server.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-94182/exploited</id>
+<title type="text">CVE-2026-94182 · PaperCut PaperCut NG/MF · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-94182"/>
+<updated>2026-12-30T00:00:00.000Z</updated>
+<published>2026-12-10T05:08:12.772Z</published>
+<category term="exploited"/>
+<category term="PaperCut"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 30, 2026 · due Jan 2; 2 PoC repos (2 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); Product in KEV (×6): PaperCut NG/MF</summary>
+<content type="text">PaperCut NG/MF: Improper authorization in XMLRPC endpoint
+
+A weak authentication vulnerability exists in PaperCut NG/MF’s XML-RPC system. Under some circumstances an attacker can obtain a valid token which may then be used to abuse restricted functionality.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160616/exploited</id>
+<title type="text">CVE-2026-160616 · PaperCut NG, MF · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160616"/>
+<updated>2026-12-30T00:00:00.000Z</updated>
+<published>2026-12-28T23:24:06.325Z</published>
+<category term="exploited"/>
+<category term="PaperCut"/>
+<summary type="text">Exploited · score 90/100. CISA KEV · added Dec 30, 2026 · due Jan 13; Product in KEV (×6): PaperCut NG/MF; High 7.1 · network (v4.0); KEV due Jan 13 · in 11 days</summary>
+<content type="text">Configuration can be changed by non-privileged users
+
+An external API in PaperCut MF/NG doesn’t enforce all permission checks.
+This can allow an authenticated, non-privileged attacker with network access to the API to modify restricted configuration and integration settings as well as remove security controls.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160618/exploited</id>
+<title type="text">CVE-2026-160618 · PaperCut NG, MF · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160618"/>
+<updated>2026-12-30T00:00:00.000Z</updated>
+<published>2026-12-28T23:30:52.276Z</published>
+<category term="exploited"/>
+<category term="PaperCut"/>
+<summary type="text">Exploited · score 90/100. CISA KEV · added Dec 30, 2026 · due Jan 13; Product in KEV (×6): PaperCut NG/MF; KEV due Jan 13 · in 11 days; EPSS 1.0% · 65th pct · day 4, too new to trust</summary>
+<content type="text">Scan destination validation
+
+PaperCut MF does not adequately validate the destination folder supplied with scan jobs submitted through an external API.
+On servers with a scan-to-folder action configured, this allows an attacker with privileged access and network access to the API to write files with attacker-controlled content to any folder writable by the Application Server account.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155543/likely</id>
+<title type="text">CVE-2026-155543 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155543"/>
+<updated>2026-12-29T21:33:46.994Z</updated>
+<published>2026-12-28T21:41:20.467Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Stash::Context versions before 3.107 for Perl allow request data to call class methods and run Perl by assigning to a member of a string
+
+Template::Stash::Context versions before 3.107 for Perl allow request data to call class methods and run Perl by assigning to a member of a string.
+
+Template::Stash::Context is an experimental stash, selected with the STASH option, that lets templates choose list or scalar context.
+
+_assign() treats any value that is not a hash or a list as an object, a plain string included. An assignment to a member of a string therefore calls that member as a class method of the package the string names, with the assigned value as its argument. Where request data supplies the string, the member name and the assigned value, it chooses the class, the method and the argument.
+
+A remote user can call Template::Document-&gt;new() and run arbitrary Perl with EVAL_PERL disabled.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155545/likely</id>
+<title type="text">CVE-2026-155545 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155545"/>
+<updated>2026-12-29T21:30:46.655Z</updated>
+<published>2026-12-28T21:41:57.130Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.1 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Plugin::Datafile versions before 3.107 for Perl allow templates to read Perl package variables via PerlIO layers in the encoding option
+
+Template::Plugin::Datafile versions before 3.107 for Perl allow templates to read Perl package variables via PerlIO layers in the encoding option.
+
+Template::Plugin::Datafile constructs records from a simple data file.
+
+new() places the encoding option inside an :encoding() layer of the open() mode without checking it. A value such as UTF-8):scalar( closes that layer early and adds a :scalar layer, which reads the Perl package variable named by the file name instead.
+
+A template author can print package variables the application never passed to the template, such as keys or passwords loaded at startup.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155547/likely</id>
+<title type="text">CVE-2026-155547 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155547"/>
+<updated>2026-12-29T21:28:23.368Z</updated>
+<published>2026-12-28T21:42:41.979Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Document versions before 3.107 for Perl allow templates to plant blocks in cached templates that run in other users&apos; pages via blocks()
+
+Template::Document versions before 3.107 for Perl allow templates to plant blocks in cached templates that run in other users&apos; pages via blocks().
+
+Template::Document is the compiled template object, which the provider caches and shares between requests.
+
+blocks() returns the document&apos;s own table of named blocks rather than a copy, and a template can call it on a cached document, for example one fetched through a VIEW. Processing the document puts that table ahead of the providers when names are looked up, so an entry a template adds replaces the template of that name.
+
+A template author can make every later page that processes the cached document run a block of their choosing, with that request&apos;s variables in scope.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155549/likely</id>
+<title type="text">CVE-2026-155549 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155549"/>
+<updated>2026-12-29T21:26:09.508Z</updated>
+<published>2026-12-28T21:44:25.812Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.1 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::VMethods versions before 3.107 for Perl expose and delete private members via a key argument to the item, exists, defined, delete and sort virtual methods
+
+Template::VMethods versions before 3.107 for Perl expose and delete private members via a key argument to the item, exists, defined, delete and sort virtual methods.
+
+Template::VMethods implements the virtual methods of template variables.
+
+Template Toolkit hides members whose names start with _ or . from templates. The hash methods item, exists, defined and delete, and the field arguments of the list sort method, do not apply that rule to a key passed as an argument. The check in item compares against a copy of the private-name pattern taken before it is set, so it never matches.
+
+Where a template passes a request value as the key, a remote user can read, test for or delete private members of application data, and sort rows by a private field.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155551/likely</id>
+<title type="text">CVE-2026-155551 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155551"/>
+<updated>2026-12-29T21:23:35.601Z</updated>
+<published>2026-12-28T21:45:00.935Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Stash::XS versions before 3.107 for Perl return an object&apos;s hash field in place of a method&apos;s error when the error quotes Perl&apos;s missing-method text
+
+Template::Stash::XS versions before 3.107 for Perl return an object&apos;s hash field in place of a method&apos;s error when the error quotes Perl&apos;s missing-method text.
+
+Template::Stash::XS is the default XS implementation of the Template Toolkit variable store.
+
+When a method called from a template dies with a string, the stash treats the method as missing if Perl&apos;s missing-method text appears anywhere in the error. Nothing checks whether the class defines the method, and the stash falls back to the object&apos;s hash entry of the same name.
+
+A remote user who passes that text to a method which quotes its argument in an error gets the field the method guards, or undef where there is none, instead of the error.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155553/likely</id>
+<title type="text">CVE-2026-155553 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155553"/>
+<updated>2026-12-29T21:21:11.998Z</updated>
+<published>2026-12-28T21:45:30.941Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Filters versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a PerlIO layer in the redirect filter binmode option
+
+Template::Filters versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a PerlIO layer in the redirect filter binmode option.
+
+Template::Filters provides the post-processing filters for template blocks.
+
+The redirect filter passes its binmode option to binmode() unchecked. A :scalar layer naming a package variable, such as the one holding the prefix the code generator writes before every output statement, sends the redirected text into that variable instead of the file.
+
+A template author can plant Perl that runs in every template the process compiles afterwards, including other users&apos; pages.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155555/likely</id>
+<title type="text">CVE-2026-155555 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155555"/>
+<updated>2026-12-29T21:18:20.319Z</updated>
+<published>2026-12-28T21:46:02.870Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Stash::XS versions before 3.107 for Perl read freed memory when a list held in a template variable is used as a variable name
+
+Template::Stash::XS versions before 3.107 for Perl read freed memory when a list held in a template variable is used as a variable name.
+
+Template::Stash::XS is the default XS implementation of the Template Toolkit variable store.
+
+When a template variable holding a list is used as a variable name, do_getset() walks that list as the identifier and passes the argument lists in it to each lookup without holding a reference. A macro called during the lookup can assign to the variable and free arguments still in use, such as the separator list_dot_join() is appending.
+
+A template author can print freed heap memory, including heap pointers, into the page.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155556/likely</id>
+<title type="text">CVE-2026-155556 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155556"/>
+<updated>2026-12-29T21:17:15.076Z</updated>
+<published>2026-12-28T21:46:17.512Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Context versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled by passing a macro reference to INCLUDE
+
+Template::Context versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled by passing a macro reference to INCLUDE.
+
+Template::Context is the runtime context in which templates are processed.
+
+process() treats any code reference as a compiled template and calls it with the live Template::Context. A template can create a reference to one of its own macros, and INCLUDE of that reference binds the macro&apos;s argument to the context.
+
+Through the context a template author can turn EVAL_PERL back on and run arbitrary Perl with the permissions of the rendering process.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155550/likely</id>
+<title type="text">CVE-2026-155550 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155550"/>
+<updated>2026-12-29T21:16:05.065Z</updated>
+<published>2026-12-28T21:44:44.047Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Directive versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a hash with a variable first key in a CALL directive
+
+Template::Directive versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a hash with a variable first key in a CALL directive.
+
+Template::Directive generates the Perl code for template directives.
+
+call() emits the compiled CALL expression as the start of a Perl statement. For a hash such as { $title =&gt; 1 }, Perl parses the opening brace as a bare block, so a following / starts a pattern match that swallows the opening quote of the next string literal, and the rest of that literal compiles as Perl.
+
+A template author can run arbitrary Perl with the permissions of the rendering process.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155561/likely</id>
+<title type="text">CVE-2026-155561 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155561"/>
+<updated>2026-12-29T21:12:48.764Z</updated>
+<published>2026-12-28T21:47:09.146Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Namespace::Constants versions before 3.107 for Perl allow a constant value containing a backslash to run Perl with EVAL_PERL disabled
+
+Template::Namespace::Constants versions before 3.107 for Perl allow a constant value containing a backslash to run Perl with EVAL_PERL disabled.
+
+Template::Namespace::Constants folds CONSTANTS values into templates at compile time.
+
+ident() writes each folded value into the generated Perl as a single-quoted literal, escaping single quotes but not backslashes. A value containing \&apos; ends the literal early, and the rest of the value is compiled as Perl. A template can also build such a value from any constant through a folded virtual method, such as replace().
+
+Whoever supplies a CONSTANTS value, and any template author, can run arbitrary Perl with the permissions of the rendering process.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155567/likely</id>
+<title type="text">CVE-2026-155567 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155567"/>
+<updated>2026-12-29T21:08:29.443Z</updated>
+<published>2026-12-28T21:48:01.303Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Directive versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a double-quoted string with nothing to interpolate
+
+Template::Directive versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a double-quoted string with nothing to interpolate.
+
+Template::Directive generates the Perl code for template directives.
+
+quoted() returns no Perl term for a double-quoted string that yields no items, such as &quot;$&quot;. The operator and operand that follow are joined onto the preceding generated code, so &quot;$&quot; / &apos;...&apos; compiles to a Perl pattern match on the single-quoted text, and a (?{ }) block in it runs as Perl.
+
+A template author can run arbitrary Perl with the permissions of the rendering process.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155603/likely</id>
+<title type="text">CVE-2026-155603 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155603"/>
+<updated>2026-12-29T21:02:33.208Z</updated>
+<published>2026-12-28T21:50:37.102Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Plugins versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled when a chained plugin provider declines a plugin
+
+Template::Plugins versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled when a chained plugin provider declines a plugin.
+
+Template::Plugins loads plugins for the USE directive.
+
+fetch() puts the Template::Context at the front of the caller&apos;s argument list before it knows whether it can serve the request, and leaves it there when it declines. When LOAD_PLUGINS chains two providers and the first declines, the second adds the context again. The plugin then receives it in place of the template&apos;s first argument, so the template can read the private context back from the plugin.
+
+A template author can use that context to run arbitrary Perl with the permissions of the rendering process.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155605/likely</id>
+<title type="text">CVE-2026-155605 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155605"/>
+<updated>2026-12-29T20:54:34.939Z</updated>
+<published>2026-12-28T21:50:51.962Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Provider versions before 3.107 for Perl serve a cached template from outside a per-request INCLUDE_PATH when the requested name spells its relative path
+
+Template::Provider versions before 3.107 for Perl serve a cached template from outside a per-request INCLUDE_PATH when the requested name spells its relative path.
+
+Template::Provider loads and compiles templates for Template Toolkit.
+
+_fetch() caches each compiled file template under its path, the INCLUDE_PATH directory joined with the name, and _fetch_path() looks a requested name up in that cache before searching the INCLUDE_PATH. With a relative directory such as tenants/alice, that cache key is also a valid template name.
+
+Where an application reuses one Template object and picks a relative INCLUDE_PATH per request, such as per tenant, a user who controls the template name can render another tenant&apos;s templates once they are cached.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155606/likely</id>
+<title type="text">CVE-2026-155606 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155606"/>
+<updated>2026-12-29T20:51:37.252Z</updated>
+<published>2026-12-28T21:51:15.201Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Directive versions before 3.107 for Perl leak one request&apos;s variables into later requests when LAST or NEXT is used inside a MACRO
+
+Template::Directive versions before 3.107 for Perl leak one request&apos;s variables into later requests when LAST or NEXT is used inside a MACRO.
+
+Template::Directive generates the Perl code for template directives.
+
+A MACRO body is compiled into an eval between calls that localise and restore the variable stash. A LAST, NEXT or BREAK in the body becomes a Perl loop jump that leaves the eval and the macro before the stash is restored. process() then restores only one level, so the context stays on the request&apos;s stash.
+
+Later requests on the same Template object see the earlier request&apos;s variables, such as a signed-in user&apos;s name or CSRF token, wherever they do not set them themselves.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155610/likely</id>
+<title type="text">CVE-2026-155610 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155610"/>
+<updated>2026-12-29T20:43:41.078Z</updated>
+<published>2026-12-28T21:52:16.309Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Parser versions before 3.107 for Perl allow a template file name containing a line feed to run Perl with EVAL_PERL disabled
+
+Template::Parser versions before 3.107 for Perl allow a template file name containing a line feed to run Perl with EVAL_PERL disabled.
+
+Template::Parser compiles template documents into Perl code.
+
+location() writes the template&apos;s file name unescaped into the #line comment emitted before each directive, which the default FILE_INFO option enables. A line feed in the name ends the comment, so the rest of the name is compiled as Perl. With directive debugging on, _parse() also writes the name unescaped into a single-quoted string, where a quote breaks out the same way.
+
+Someone who can name a file that the application later renders as a template can run arbitrary Perl with the permissions of the rendering process.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155611/likely</id>
+<title type="text">CVE-2026-155611 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155611"/>
+<updated>2026-12-29T20:42:05.051Z</updated>
+<published>2026-12-28T21:52:35.907Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.8 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::VMethods versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a use after free in the list sort method
+
+Template::VMethods versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a use after free in the list sort method.
+
+Template::VMethods implements the virtual methods that templates call on variables.
+
+list.sort reads items from the caller&apos;s live list without holding a reference to them. Sorting a String plugin object runs its output filter, where template code can splice the remaining items out of the list and free them while the sort still uses them. Several other list methods and the List and URL plugins share this pattern.
+
+A template author can crash the rendering process, or place the Template::Context in a freed slot and use it to run arbitrary Perl.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155614/likely</id>
+<title type="text">CVE-2026-155614 · Template-Toolkit · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155614"/>
+<updated>2026-12-29T19:54:00.647Z</updated>
+<published>2026-12-28T21:53:21.889Z</published>
+<category term="likely"/>
+<category term="CPANSec"/>
+<summary type="text">Likely next · score 52/100. Critical 9.1 · network (v3.1); CISA SSVC: public PoC · Dec 29, 2026; CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Template::Filters versions before 3.107 for Perl allow templates to write files outside OUTPUT_PATH via a redirect file name that changes after its check
+
+Template::Filters versions before 3.107 for Perl allow templates to write files outside OUTPUT_PATH via a redirect file name that changes after its check.
+
+Template::Filters implements the post-processing filters for template blocks, including redirect, which writes the output of a FILTER block to a file below OUTPUT_PATH.
+
+The redirect filter rejects a file name containing ../ when the filter is created, but reads the name again only after the FILTER block has run. A name with overloaded stringification, such as a String plugin object or the error exception in a CATCH block, can be extended inside the block, so the name opened is not the name checked. INSERT and USE check and then read their names in the same way.
+
+A template author can create or overwrite any file the rendering process can write, with chosen content.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-161908/likely</id>
+<title type="text">CVE-2026-161908 · xwiki xwiki-platform · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-161908"/>
+<updated>2026-12-29T14:05:48.003Z</updated>
+<published>2026-12-29T14:05:48.003Z</published>
+<category term="likely"/>
+<category term="XWiki"/>
+<summary type="text">Likely next · score 64/100. Critical 9.3 · network (v4.0); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×1): XWiki Platform; CISA SSVC: total technical impact</summary>
+<content type="text">XWiki Platform Notifications Application vulnerable to unauthenticated remote code execution via XWikiUserNotificationsSheet
+
+XWiki Platform is a generic wiki platform. It&apos;s possible for an attacker to exploit XWikiUserNotificationsSheet to inject a script that is executed with the rights of a privileged user, by relying on bad escaping of a document reference. This vulnerability impacts any instance of XWiki since 13.2-rc-1 and can be exploited without an account on the wiki. It allows the attacker to execute arbitrary code, which could compromise the affected system completely.
+
+The vulnerability has been patched in XWiki 16.10.18, 17.10.9 and 18.4.0.
+
+It&apos;s possible to work around the vulnerability by editing the document XWiki.Notifications.Code.XWikiUserNotificationsSheet in object mode and replacing $doc.documentReference with $services.rendering.escape($doc.documentReference, &apos;xwiki/2.1&apos;) everywhere it is passed as the user parameter of a notifications macro, as done in commit 83407dc22ea47d94248a1a07a169c3d0a5ebe27b.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-161903/likely</id>
+<title type="text">CVE-2026-161903 · xwiki xwiki-platform · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-161903"/>
+<updated>2026-12-29T13:41:18.475Z</updated>
+<published>2026-12-29T13:41:18.475Z</published>
+<category term="likely"/>
+<category term="XWiki"/>
+<summary type="text">Likely next · score 64/100. Critical 9.3 · network (v4.0); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×1): XWiki Platform; CISA SSVC: total technical impact</summary>
+<content type="text">XWiki Platform Dashboard Macro vulnerable to remote code execution via dashboard gadget titles
+
+XWiki Platform is a generic wiki platform. The XWiki dashboard template injects the title of an XWiki document in a translation that is then evaluated with the rights of a privileged user (the author of the template), leading to remote code execution. This vulnerability can be exploited by a guest user and impacts all XWiki Standard versions since 3.0-milestone-1.
+
+The vulnerability has been patched in XWiki 18.4.0, 17.10.9 and 16.10.18 by disabling the support of XWiki syntax in dashboard gadget titles.
+
+There is no known workaround except upgrading.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-102738/likely</id>
+<title type="text">CVE-2026-102738 · ZoeyVid NPMplus · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-102738"/>
+<updated>2026-12-29T05:26:07.000Z</updated>
+<published>2026-12-22T20:58:49.393Z</published>
+<category term="likely"/>
+<category term="GitHub_M"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (http · critical) · added Dec 29, 2026: scannable at scale; Critical 10.0 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">NPMplus: Unauthenticated path traversal exposes application secrets
+
+NPMplus is a fork of Nginx Proxy Manager with expanded features. In versions 2025-12-29-b1 up to but not including 2026-07-23-r1, inconsistent trailing slashes in the nginx alias for the local avatar cache allow an unauthenticated remote attacker to read files outside the cache but within its parent directory tree. These files can include JWT signing keys, the user database, and DNS provider credentials, if present. Version 2026-07-23-r1 fixes the issue.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-156125/likely</id>
+<title type="text">CVE-2026-156125 · grokability snipe-it · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-156125"/>
+<updated>2026-12-29T05:24:37.000Z</updated>
+<published>2026-12-19T15:21:00.564Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (http · critical) · added Dec 29, 2026: scannable at scale; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Snipe-IT before 8.8.1 Authentication Bypass via Remote User Header Spoofing
+
+Grokability Snipe-IT before 8.8.1 contains an authentication bypass vulnerability in LoginController::loginViaRemoteUser that allows unauthenticated attackers to log in as any user by spoofing HTTP headers. When login_remote_user_header_name is set to an HTTP_-prefixed value, attackers can send the matching header on GET /login to hijack superuser sessions without MFA or audit logging.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160555/likely</id>
+<title type="text">CVE-2026-160555 · Ccapton brook-web · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160555"/>
+<updated>2026-12-29T05:16:49.000Z</updated>
+<published>2026-12-27T13:42:41.012Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">brook-web through 1.1 Unauthenticated OS Command Injection via /api/addport
+
+brook-web through 1.1 contains an OS command injection vulnerability in the AddPort resource that allows unauthenticated attackers to execute commands via /api/addport. Attackers can inject shell metacharacters into the username or password parameter, which start_service() concatenates into os.system() calls, executing commands as the brook-web process.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160551/likely</id>
+<title type="text">CVE-2026-160551 · shuyudao sadfile · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160551"/>
+<updated>2026-12-29T05:15:55.000Z</updated>
+<published>2026-12-27T13:42:45.513Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">SadFile through 2.0 Authentication Bypass via islogin() Execution After Redirect
+
+SadFile through 2.0 contains an execution after redirect vulnerability in islogin() in function/function.php that allows unauthenticated attackers to bypass authentication because execution continues after redirecting. Attackers can send requests to function/api.php and function/postshare.php to read storage access and secret keys via getPolicyInfo, change the administrator password, rename files, delete storage policies, and create shares.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-161211/exploited</id>
+<title type="text">CVE-2026-161211 · validator validator · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-161211"/>
+<updated>2026-12-29T00:00:00.000Z</updated>
+<published>2026-12-28T21:11:30.633Z</published>
+<category term="exploited"/>
+<category term="GitHub_M"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 29, 2026 · due Jan 1; 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.8 · network (v3.1); CISA SSVC: total technical impact</summary>
+<content type="text">Nu Html Checker: Remote code execution in the checker service through request-supplied schemas
+
+The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. When processing Schematron schemas with bundled Saxon 9.1, an unauthenticated remote attacker could execute commands with the checker service account’s privileges or disclose local files readable by that account. The nu.validator:validator Maven artifact with its declared Saxon-HE dependency blocks command execution through Java extensions but remains affected by local-file disclosure. Standalone command-line use is not affected when only a trusted operator selects schemas, but services that pass untrusted schema locations to the command-line checker or SimpleDocumentValidator are affected. This issue is fixed in version 26.12.22.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-52728/exploited</id>
+<title type="text">CVE-2026-52728 · pluginsGLPI genericobject · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-52728"/>
+<updated>2026-12-29T00:00:00.000Z</updated>
+<published>2026-12-23T18:41:56.054Z</published>
+<category term="exploited"/>
+<category term="GitHub_M"/>
+<summary type="text">Exploited · score 91/100. CISA KEV · added Dec 29, 2026 · due Jan 1; CISA SSVC: total technical impact; High 8.9 · network (v4.0); KEV due Jan 1 · 1 day ago</summary>
+<content type="text">GenericObject: Authenticated RCE via type-name substitution into generated locale PHP file
+
+GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin incorporates a custom object type&apos;s name into generated PHP locale code without safely handling it as data. An authenticated user with permission to update object types can inject PHP that executes on the server. The injection occurs during locale-file generation after a custom type is renamed. Version 2.14.15 fixes the issue.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-154827/likely</id>
+<title type="text">CVE-2026-154827 · monoscope-tech monoscope · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-154827"/>
+<updated>2026-12-28T23:46:29.000Z</updated>
+<published>2026-12-17T02:53:01.865Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 2 PoC repos (2 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Monoscope before 0.6.32 SQL Injection via chart_data_shot query_sql Parameter
+
+Monoscope before 0.6.32 contains an SQL injection vulnerability in the unauthenticated GET /chart_data_shot endpoint that allows remote attackers to run arbitrary SQL via the query_sql parameter. Attackers can supply crafted SQL that executes unparameterized without project_id scoping to read logs, spans, metrics, and other data of every tenant.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-84255/likely</id>
+<title type="text">CVE-2026-84255 · PrivateContent Free · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-84255"/>
+<updated>2026-12-28T21:51:24.000Z</updated>
+<published>2026-12-28T06:00:08.617Z</published>
+<category term="likely"/>
+<category term="WPScan"/>
+<summary type="text">Likely next · score 62/100. 2 PoC repos (2 vetted), unverified, may be malware; Critical 9.8 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">PrivateContent Free &lt; 1.6.0 and PrivateContent 7.0 - 9.3.9 - Unauthenticated Account Takeover
+
+The PrivateContent Free WordPress plugin before 1.6.0, Private Content WordPress plugin before 9.11.0 do not correctly validate a token before issuing an authentication cookie for a user identifier taken from the request, allowing unauthenticated attackers to obtain a session as any user, including administrators.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160778/likely</id>
+<title type="text">CVE-2026-160778 · Halo Service Solutions HaloPSA · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160778"/>
+<updated>2026-12-28T21:25:22.085Z</updated>
+<published>2026-12-28T21:25:22.085Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 64/100. Critical 9.2 · network (v4.0); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×1): Halo Service Solutions HaloPSA; CISA SSVC: total technical impact</summary>
+<content type="text">HaloPSA &lt; 2.250.115 and Beta &lt; 2.264.9 Missing Authorization via Knowledge Base Article Vote in /api/kbarticle/vote
+
+HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains a missing authorization vulnerability in the anonymous /api/kbarticle/vote endpoint, where the ticket created from negative knowledge base article feedback accepts additional actions supplied in the request and processes them with permission checks skipped. Unauthenticated attackers can exploit this on instances with the required feedback configuration to perform privileged actions without authentication.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160967/likely</id>
+<title type="text">CVE-2026-160967 · TestLinkOpenSourceTRMS TestLink · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160967"/>
+<updated>2026-12-28T20:04:41.000Z</updated>
+<published>2026-12-28T16:45:22.508Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">TestLink version 1.9.20 and prior code injection vulnerability
+
+TestLink version 1.9.20 and prior contains an unauthenticated code injection vulnerability in install/installNewDB.php that allows remote attackers to execute arbitrary PHP code. The installer remains reachable after installation and writes the tl_loginpassword value unescaped into the DB_PASS definition in config_db.inc.php, which is included on every page. Attackers can point the installer at a database server they control and supply a password containing a single quote to inject PHP code. This is an incomplete fix of CVE-2018-7466.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-159153/likely</id>
+<title type="text">CVE-2026-159153 · blacklight platypush · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-159153"/>
+<updated>2026-12-28T19:43:25.000Z</updated>
+<published>2026-12-23T23:49:03.415Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Platypush before 1.4.2 Unauthenticated Path Traversal via /resources/ Route
+
+Platypush before 1.4.2 contains a path traversal vulnerability in the unauthenticated GET /resources/&lt;path&gt; route that allows attackers to read files by bypassing an unnormalized startswith() check. Attackers can send ..%2f sequences to read config.yaml and main.db, then replay plaintext session tokens on /execute with shell.exec to run commands.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-145723/exploited</id>
+<title type="text">CVE-2026-145723 · Systancia CyberElements Gate · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145723"/>
+<updated>2026-12-28T14:44:42.209Z</updated>
+<published>2026-12-28T14:44:42.209Z</published>
+<category term="exploited"/>
+<category term="OCD"/>
+<summary type="text">Exploited · score 90/100. Listed in ENISA EU KEV · added Dec 7, 2026; CISA SSVC: total technical impact; High 8.5 · local (v4.0); EPSS 0.39% · 34th pct · day 5, too new to trust</summary>
+<content type="text">Systancia CyberElements Gate and CyberElements Cleanroom Mediation Server Privilege Escalation Vulnerability
+
+Incorrect permission assignment vulnerability in Systancia CyberElements Gate (formerly IPdiva) through 8.9.1 and CyberElements Cleanroom through 4.6.1. A script owned by the zope user is executed with root privileges by a systemd service. An attacker controlling the zope account can modify this script to insert arbitrary commands, which are then executed as root. This vulnerability can be chained with CVE-2026-145722 to achieve remote code execution as root. This vulnerability has been exploited in the wild.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-145722/exploited</id>
+<title type="text">CVE-2026-145722 · Systancia CyberElements Gate · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145722"/>
+<updated>2026-12-28T14:44:37.489Z</updated>
+<published>2026-12-28T14:44:37.489Z</published>
+<category term="exploited"/>
+<category term="OCD"/>
+<summary type="text">Exploited · score 100/100. Listed in ENISA EU KEV · added Dec 7, 2026; Critical 10.0 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Systancia CyberElements Gate and CyberElements Cleanroom Mediation Server Remote Code Execution
+
+Local file inclusion in Systancia CyberElements Gate (formerly IPdiva) through 8.9.1 and CyberElements Cleanroom through 4.6.1. A remote attacker could exploit it in order to execute arbitrary commands on the server. When chained with CVE-2026-145723, this leads to arbitrary command execution as root. This vulnerability has been exploited in the wild.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160819/likely</id>
+<title type="text">CVE-2026-160819 · xwiki xwiki-platform · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160819"/>
+<updated>2026-12-28T14:00:59.083Z</updated>
+<published>2026-12-28T14:00:59.083Z</published>
+<category term="likely"/>
+<category term="XWiki"/>
+<summary type="text">Likely next · score 64/100. Critical 9.3 · network (v4.0); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×1): XWiki Platform; CISA SSVC: total technical impact</summary>
+<content type="text">XWiki Platform Wiki Application vulnerable to remote code execution via WikiManager.CreateWiki
+
+XWiki Platform is a generic wiki platform.
+
+Any user with view right on the page WikiManager.CreateWiki, which includes unauthenticated users by default, can execute arbitrary code on the server with the rights of the author of that page, through the wikiId URL parameter. This compromises the confidentiality, integrity and availability of the whole XWiki installation.
+
+The vulnerability has been patched in XWiki 16.10.18, 17.10.9 and 18.4.0-rc-1.
+
+As a workaround, the page WikiManager.CreateWiki can be deleted on instances that do not need to create wikis.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160176/likely</id>
+<title type="text">CVE-2026-160176 · D-Link DCS-6501LH · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160176"/>
+<updated>2026-12-28T13:26:56.966Z</updated>
+<published>2026-12-27T12:30:12.841Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 28, 2026; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DCS-6501LH aoni_ipc mydlink_set_hostname os command injection
+
+A vulnerability was found in D-Link DCS-6501LH 3.03.02. This affects the function mydlink_set_hostname of the component aoni_ipc. Performing a manipulation results in os command injection. It is possible to initiate the attack remotely. The exploit has been made public and could be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160414/likely</id>
+<title type="text">CVE-2026-160414 · OpenSignLabs OpenSign · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160414"/>
+<updated>2026-12-28T08:08:46.000Z</updated>
+<published>2026-12-26T21:34:35.482Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 2 PoC repos (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">OpenSign through 3.3.3 Account Takeover via Email Address Default Password
+
+OpenSign 1.8.0 through 3.3.3 contains an authentication bypass vulnerability that allows unauthenticated attackers to log in as contacts by using the contact&apos;s email address as both username and password. Attackers can authenticate through /app/login or the loginuser function to read, download, and modify signer documents and change the password to take over the account.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160697/likely</id>
+<title type="text">CVE-2026-160697 · LeedRSS Leed · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160697"/>
+<updated>2026-12-28T08:05:13.000Z</updated>
+<published>2026-12-28T04:33:52.868Z</published>
+<category term="likely"/>
+<category term="mitre"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">LeedRSS Leed before 1.16.1 allows unauthenticated remote code execution because the installPlugin action in action.php omits an authentication check, allowing a remote user to invoke Plugin::install() in Plugin.class.php with an arbitrary archive URL that is extracted into the plugins/ directory and automatically included via common.php when declared with @type component.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-149118/likely</id>
+<title type="text">CVE-2026-149118 · Apache Software Foundation Apache ActiveMQ HTTP · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-149118"/>
+<updated>2026-12-28T07:58:26.000Z</updated>
+<published>2026-12-27T19:59:07.703Z</published>
+<category term="likely"/>
+<category term="apache"/>
+<summary type="text">Likely next · score 52/100. 1 PoC repo (1 vetted), unverified, may be malware; Product in KEV (×3): Apache ActiveMQ; CISA SSVC: total technical impact; High 8.1 · network (v3.1)</summary>
+<content type="text">Apache ActiveMQ HTTP, Apache ActiveMQ OSGi, Apache ActiveMQ All, Apache ActiveMQ: Unauthenticated remote code execution via WebSocket subprotocol handling
+
+Apache ActiveMQ does not sufficiently restrict transport-factory selection during WebSocket subprotocol negotiation. A remote, unauthenticated attacker with access to an enabled WebSocket (WS or WSS) connector can submit a crafted HTTP upgrade request that causes the broker to invoke unintended transport factories and load attacker-controlled broker configuration. This may lead to arbitrary code execution with the privileges of the broker process. The vulnerable processing occurs before broker authentication and authorization, so those controls do not prevent exploitation. A WS or WSS connector must be enabled and reachable to be exploitable; WebSocket transport is disabled by default in the standard broker configuration.
+
+This issue affects Apache ActiveMQ HTTP: from 5.14.0 before 5.19.13, from 6.0.0 before 6.4.1; Apache ActiveMQ Broker: from 5.14.0 before 5.19.13, from 6.0.0 before 6.4.1; Apache ActiveMQ All: from 5.14.0 before 5.19.13, from 6.0.0 before 6.4.1; Apache ActiveMQ:…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160603/likely</id>
+<title type="text">CVE-2026-160603 · Mercury MAX1500G · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160603"/>
+<updated>2026-12-28T06:30:13.558Z</updated>
+<published>2026-12-28T06:30:13.558Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 10.0 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Mercury MAX1500G dms os command injection
+
+A vulnerability was detected in Mercury MAX1500G 1.0_1.0.3_Build_20240624_Rel.41062. This vulnerability affects unknown code of the file /bin/dms of the component dms. The manipulation of the argument cmd with the input JSON results in os command injection. The attack may be launched remotely. The vendor was contacted early about this disclosure but did not respond in any way.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160651/likely</id>
+<title type="text">CVE-2026-160651 · tg123 sshpiper · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160651"/>
+<updated>2026-12-28T05:04:44.000Z</updated>
+<published>2026-12-28T01:38:49.022Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 10.0 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">sshpiper before 1.6.4 Authentication Bypass via kubernetes and yaml Plugin TestPassword
+
+sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whose TestPassword() functions return true without configured htpasswd or authorized_keys. Unauthenticated remote attackers connecting with a matching username can log in with any password and reach upstream hosts or pods using stored keys, secrets or pods/exec access.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-139968/exploited</id>
+<title type="text">CVE-2026-139968 · Six Apart Ltd. Movable Type · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-139968"/>
+<updated>2026-12-28T00:00:00.000Z</updated>
+<published>2026-12-23T05:52:17.190Z</published>
+<category term="exploited"/>
+<category term="jpcert"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 28, 2026 · due Dec 31, 2026; 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); Product in KEV (×2): Six Apart Movable Type</summary>
+<content type="text">Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-152654/exploited</id>
+<title type="text">CVE-2026-152654 · SonicWall SMA1000 · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-152654"/>
+<updated>2026-12-28T00:00:00.000Z</updated>
+<published>2026-12-17T19:25:39.995Z</published>
+<category term="exploited"/>
+<category term="sonicwall"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 28, 2026 · due Dec 31, 2026; 4 PoC repos (2 vetted), unverified, may be malware; Critical 9.8 · network (v3.1); Product in KEV (×5): SonicWall SMA1000 Appliances</summary>
+<content type="text">The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155261/exploited</id>
+<title type="text">CVE-2026-155261 · Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155261"/>
+<updated>2026-12-28T00:00:00.000Z</updated>
+<published>2026-12-18T17:05:37.023Z</published>
+<category term="exploited"/>
+<category term="cisa-cg"/>
+<summary type="text">Exploited · score 90/100. CISA KEV · added Dec 28, 2026 · due Dec 31, 2026; EPSS 1.6% · 77th pct; CISA SSVC: automatable; KEV due Dec 31, 2026 · 2 days ago</summary>
+<content type="text">Rocket Terminal Emulator Web Edition (RTE Web) and Rocket Web Deployment Manager (WDM) unauthenticated WebSocket proxy
+
+Rocket Terminal Emulator Web Edition (RTE Web) and Rocket Web Deployment Manager (WDM) allow a remote, unauthenticated attacker to proxy WebSocket TCP connections to any addresses and ports accessible by a vulnerable system. In 10.3.x, addresses and ports are restricted to pre-existing connection profiles, however, an attacker may be able to modify these profiles by exploiting other vulnerabilities. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts. Fixed in 10.3.1.5.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-132519/likely</id>
+<title type="text">CVE-2026-132519 · Apple Safari · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132519"/>
+<updated>2026-12-27T22:36:12.000Z</updated>
+<published>2026-12-14T21:21:57.052Z</published>
+<category term="likely"/>
+<category term="apple"/>
+<summary type="text">Likely next · score 52/100. 2 PoC repos (2 vetted), unverified, may be malware; Product in KEV (×6): Apple iOS and iPadOS; CISA SSVC: total technical impact; High 8.8 · network (v3.1)</summary>
+<content type="text">An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-154290/likely</id>
+<title type="text">CVE-2026-154290 · Apache Software Foundation Apache ActiveMQ Broker · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-154290"/>
+<updated>2026-12-27T20:10:45.369Z</updated>
+<published>2026-12-27T20:10:45.369Z</published>
+<category term="likely"/>
+<category term="apache"/>
+<summary type="text">Likely next · score 64/100. Critical 9.8 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×3): Apache ActiveMQ; CISA SSVC: total technical impact</summary>
+<content type="text">Apache ActiveMQ Broker, Apache ActiveMQ All, Apache ActiveMQ: Connector SSL context switched during adminstrative operation
+
+A stronger security context may be inadvertently lost in Apache ActiveMQ server in Apache ActiveMQ 6.4.0 on all platforms may lead to unintentional dropping of stricter TLS client requirements when a connector is stopped and started using an administrative operation via JMX or Jolokia, such as mandatory two-way mtls required and allow lower security connections to establish.
+
+Users are recommended to upgrade to version 6.4.1 which fixes this issue.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-158212/likely</id>
+<title type="text">CVE-2026-158212 · Apache Software Foundation Apache ActiveMQ · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-158212"/>
+<updated>2026-12-27T20:05:15.369Z</updated>
+<published>2026-12-27T20:05:15.369Z</published>
+<category term="likely"/>
+<category term="apache"/>
+<summary type="text">Likely next · score 64/100. Critical 9.1 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×3): Apache ActiveMQ; CISA SSVC: total technical impact</summary>
+<content type="text">Apache ActiveMQ, Apache ActiveMQ Broker, Apache ActiveMQ All: ConnectionId takeover kills connections before authentication completes
+
+Connection take over by connectionId in ActiveMQ Broker in Apache ActiveMQ versions before 6.4.1 and 5.19.13 on all allows an to close other client connections values via spoofing connectionIds in connection attempts. Active connectionIds must be known to the attacker.
+
+This issue affects Apache ActiveMQ: before 5.19.13, from 6.4.0 before 6.4.1; Apache ActiveMQ Broker: before 5.19.13, from 6.4.0 before 6.4.1; Apache ActiveMQ All: before 5.19.13, from 6.4.0 before 6.4.1.
+
+Users are recommended to upgrade to version 6.4.1 or 5.19.13, which fixes this issue.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-149112/likely</id>
+<title type="text">CVE-2026-149112 · Apache Software Foundation Apache ActiveMQ JAAS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-149112"/>
+<updated>2026-12-27T19:57:05.607Z</updated>
+<published>2026-12-27T19:57:05.607Z</published>
+<category term="likely"/>
+<category term="apache"/>
+<summary type="text">Likely next · score 64/100. Critical 9.1 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×3): Apache ActiveMQ; CISA SSVC: total technical impact</summary>
+<content type="text">Apache ActiveMQ JAAS, Apache ActiveMQ All, Apache ActiveMQ: LDAP Authentication Bypass When the User Search Filter Is Missing or Empty
+
+Apache ActiveMQ may accept unauthenticated clients when a broker uses LDAPLoginModule or EncryptableLDAPLoginModule with a missing or empty userSearchMatching setting. The login module ignores a failed authentication result and accepts the client-supplied username without verifying the client’s LDAP credentials. This can grant access to operations that require only an authenticated connection. The bypass does not grant LDAP groups or, by itself, bypass destination ACLs that require group membership.
+
+This issue affects Apache ActiveMQ JAAS: before 5.19.13, from 6.0.0 before 6.4.1; Apache ActiveMQ All: before 5.19.13, from 6.0.0 before 6.4.1; Apache ActiveMQ: before 5.19.13, from 6.0.0 before 6.4.1.
+
+Users are recommended to upgrade to version 5.19.13 or 6.4.1, which fixes the issue.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-148953/likely</id>
+<title type="text">CVE-2026-148953 · Apache Software Foundation Apache ActiveMQ Client · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-148953"/>
+<updated>2026-12-27T19:51:05.536Z</updated>
+<published>2026-12-27T19:51:05.536Z</published>
+<category term="likely"/>
+<category term="apache"/>
+<summary type="text">Likely next · score 64/100. Critical 9.8 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×3): Apache ActiveMQ; CISA SSVC: total technical impact</summary>
+<content type="text">Apache ActiveMQ Client, Apache ActiveMQ All, Apache ActiveMQ: Deserialization Allowlist Bypass via Dynamic Proxy Interfaces
+
+A deserialization allowlist bypass in the activemq-client component of Apache ActiveMQ Classic allows an attacker able to supply a crafted serialized messageto bypass trusted-package restrictions on dynamic proxy interfaces. ClassLoadingAwareObjectInputStream.resolveProxyClass() validates only the generated proxy class, without validating each declared interface. By combining a non-public interface from a trusted package with an otherwise disallowed public interface, an attacker can cause the generated proxy to pass the trusted-package check. When an application deserializes the payload through ObjectMessage or ObjectStreamWireFormat, this can introduce proxies implementing disallowed interfaces and trigger interface initialization. Impact depends on the interfaces and initialization code present on the receiving application&apos;s classpath.
+
+This issue affects Apache ActiveMQ Client: before 5.19.13, from 6..0.0 before 6.4.1; Apache ActiveMQ All: before 5.19.13, from 6.0.0 before 6.4.1;…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-145683/likely</id>
+<title type="text">CVE-2026-145683 · PgBouncer · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-145683"/>
+<updated>2026-12-27T19:41:43.000Z</updated>
+<published>2026-12-16T14:23:14.632Z</published>
+<category term="likely"/>
+<category term="PostgreSQL"/>
+<summary type="text">Likely next · score 54/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.9 · network (v3.1); CISA SSVC: total technical impact; AI-credited: “Thanks to the Anthropic OSS program for finding and reporting this problem.”</summary>
+<content type="text">PgBouncer releases server connection mid-packet, allowing SQL execution as another user
+
+In transaction and statement pooling mode, PgBouncer before 1.26.2 can release a server connection back to the pool while its client is still forwarding a packet to it. The rest of that packet is then sent to whichever server connection next reuses the same slot, including one in another pool authenticated as a different user. An authenticated client can use this to execute SQL as another user, in another database.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-159194/exploited</id>
+<title type="text">CVE-2026-159194 · Forgejo Forgejo · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-159194"/>
+<updated>2026-12-27T04:17:03.000Z</updated>
+<published>2026-12-24T00:12:49.371Z</published>
+<category term="exploited"/>
+<category term="mitre"/>
+<summary type="text">Exploited · score 100/100. mitre says exploited in the wild · Dec 24, 2026; 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.9 · network (v3.1); CISA SSVC: total technical impact</summary>
+<content type="text">Forgejo before 15.0.15 and 16.x before 17.0.5 allows execution of an attacker-supplied workflow with a pull_request_target event (with access to repository secrets) because a pull request can be created with an unintended Git reference as a base branch, as exploited in the wild in December 2026.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160415/likely</id>
+<title type="text">CVE-2026-160415 · volumio Volumio · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160415"/>
+<updated>2026-12-27T02:04:40.000Z</updated>
+<published>2026-12-26T21:34:34.377Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Volumio before 4.264 Unauthenticated OS Command Injection via Socket.IO callMethod
+
+Volumio before 4.264 contains an OS command injection vulnerability that allows unauthenticated attackers to invoke plugin methods through the Socket.IO callMethod event handler. Attackers reaching port 3000 can inject shell commands into methods like setTimezone() or setHostname(), executing them via execSync as the volumio user or as root.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-124237/likely</id>
+<title type="text">CVE-2026-124237 · Microsoft Microsoft SQL Server 2022 (GDR) · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-124237"/>
+<updated>2026-12-27T01:45:18.000Z</updated>
+<published>2026-12-08T17:53:07.713Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×396): Microsoft; High 8.8 · network (v3.1)</summary>
+<content type="text">Microsoft SQL Server Elevation of Privilege Vulnerability
+
+Out-of-bounds write in SQL Server allows an authorized attacker to elevate privileges over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-132566/likely</id>
+<title type="text">CVE-2026-132566 · Microsoft Windows 10 Version 1607 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-132566"/>
+<updated>2026-12-27T01:44:01.000Z</updated>
+<published>2026-12-08T17:56:15.951Z</published>
+<category term="likely"/>
+<category term="microsoft"/>
+<summary type="text">Likely next · score 70/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.8 · network (v3.1); CISA SSVC: total technical impact; Vendor in KEV (×396): Microsoft</summary>
+<content type="text">Windows Kerberos Remote Code Execution Vulnerability
+
+Out-of-bounds write in Windows Kerberos allows an unauthorized attacker to execute code over a network.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-127006/likely</id>
+<title type="text">CVE-2026-127006 · Nexi XPay · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-127006"/>
+<updated>2026-12-26T15:57:30.000Z</updated>
+<published>2026-12-09T06:00:16.054Z</published>
+<category term="likely"/>
+<category term="WPScan"/>
+<summary type="text">Likely next · score 38/100. Nuclei template (http · high) · added Dec 26, 2026: scannable at scale; High 7.1 · network (v3.1); Part of WPScan bulk release · Dec 9 (65); No CNA score; CISA-ADP CVSS 7.1 used</summary>
+<content type="text">Nexi XPay &lt; 8.5.0 - Reflected XSS via &apos;id&apos; Parameter
+
+The Nexi XPay WordPress plugin before 8.5.0 does not sanitize and escape a parameter before outputting it back in a page served by one of its public REST routes, leading to a Reflected Cross-Site Scripting which could be used against high privilege users such as admin.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160093/likely</id>
+<title type="text">CVE-2026-160093 · OpenSignLabs OpenSign · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160093"/>
+<updated>2026-12-26T10:39:29.000Z</updated>
+<published>2026-12-26T02:04:38.085Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">OpenSign before 3.3.1 Account Takeover via Client-Writable defaultdata_Otp Codes
+
+OpenSign before 3.3.1 contains a missing authorization vulnerability in the Parse class defaultdata_Otp that allows unauthenticated attackers to forge email login codes for any account. Attackers holding the public Parse application ID can write a chosen code via the Parse REST API, then call AuthLoginAsMail to obtain the victim&apos;s session token.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-160086/likely</id>
+<title type="text">CVE-2026-160086 · goauthentik authentik · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-160086"/>
+<updated>2026-12-26T10:38:53.000Z</updated>
+<published>2026-12-26T02:04:45.842Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 2 PoC repos (2 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">authentik before 2026.5.9 and 2026.8.7 Authentication Bypass via Nginx Forward-Auth Path Normalization
+
+authentik before 2026.5.9 and 2026.8.0 before 2026.8.7 contains an authentication bypass vulnerability in the proxy outpost&apos;s nginx forward-auth handler that lets requests skip session checks. Unauthenticated attackers can send crafted paths beginning with /outpost.goauthentik.io containing encoded traversal sequences, which nginx resolves to protected upstream resources, gaining anonymous read and write access to protected applications.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-110355/likely</id>
+<title type="text">CVE-2026-110355 · pirobase-imperia imperia CMS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-110355"/>
+<updated>2026-12-25T23:23:39.676Z</updated>
+<published>2026-12-25T23:23:39.676Z</published>
+<category term="likely"/>
+<category term="mitre"/>
+<summary type="text">Likely next · score 52/100. Nuclei template (http · critical) · added Nov 13, 2026: scannable at scale; Critical 9.2 · network (v4.0); EPSS 4.8% · 92nd pct · day 7, too new to trust; Never in KEV: pirobase-imperia</summary>
+<content type="text">In imperia CMS before 11.8.0, the unauthenticated cgi-bin/site_active.pl endpoint passes request parameters directly into Imperia::SiteActive-&gt;process, where the TEMPLATE parameter can be used as an Imperia view template name. A crafted {SITE_ACTIVE} template value escapes the generated include wrapper, injects attacker-controlled template output, and then reaches the post-conversion pipeline. This allows unauthenticated server-side template injection and can trigger the PHPExec converter for command execution when a PHP binary is available.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-147724/likely</id>
+<title type="text">CVE-2026-147724 · Bricksforge Bricksforge · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-147724"/>
+<updated>2026-12-25T17:26:23.000Z</updated>
+<published>2026-12-22T04:39:01.579Z</published>
+<category term="likely"/>
+<category term="Wordfence"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.8 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Bricksforge &lt;= 4.1.0 - Unauthenticated Arbitrary File Upload to Remote Code Execution via 3D Model ZIP Extraction
+
+The Bricksforge plugin for WordPress is vulnerable to Unauthenticated Arbitrary File Upload leading to Remote Code Execution in all versions up to, and including, 4.1.0. Bricksforge&apos;s 3D Model element registers an &apos;add_attachment&apos; hook that, for any newly created attachment ending in .zip, extracts the archive server-side with ZipArchive::extractTo() into the web-served directory wp-content/uploads/bricksforge/models/{attachment_id}/ (which has no .htaccess or index.php guard). The plugin only CHECKS that one archive entry name contains &apos;.glb&apos;/&apos;.gltf&apos;; it then extracts ALL entries - arbitrary .php files included - without validating entry names or extensions. Separately, the Pro Forms upload routes /wp-json/bricksforge/v1/form_file_upload and /form_submit are gated only by a wp_rest nonce, which is exposed to unauthenticated visitors. Chaining both, an unauthenticated attacker submits a crafted ZIP (a dummy .glb plus a PHP webshell) through a public Pro Form whose file field accepts…</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-95858/likely</id>
+<title type="text">CVE-2026-95858 · CircleCI-Public mcp-server-circleci · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-95858"/>
+<updated>2026-12-25T06:49:14.000Z</updated>
+<published>2026-12-09T22:09:52.002Z</published>
+<category term="likely"/>
+<category term="GitHub_M"/>
+<summary type="text">Likely next · score 51/100. Nuclei template (http · critical) · added Dec 25, 2026: scannable at scale; CISA SSVC: total technical impact; Critical 9.0 · adjacent (v4.0); Part of GitHub bulk release · Dec 9 (104)</summary>
+<content type="text">CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)
+
+CircleCI MCP Server enables MCP-compatible clients to interact with CircleCI. From 0.16.1 until 0.19.2, the remote transport can run with REQUIRE_REQUEST_TOKEN=false while MCP_BIND_HOST selects a non-loopback interface, and its Host and Origin checks do not authenticate non-browser clients because those clients control the headers. A network-adjacent unauthenticated caller can invoke the /mcp tools with the server-held organization Personal API Token, including submitting arbitrary pipeline configuration, resulting in code execution in the organization CI environment with access to CI secrets and OIDC identity. This issue is fixed in version 0.19.2.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-64854/likely</id>
+<title type="text">CVE-2026-64854 · versity versitygw · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-64854"/>
+<updated>2026-12-25T06:48:07.000Z</updated>
+<published>2026-12-07T19:48:07.020Z</published>
+<category term="likely"/>
+<category term="GitHub_M"/>
+<summary type="text">Likely next · score 66/100. Nuclei template (http · critical) · added Dec 25, 2026: scannable at scale; Critical 9.8 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys
+
+Versity Gateway is an S3 object storage server for filesystems. Prior to 1.7.0, when LDAP IAM is configured through --iam-ldap-*, LdapIAMService.buildSearchFilter() in auth/iam_ldap.go interpolates an unescaped access-key ID into an LDAP filter before the request signature is verified. Presigned URL X-Amz-Credential and browser POST x-amz-credential values can inject filter syntax; the Authorization header path limits full sub-filter injection but permits wildcard enumeration. The different InvalidAccessKeyId and SignatureDoesNotMatch responses create a blind oracle that an unauthenticated network attacker can use to recover LDAP-backed users&apos; S3 secrets and other attributes readable by the gateway bind account, then authenticate with the victim&apos;s privileges. The CLI-configured gateway root account and the internal, IPA, Vault, and S3 IAM backends are not affected. This issue is fixed in version 1.7.0.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-138442/exploited</id>
+<title type="text">CVE-2026-138442 · ServiceNow ServiceNow AI Platform · Exploited</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-138442"/>
+<updated>2026-12-25T04:16:32.000Z</updated>
+<published>2026-12-17T19:46:43.482Z</published>
+<category term="exploited"/>
+<category term="SN"/>
+<summary type="text">Exploited · score 100/100. CISA KEV · added Dec 22, 2026 · due Dec 25, 2026; 2 PoC repos (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact</summary>
+<content type="text">Unauthenticated Sandbox Escape in ServiceNow AI Platform
+
+ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code on the affected instance.
+
+ServiceNow deployed an update to hosted instances, and provided the update to our partners and self-hosted customers. ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly. We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155181/likely</id>
+<title type="text">CVE-2026-155181 · DrayTek Vigor2960 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155181"/>
+<updated>2026-12-25T03:30:17.881Z</updated>
+<published>2026-12-18T00:00:29.108Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Dec 25, 2026; CISA SSVC: total technical impact; Vendor in KEV (×5): DrayTek</summary>
+<content type="text">DrayTek Vigor2960 apmupload mainfunction.cgi doAPMUpload command injection
+
+A vulnerability was identified in DrayTek Vigor2960 1.5.1.6. Impacted is the function doAPMUpload of the file mainfunction.cgi of the component apmupload Handler. The manipulation leads to command injection. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. Upgrading to version 1.5.1.7 is recommended to address this issue. It is advisable to upgrade the affected component. The vendor explains: &quot;1.5.1.6 isn&apos;t the latest version of 2960, the latest version fixes many security issues.&quot;</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-158537/likely</id>
+<title type="text">CVE-2026-158537 · Tenda FH1201 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-158537"/>
+<updated>2026-12-24T18:56:10.329Z</updated>
+<published>2026-12-23T15:45:15.303Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 24, 2026; CISA SSVC: total technical impact; Vendor in KEV (×3): Tenda</summary>
+<content type="text">Tenda FH1201 Web Server httpd getwebuserpwd improper authentication
+
+A vulnerability was detected in Tenda FH1201 1.2.0.19(946). The impacted element is the function getwebuserpwd of the file /bin/httpd of the component Web Server. The manipulation of the argument mitPASSWORD results in improper authentication. The attack can be launched remotely. The exploit is now public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-159417/likely</id>
+<title type="text">CVE-2026-159417 · convex convex-auth · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-159417"/>
+<updated>2026-12-24T17:07:01.000Z</updated>
+<published>2026-12-24T14:11:40.467Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 2 PoC repos (2 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Convex Auth before 0.0.99 Account Takeover via Phone Sign-in Provider
+
+Convex Auth before 0.0.99 contains an improper authentication vulnerability in createVerificationCodeImpl() that lets unauthenticated attackers take over accounts by supplying an email parameter to phone providers. Attackers can submit a victim&apos;s email alongside their own phone number to sign in as the victim, or mark arbitrary phone numbers as verified on their own account.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-126983/likely</id>
+<title type="text">CVE-2026-126983 · Samba Samba · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-126983"/>
+<updated>2026-12-24T13:54:35.000Z</updated>
+<published>2026-12-11T11:55:08.892Z</published>
+<category term="likely"/>
+<category term="redhat"/>
+<summary type="text">Likely next · score 52/100. 2 PoC repos (2 vetted), unverified, may be malware; Product in KEV (×1): Samba; CISA SSVC: total technical impact; High 7.4 · network (v3.1)</summary>
+<content type="text">Samba: smb3_11 aes-128-gmac signing reuses nonces on session binds (multichannel), revealing the ghash key and allowing forged signatures on all channels of the session
+
+A **nonce reuse** flaw has been found in the smb2_signing_calc_signature() function in libcli/smb/smb2_signing.c of SMB3 signing in the **Samba** package. AES-128-GMAC builds its signature nonce from the SMB message id. Those ids are unique on one connection and start again when the session is bound to another connection, while the binding exchange stays on the existing session&apos;s signing key. The server also signs the error reply to a session-setup request that carries an invalid signature, using the signing key of the session named in the request and the message id from that request. A network attacker or user who can intercept the traffic can collect two signatures under the same key and nonce, then forge signed requests and responses for that session. The attacker can read the files available to that user, which discloses those files, and can change them.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-141275/likely</id>
+<title type="text">CVE-2026-141275 · Ivanti Virtual Traffic Manager · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-141275"/>
+<updated>2026-12-24T11:58:46.000Z</updated>
+<published>2026-12-08T15:19:04.564Z</published>
+<category term="likely"/>
+<category term="ivanti"/>
+<summary type="text">Likely next · score 82/100. Nuclei template (http · critical) · added Dec 24, 2026: scannable at scale; Critical 9.8 · network (v3.1); Product in KEV (×1): Ivanti Virtual Traffic Manager; CISA SSVC: total technical impact</summary>
+<content type="text">Missing authentication in Ivanti Virtual Traffic Manager before version 22.9R7 allows a remote unauthenticated attacker to bypass administrator authentication, resulting in full administrative access to the application.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-142621/likely</id>
+<title type="text">CVE-2026-142621 · Grafana Grafana OSS · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-142621"/>
+<updated>2026-12-24T09:38:02.000Z</updated>
+<published>2026-12-22T20:33:01.325Z</published>
+<category term="likely"/>
+<category term="GRAFANA"/>
+<summary type="text">Likely next · score 62/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.2 · network (v4.0); CISA SSVC: total technical impact; Vendor in KEV (×3): Grafana Labs</summary>
+<content type="text">RCE in SQL Expressions via Memory Corruption
+
+A race condition in Grafana&apos;s SQL expressions feature could corrupt memory in the Grafana server. A user with the Viewer role, or an anonymous visitor where anonymous access with the Viewer role is enabled, could submit a crafted SQL expression using a recursive common table expression in a grouped query, which could crash the Grafana server and could be used to execute arbitrary code as the Grafana process.
+
+SQL expressions are enabled by default from Grafana 13.1.0. Earlier affected versions are vulnerable only when the sqlExpressions feature toggle is enabled. Disabling the sqlExpressions feature toggle prevents the issue.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-159159/likely</id>
+<title type="text">CVE-2026-159159 · pb33f libopenapi-validator · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-159159"/>
+<updated>2026-12-24T02:11:54.000Z</updated>
+<published>2026-12-23T23:48:56.729Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">libopenapi-validator before 0.16.3 Security Requirement Bypass via Percent-Encoded Path Segments
+
+libopenapi-validator before 0.16.3 contains an authentication bypass vulnerability in ValidateHttpRequest path matching because the radix tree lookupRecursive() compares escaped path segments without percent-decoding. Unauthenticated attackers can send percent-encoded paths that validate against public parameterized operations while Go routers dispatch them to handlers requiring authentication.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-67467/likely</id>
+<title type="text">CVE-2026-67467 · NVIDIA Dynamo · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-67467"/>
+<updated>2026-12-24T01:00:47.000Z</updated>
+<published>2026-12-22T14:07:26.957Z</published>
+<category term="likely"/>
+<category term="nvidia"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.8 · network (v3.1); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">NVIDIA Dynamo for Linux contains a vulnerability where an unauthenticated network attacker could cause deserialization of untrusted data. A successful exploit of this vulnerability might lead to code execution, data tampering, denial of service, and information disclosure.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155832/likely</id>
+<title type="text">CVE-2026-155832 · NocoBase NocoBase · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155832"/>
+<updated>2026-12-23T23:06:59.000Z</updated>
+<published>2026-12-23T20:59:08.642Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">NocoBase plugin-block-template prior to 2.2.59 Privilege Escalation via blockTemplates:link
+
+NocoBase @nocobase/plugin-block-template from 1.7.0 prior to 2.2.59 contains a privilege escalation vulnerability in the blockTemplates:link action, which any signed-in user may call because the plugin grants every blockTemplates action to the loggedIn role and passes the request values unfiltered to repository.create() on the blockTemplateLinks collection. Attackers with an account holding the default member role, which open sign-up grants by default, can send nested association values through uiSchemas to roles and users to create a role with permission on rolesUsers and assign their own account the built-in admin role.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155101/likely</id>
+<title type="text">CVE-2026-155101 · MongoDB Ops Manager · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155101"/>
+<updated>2026-12-23T22:57:20.000Z</updated>
+<published>2026-12-22T17:50:29.757Z</published>
+<category term="likely"/>
+<category term="mongodb"/>
+<summary type="text">Likely next · score 70/100. 3 PoC repos (3 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; Vendor in KEV (×2): MongoDB</summary>
+<content type="text">A case-fold twin&apos;s reset token sets the Global Owner&apos;s password
+
+A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled (the default), set the password of another local user account, including the Global Owner. This may result in full administrative access to the Ops Manager installation, unauthorized reading and changing of data in every organization and project, and loss of access for the affected user.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-97684/likely</id>
+<title type="text">CVE-2026-97684 · Apache Software Foundation Apache ActiveMQ · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-97684"/>
+<updated>2026-12-23T20:41:04.998Z</updated>
+<published>2026-12-23T20:41:04.998Z</published>
+<category term="likely"/>
+<category term="apache"/>
+<summary type="text">Likely next · score 64/100. Critical 9.1 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×3): Apache ActiveMQ; CISA SSVC: total technical impact</summary>
+<content type="text">Apache ActiveMQ, Apache ActiveMQ Artemis: Creating a &quot;shared&quot; queue skips the createAddress permission check
+
+When a broker has automatic address creation enabled (the default) it is supposed to require the createAddress permission any time a client action would cause a new address to be created, or an existing address to be updated to support an additional routing type. However, this check is not applied when a client creates a shared queue. This is the mechanism used for JMS 2.0 shared and shared-durable subscriptions, and for the equivalent shared-queue features in the Core and AMQP protocols. A user who has the createDurableQueue or createNonDurableQueue permission but not createAddress permission can use this path to implicitly create a brand-new address or add a routing type to an existing address.
+
+This issue affects Apache ActiveMQ: from 2.50.0 through 2.57.0; Apache ActiveMQ Artemis: from 1.0.0 through 2.44.0.
+
+Users are recommended to upgrade to version 2.58.0, which fixes the issue.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-14284/likely</id>
+<title type="text">CVE-2026-14284 · keras-team keras-team/keras · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-14284"/>
+<updated>2026-12-23T20:04:27.000Z</updated>
+<published>2026-12-23T13:31:45.453Z</published>
+<category term="likely"/>
+<category term="@huntr_ai"/>
+<summary type="text">Likely next · score 56/100. 2 PoC repos (2 vetted), unverified, may be malware; Critical 9.8 · network (v3.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Arbitrary Code Execution in keras-team/keras
+
+A vulnerability in keras-team/keras versions prior to 3.12.3 and 3.15.0 allows for arbitrary code execution when deserializing attacker-controlled configurations using keras.Model.from_config() or keras.Sequential.from_config(). Specifically, a Lambda layer configuration that omits the &apos;module&apos; key is routed to a legacy deserializer, which fails to enforce safe-mode protections. This results in the execution of marshalled Python bytecode during model graph construction. The issue arises because the safe_mode parameter defaults to None, which is treated as falsy, allowing the deserialization to proceed without safeguards. Other deserialization methods, such as keras.saving.load_model() and keras.models.model_from_json(), are not affected as they establish a SafeModeScope(True).</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-158813/likely</id>
+<title type="text">CVE-2026-158813 · milvus-io milvus · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-158813"/>
+<updated>2026-12-23T17:09:41.000Z</updated>
+<published>2026-12-23T14:15:32.358Z</published>
+<category term="likely"/>
+<category term="VulnCheck"/>
+<summary type="text">Likely next · score 56/100. 1 PoC repo (1 vetted), unverified, may be malware; Critical 9.3 · network (v4.0); CISA SSVC: total technical impact; CISA SSVC: automatable</summary>
+<content type="text">Milvus 2.6.16 before 2.6.25 and 3.0.0 before 3.0.3 Missing Authentication via /management/config/alter
+
+Milvus 2.6.16 before 2.6.25 and 3.0.0 before 3.0.3 contains a missing authentication vulnerability in HandleAlterConfig() that allows unauthenticated attackers to write arbitrary etcd configuration keys via /management/config/alter. Attackers reaching management port 9091 can disable authorizationEnabled to read, modify or delete data, change superUsers, and redirect access logs to write files.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-158539/likely</id>
+<title type="text">CVE-2026-158539 · D-Link DIR-823X · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-158539"/>
+<updated>2026-12-23T16:15:12.693Z</updated>
+<published>2026-12-23T16:15:12.693Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 64/100. Critical 10.0 · network (v4.0); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×1): D-Link DIR-823X; CISA SSVC: total technical impact</summary>
+<content type="text">D-Link DIR-823X goahead missing authentication
+
+A vulnerability has been found in D-Link DIR-823X 250416. This impacts an unknown function of the file /usr/sbin/goahead. Such manipulation of the argument sessionid leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed to the public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-156833/likely</id>
+<title type="text">CVE-2026-156833 · D-Link DIR-882 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-156833"/>
+<updated>2026-12-23T16:12:26.903Z</updated>
+<published>2026-12-22T09:30:22.002Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 60/100. Critical 10.0 · network (v4.0); CISA SSVC: public PoC · Dec 23, 2026; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DIR-882 TR-069 CWMP Client tr069 stun_udp_conn_req_handle stack-based overflow
+
+A weakness has been identified in D-Link DIR-882 4.0.1. This vulnerability affects the function stun_udp_conn_req_handle of the file /sbin/tr069 of the component TR-069 CWMP Client. Executing a manipulation can lead to stack-based buffer overflow. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-156591/likely</id>
+<title type="text">CVE-2026-156591 · D-Link DCS-1100 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-156591"/>
+<updated>2026-12-23T15:51:27.390Z</updated>
+<published>2026-12-22T01:30:15.564Z</published>
+<category term="likely"/>
+<category term="VulDB"/>
+<summary type="text">Likely next · score 52/100. Critical 9.4 · network (v4.0); CISA SSVC: public PoC · Dec 23, 2026; CISA SSVC: total technical impact; Vendor in KEV (×26): D-Link</summary>
+<content type="text">D-Link DCS-1100/DCS-1130L Web infMain.sh doIt os command injection
+
+A vulnerability was detected in D-Link DCS-1100 and DCS-1130L 1.08.8707. This affects the function doIt of the file /var/www/infMain.sh of the component Web Interface. The manipulation of the argument QUERY_STRING results in os command injection. The attack can be launched remotely. The exploit is now public and may be used.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-158924/likely</id>
+<title type="text">CVE-2026-158924 · Mitel MiCollab · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-158924"/>
+<updated>2026-12-23T15:31:44.082Z</updated>
+<published>2026-12-23T15:31:44.082Z</published>
+<category term="likely"/>
+<category term="mitre"/>
+<summary type="text">Likely next · score 64/100. Critical 9.8 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×14): Mitel MiCollab; CISA SSVC: total technical impact</summary>
+<content type="text">A command injection vulnerability, MTLVULN-1694, has been identified in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands and potentially gain control of the system.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-158923/likely</id>
+<title type="text">CVE-2026-158923 · Mitel MiCollab · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-158923"/>
+<updated>2026-12-23T15:28:56.076Z</updated>
+<published>2026-12-23T15:28:56.076Z</published>
+<category term="likely"/>
+<category term="mitre"/>
+<summary type="text">Likely next · score 64/100. Critical 10.0 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×14): Mitel MiCollab; CISA SSVC: total technical impact</summary>
+<content type="text">A command injection vulnerability, MTLVULN-1667, has been identified in the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to improper certificate validation. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-158921/likely</id>
+<title type="text">CVE-2026-158921 · Mitel MiCollab · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-158921"/>
+<updated>2026-12-23T15:24:53.614Z</updated>
+<published>2026-12-23T15:24:53.614Z</published>
+<category term="likely"/>
+<category term="mitre"/>
+<summary type="text">Likely next · score 64/100. Critical 10.0 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×14): Mitel MiCollab; CISA SSVC: total technical impact</summary>
+<content type="text">A command injection vulnerability, MTLVULN-1666, has been identified in the Feedback Module of the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-158912/likely</id>
+<title type="text">CVE-2026-158912 · Mitel MiCollab · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-158912"/>
+<updated>2026-12-23T15:20:53.732Z</updated>
+<published>2026-12-23T15:20:53.732Z</published>
+<category term="likely"/>
+<category term="mitre"/>
+<summary type="text">Likely next · score 64/100. Critical 10.0 · network (v3.1); Fast lane: network, automatable, total impact, product in KEV; Product in KEV (×14): Mitel MiCollab; CISA SSVC: total technical impact</summary>
+<content type="text">A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.</content>
+</entry>
+<entry>
+<id>tag:cverdict-psi.vercel.app,2026:cverdict/signal/CVE-2026-155801/likely</id>
+<title type="text">CVE-2026-155801 · Red Hat Red Hat Enterprise Linux 10 · Likely next</title>
+<link rel="alternate" type="text/html" href="https://cverdict.dev/cve/CVE-2026-155801"/>
+<updated>2026-12-23T12:54:09.514Z</updated>
+<published>2026-12-23T12:54:09.514Z</published>
+<category term="likely"/>
+<category term="redhat"/>
+<summary type="text">Likely next · score 50/100. 1 PoC repo (1 vetted), unverified, may be malware; CISA SSVC: total technical impact; Vendor in KEV (×9): Red Hat; High 7.8 · local (v3.1)</summary>
+<content type="text">Emacs: emacs: arbitrary code execution via ses non-standard cell names
+
+A flaw was found in Emacs. When opening a spreadsheet in Simple Emacs Spreadsheet (SES) mode, non-standard cell names are processed without proper input validation. An attacker could trick a user into opening a specially crafted spreadsheet file, resulting in arbitrary code execution with the privileges of the victim user.</content>
+</entry>
+</feed>

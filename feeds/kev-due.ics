@@ -1,0 +1,540 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CVErdict//KEV due dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:CVErdict · CISA KEV due dates
+X-WR-CALNAME:CVErdict · CISA KEV due dates
+X-WR-CALDESC:Remediation due dates for CISA Known Exploited Vulnerabilities
+ .
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:CVE-2026-125615-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:KEV due: CVE-2026-125615 · Six Apart Movable Type
+DESCRIPTION:Six Apart Movable Type OS Command Injection Vulnerability\nAdde
+ d to CISA KEV 2026-12-23. Known ransomware use: Unknown.\nCISA asks for fo
+ rensic triage (BOD 26-04).\nRequired action: Apply mitigations in accordan
+ ce with vendor instructions\, ensuring compliance with CISA’s BOD 26-04 
+ Prioritizing Security Updates Based on Risk (see URL in Notes) guidance an
+ d CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow 
+ applicable BOD 26-04 guidance for cloud services or discontinue use of the
+  product if mitigations are unavailable. Stakeholders are responsible for 
+ evaluating each asset's internet exposure and ensuring adherence to BOD 26
+ -04 patching guidelines.\nhttps://cverdict.dev/cve/CVE-2026-125615
+URL:https://cverdict.dev/cve/CVE-2026-125615
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-144980-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:KEV due: CVE-2026-144980 · Six Apart Movable Type
+DESCRIPTION:Six Apart Movable Type Observable Discrepancy Vulnerability\nAd
+ ded to CISA KEV 2026-12-23. Known ransomware use: Unknown.\nRequired actio
+ n: Apply mitigations in accordance with vendor instructions\, ensuring com
+ pliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Ris
+ k (see URL in Notes) guidance and CISA’s “Forensics Triage Requirement
+ s” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud se
+ rvices or discontinue use of the product if mitigations are unavailable. S
+ takeholders are responsible for evaluating each asset's internet exposure 
+ and ensuring adherence to BOD 26-04 patching guidelines.\nhttps://cverdict
+ .dev/cve/CVE-2026-144980
+URL:https://cverdict.dev/cve/CVE-2026-144980
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-156441-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:KEV due: CVE-2026-156441 · Quantum CatDV
+DESCRIPTION:Quantum CatDV Server Missing Authentication for Critical Functi
+ on Vulnerability\nAdded to CISA KEV 2026-12-23. Known ransomware use: Unkn
+ own.\nCISA asks for forensic triage (BOD 26-04).\nRequired action: Apply m
+ itigations in accordance with vendor instructions\, ensuring compliance wi
+ th CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL
+  in Notes) guidance and CISA’s “Forensics Triage Requirements” (see 
+ URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or 
+ discontinue use of the product if mitigations are unavailable. Stakeholder
+ s are responsible for evaluating each asset's internet exposure and ensuri
+ ng adherence to BOD 26-04 patching guidelines.\nhttps://cverdict.dev/cve/C
+ VE-2026-156441
+URL:https://cverdict.dev/cve/CVE-2026-156441
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-156442-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:KEV due: CVE-2026-156442 · Quantum CatDV
+DESCRIPTION:Quantum CatDV Server Improper Neutralization of Special Element
+ s used in an SQL Command Vulnerability\nAdded to CISA KEV 2026-12-23. Know
+ n ransomware use: Unknown.\nCISA asks for forensic triage (BOD 26-04).\nRe
+ quired action: Apply mitigations in accordance with vendor instructions\, 
+ ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates 
+ Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage
+  Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance 
+ for cloud services or discontinue use of the product if mitigations are un
+ available. Stakeholders are responsible for evaluating each asset's intern
+ et exposure and ensuring adherence to BOD 26-04 patching guidelines.\nhttp
+ s://cverdict.dev/cve/CVE-2026-156442
+URL:https://cverdict.dev/cve/CVE-2026-156442
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2024-25608-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:KEV due: CVE-2024-25608 · Liferay Portal and DXP
+DESCRIPTION:Liferay Portal and DXP Open Redirect Vulnerability\nAdded to CI
+ SA KEV 2026-12-16. Known ransomware use: Unknown.\nRequired action: Apply 
+ mitigations in accordance with vendor instructions\, ensuring compliance w
+ ith CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see UR
+ L in Notes) guidance and CISA’s “Forensics Triage Requirements” (see
+  URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or
+  discontinue use of the product if mitigations are unavailable. Stakeholde
+ rs are responsible for evaluating each asset's internet exposure and ensur
+ ing adherence to BOD 26-04 patching guidelines.\nhttps://cverdict.dev/cve/
+ CVE-2024-25608
+URL:https://cverdict.dev/cve/CVE-2024-25608
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2024-3157-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:KEV due: CVE-2024-3157 · Google Chromium
+DESCRIPTION:Google Chromium Out-of-Bounds Write Vulnerability\nAdded to CIS
+ A KEV 2026-12-16. Known ransomware use: Unknown.\nRequired action: Apply m
+ itigations in accordance with vendor instructions\, ensuring compliance wi
+ th CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL
+  in Notes) guidance and CISA’s “Forensics Triage Requirements” (see 
+ URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or 
+ discontinue use of the product if mitigations are unavailable. Stakeholder
+ s are responsible for evaluating each asset's internet exposure and ensuri
+ ng adherence to BOD 26-04 patching guidelines.\nhttps://cverdict.dev/cve/C
+ VE-2024-3157
+URL:https://cverdict.dev/cve/CVE-2024-3157
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2025-4123-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:KEV due: CVE-2025-4123 · Grafana Grafana
+DESCRIPTION:Grafana Cross-Site Scripting and Open Redirect Vulnerability\nA
+ dded to CISA KEV 2026-12-16. Known ransomware use: Unknown.\nRequired acti
+ on: Apply mitigations in accordance with vendor instructions\, ensuring co
+ mpliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Ri
+ sk (see URL in Notes) guidance and CISA’s “Forensics Triage Requiremen
+ ts” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud s
+ ervices or discontinue use of the product if mitigations are unavailable. 
+ Stakeholders are responsible for evaluating each asset's internet exposure
+  and ensuring adherence to BOD 26-04 patching guidelines.\nhttps://cverdic
+ t.dev/cve/CVE-2025-4123
+URL:https://cverdict.dev/cve/CVE-2025-4123
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2025-54249-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:KEV due: CVE-2025-54249 · Adobe Experience Manager
+DESCRIPTION:Adobe Experience Manager Server-Side Request Forgery Vulnerabil
+ ity\nAdded to CISA KEV 2026-12-16. Known ransomware use: Unknown.\nRequire
+ d action: Apply mitigations in accordance with vendor instructions\, ensur
+ ing compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based
+  on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requ
+ irements” (see URL in Notes). Follow applicable BOD 26-04 guidance for c
+ loud services or discontinue use of the product if mitigations are unavail
+ able. Stakeholders are responsible for evaluating each asset's internet ex
+ posure and ensuring adherence to BOD 26-04 patching guidelines.\nhttps://c
+ verdict.dev/cve/CVE-2025-54249
+URL:https://cverdict.dev/cve/CVE-2025-54249
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-139968-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:KEV due: CVE-2026-139968 · Six Apart Movable Type
+DESCRIPTION:Six Apart Movable Type Code Injection Vulnerability\nAdded to C
+ ISA KEV 2026-12-28. Known ransomware use: Unknown.\nCISA asks for forensic
+  triage (BOD 26-04).\nRequired action: Apply mitigations in accordance wit
+ h vendor instructions\, ensuring compliance with CISA’s BOD 26-04 Priori
+ tizing Security Updates Based on Risk (see URL in Notes) guidance and CISA
+ ’s “Forensics Triage Requirements” (see URL in Notes). Follow applic
+ able BOD 26-04 guidance for cloud services or discontinue use of the produ
+ ct if mitigations are unavailable. Stakeholders are responsible for evalua
+ ting each asset's internet exposure and ensuring adherence to BOD 26-04 pa
+ tching guidelines.\nhttps://cverdict.dev/cve/CVE-2026-139968
+URL:https://cverdict.dev/cve/CVE-2026-139968
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-152654-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:KEV due: CVE-2026-152654 · SonicWall SMA1000 Appliances
+DESCRIPTION:SonicWall SMA1000 Appliances Authentication Bypass Using an Alt
+ ernate Path or Channel Vulnerability\nAdded to CISA KEV 2026-12-28. Known 
+ ransomware use: Unknown.\nCISA asks for forensic triage (BOD 26-04).\nRequ
+ ired action: Apply mitigations in accordance with vendor instructions\, en
+ suring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Ba
+ sed on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage R
+ equirements” (see URL in Notes). Follow applicable BOD 26-04 guidance fo
+ r cloud services or discontinue use of the product if mitigations are unav
+ ailable. Stakeholders are responsible for evaluating each asset's internet
+  exposure and ensuring adherence to BOD 26-04 patching guidelines.\nhttps:
+ //cverdict.dev/cve/CVE-2026-152654
+URL:https://cverdict.dev/cve/CVE-2026-152654
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-155261-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:KEV due: CVE-2026-155261 · Rocket Software Rocket Terminal Emulato
+ r
+DESCRIPTION:Rocket Software Rocket Terminal Emulator Missing Authentication
+  for Critical Function Vulnerability\nAdded to CISA KEV 2026-12-28. Known 
+ ransomware use: Unknown.\nRequired action: Apply mitigations in accordance
+  with vendor instructions\, ensuring compliance with CISA’s BOD 26-04 Pr
+ ioritizing Security Updates Based on Risk (see URL in Notes) guidance and 
+ CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow ap
+ plicable BOD 26-04 guidance for cloud services or discontinue use of the p
+ roduct if mitigations are unavailable. Stakeholders are responsible for ev
+ aluating each asset's internet exposure and ensuring adherence to BOD 26-0
+ 4 patching guidelines.\nhttps://cverdict.dev/cve/CVE-2026-155261
+URL:https://cverdict.dev/cve/CVE-2026-155261
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2020-15175-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:KEV due: CVE-2020-15175 · GLPI Project / Teclib GLPI
+DESCRIPTION:Teclib GLPI Files or Directories Accessible to External Parties
+  Vulnerability\nAdded to CISA KEV 2026-12-29. Known ransomware use: Unknow
+ n.\nCISA asks for forensic triage (BOD 26-04).\nRequired action: Apply mit
+ igations in accordance with vendor instructions\, ensuring compliance with
+  CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL i
+ n Notes) guidance and CISA’s “Forensics Triage Requirements” (see UR
+ L in Notes). Follow applicable BOD 26-04 guidance for cloud services or di
+ scontinue use of the product if mitigations are unavailable. Stakeholders 
+ are responsible for evaluating each asset's internet exposure and ensuring
+  adherence to BOD 26-04 patching guidelines.\nhttps://cverdict.dev/cve/CVE
+ -2020-15175
+URL:https://cverdict.dev/cve/CVE-2020-15175
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-149358-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:KEV due: CVE-2026-149358 · CAREL boss Supervisors
+DESCRIPTION:CAREL boss Supervisors Use of Weak Credentials Vulnerability\nA
+ dded to CISA KEV 2026-12-29. Known ransomware use: Unknown.\nCISA asks for
+  forensic triage (BOD 26-04).\nRequired action: Apply mitigations in accor
+ dance with vendor instructions\, ensuring compliance with CISA’s BOD 26-
+ 04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance
+  and CISA’s “Forensics Triage Requirements” (see URL in Notes). Foll
+ ow applicable BOD 26-04 guidance for cloud services or discontinue use of 
+ the product if mitigations are unavailable. Stakeholders are responsible f
+ or evaluating each asset's internet exposure and ensuring adherence to BOD
+  26-04 patching guidelines.\nhttps://cverdict.dev/cve/CVE-2026-149358
+URL:https://cverdict.dev/cve/CVE-2026-149358
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-152070-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:KEV due: CVE-2026-152070 · Acronis Acronis Backup
+DESCRIPTION:Acronis Backup Improper Authorization Vulnerability\nAdded to C
+ ISA KEV 2026-12-18. Known ransomware use: Unknown.\nRequired action: Apply
+  mitigations in accordance with vendor instructions\, ensuring compliance 
+ with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see U
+ RL in Notes) guidance and CISA’s “Forensics Triage Requirements” (se
+ e URL in Notes). Follow applicable BOD 26-04 guidance for cloud services o
+ r discontinue use of the product if mitigations are unavailable. Stakehold
+ ers are responsible for evaluating each asset's internet exposure and ensu
+ ring adherence to BOD 26-04 patching guidelines.\nhttps://cverdict.dev/cve
+ /CVE-2026-152070
+URL:https://cverdict.dev/cve/CVE-2026-152070
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-152079-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:KEV due: CVE-2026-152079 · Acronis Acronis Backup
+DESCRIPTION:Acronis Backup OS Command Injection Vulnerability\nAdded to CIS
+ A KEV 2026-12-18. Known ransomware use: Unknown.\nRequired action: Apply m
+ itigations in accordance with vendor instructions\, ensuring compliance wi
+ th CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL
+  in Notes) guidance and CISA’s “Forensics Triage Requirements” (see 
+ URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or 
+ discontinue use of the product if mitigations are unavailable. Stakeholder
+ s are responsible for evaluating each asset's internet exposure and ensuri
+ ng adherence to BOD 26-04 patching guidelines.\nhttps://cverdict.dev/cve/C
+ VE-2026-152079
+URL:https://cverdict.dev/cve/CVE-2026-152079
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-161211-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:KEV due: CVE-2026-161211 · Validator Nu.Validator
+DESCRIPTION:Validator Nu.Validator Improper Control of Generation of Code V
+ ulnerability\nAdded to CISA KEV 2026-12-29. Known ransomware use: Unknown.
+ \nCISA asks for forensic triage (BOD 26-04).\nRequired action: Apply mitig
+ ations in accordance with vendor instructions\, ensuring compliance with C
+ ISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in 
+ Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL 
+ in Notes). Follow applicable BOD 26-04 guidance for cloud services or disc
+ ontinue use of the product if mitigations are unavailable. Stakeholders ar
+ e responsible for evaluating each asset's internet exposure and ensuring a
+ dherence to BOD 26-04 patching guidelines.\nhttps://cverdict.dev/cve/CVE-2
+ 026-161211
+URL:https://cverdict.dev/cve/CVE-2026-161211
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-52728-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:KEV due: CVE-2026-52728 · pluginsGLPI GenericObject
+DESCRIPTION:pluginsGLPI GenericObject Improper Control of Generation of Cod
+ e Vulnerability\nAdded to CISA KEV 2026-12-29. Known ransomware use: Unkno
+ wn.\nCISA asks for forensic triage (BOD 26-04).\nRequired action: Apply mi
+ tigations in accordance with vendor instructions\, ensuring compliance wit
+ h CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL 
+ in Notes) guidance and CISA’s “Forensics Triage Requirements” (see U
+ RL in Notes). Follow applicable BOD 26-04 guidance for cloud services or d
+ iscontinue use of the product if mitigations are unavailable. Stakeholders
+  are responsible for evaluating each asset's internet exposure and ensurin
+ g adherence to BOD 26-04 patching guidelines.\nhttps://cverdict.dev/cve/CV
+ E-2026-52728
+URL:https://cverdict.dev/cve/CVE-2026-52728
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-107101-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:KEV due: CVE-2026-107101 · Trellix Trellix HX Console
+DESCRIPTION:Trellix HX Console Authentication Bypass by Spoofing Vulnerabil
+ ity\nAdded to CISA KEV 2026-12-30. Known ransomware use: Unknown.\nRequire
+ d action: Apply mitigations in accordance with vendor instructions\, ensur
+ ing compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based
+  on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requ
+ irements” (see URL in Notes). Follow applicable BOD 26-04 guidance for c
+ loud services or discontinue use of the product if mitigations are unavail
+ able. Stakeholders are responsible for evaluating each asset's internet ex
+ posure and ensuring adherence to BOD 26-04 patching guidelines.\nhttps://c
+ verdict.dev/cve/CVE-2026-107101
+URL:https://cverdict.dev/cve/CVE-2026-107101
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-107105-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:KEV due: CVE-2026-107105 · Trellix Trellix HX Console
+DESCRIPTION:Trellix HX Console Authentication Bypass Using an Alternate Pat
+ h or Channel Vulnerability\nAdded to CISA KEV 2026-12-30. Known ransomware
+  use: Unknown.\nRequired action: Apply mitigations in accordance with vend
+ or instructions\, ensuring compliance with CISA’s BOD 26-04 Prioritizing
+  Security Updates Based on Risk (see URL in Notes) guidance and CISA’s 
+ “Forensics Triage Requirements” (see URL in Notes). Follow applicable 
+ BOD 26-04 guidance for cloud services or discontinue use of the product if
+  mitigations are unavailable. Stakeholders are responsible for evaluating 
+ each asset's internet exposure and ensuring adherence to BOD 26-04 patchin
+ g guidelines.\nhttps://cverdict.dev/cve/CVE-2026-107105
+URL:https://cverdict.dev/cve/CVE-2026-107105
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-13403-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:KEV due: CVE-2026-13403 · Trellix Trellix HX Console
+DESCRIPTION:Trellix HX Console Server-Side Request Forgery Vulnerability\nA
+ dded to CISA KEV 2026-12-30. Known ransomware use: Unknown.\nCISA asks for
+  forensic triage (BOD 26-04).\nRequired action: Apply mitigations in accor
+ dance with vendor instructions\, ensuring compliance with CISA’s BOD 26-
+ 04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance
+  and CISA’s “Forensics Triage Requirements” (see URL in Notes). Foll
+ ow applicable BOD 26-04 guidance for cloud services or discontinue use of 
+ the product if mitigations are unavailable. Stakeholders are responsible f
+ or evaluating each asset's internet exposure and ensuring adherence to BOD
+  26-04 patching guidelines.\nhttps://cverdict.dev/cve/CVE-2026-13403
+URL:https://cverdict.dev/cve/CVE-2026-13403
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-149566-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:KEV due: CVE-2026-149566 · Broadcom VMware vCenter
+DESCRIPTION:Broadcom VMware vCenter OS Command Injection Vulnerability\nAdd
+ ed to CISA KEV 2026-12-30. Known ransomware use: Unknown.\nCISA asks for f
+ orensic triage (BOD 26-04).\nRequired action: Apply mitigations in accorda
+ nce with vendor instructions\, ensuring compliance with CISA’s BOD 26-04
+  Prioritizing Security Updates Based on Risk (see URL in Notes) guidance a
+ nd CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow
+  applicable BOD 26-04 guidance for cloud services or discontinue use of th
+ e product if mitigations are unavailable. Stakeholders are responsible for
+  evaluating each asset's internet exposure and ensuring adherence to BOD 2
+ 6-04 patching guidelines.\nhttps://cverdict.dev/cve/CVE-2026-149566
+URL:https://cverdict.dev/cve/CVE-2026-149566
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-160619-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:KEV due: CVE-2026-160619 · PaperCut MF
+DESCRIPTION:PaperCut MF Deserialization of Untrusted Data Vulnerability\nAd
+ ded to CISA KEV 2026-12-30. Known ransomware use: Unknown.\nCISA asks for 
+ forensic triage (BOD 26-04).\nRequired action: Apply mitigations in accord
+ ance with vendor instructions\, ensuring compliance with CISA’s BOD 26-0
+ 4 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance 
+ and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follo
+ w applicable BOD 26-04 guidance for cloud services or discontinue use of t
+ he product if mitigations are unavailable. Stakeholders are responsible fo
+ r evaluating each asset's internet exposure and ensuring adherence to BOD 
+ 26-04 patching guidelines.\nhttps://cverdict.dev/cve/CVE-2026-160619
+URL:https://cverdict.dev/cve/CVE-2026-160619
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-94182-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:KEV due: CVE-2026-94182 · PaperCut PaperCut NG/MF
+DESCRIPTION:PaperCut NG/MF Weak Authentication Vulnerability\nAdded to CISA
+  KEV 2026-12-30. Known ransomware use: Unknown.\nCISA asks for forensic tr
+ iage (BOD 26-04).\nRequired action: Apply mitigations in accordance with v
+ endor instructions\, ensuring compliance with CISA’s BOD 26-04 Prioritiz
+ ing Security Updates Based on Risk (see URL in Notes) guidance and CISA’
+ s “Forensics Triage Requirements” (see URL in Notes). Follow applicabl
+ e BOD 26-04 guidance for cloud services or discontinue use of the product 
+ if mitigations are unavailable. Stakeholders are responsible for evaluatin
+ g each asset's internet exposure and ensuring adherence to BOD 26-04 patch
+ ing guidelines.\nhttps://cverdict.dev/cve/CVE-2026-94182
+URL:https://cverdict.dev/cve/CVE-2026-94182
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-160777-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:KEV due: CVE-2026-160777 · Halo Service Solutions HaloPSA
+DESCRIPTION:Halo Service Solutions HaloPSA Authentication Bypass Using an A
+ lternate Path or Channel Vulnerability\nAdded to CISA KEV 2026-12-31. Know
+ n ransomware use: Unknown.\nCISA asks for forensic triage (BOD 26-04).\nRe
+ quired action: Apply mitigations in accordance with vendor instructions\, 
+ ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates 
+ Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage
+  Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance 
+ for cloud services or discontinue use of the product if mitigations are un
+ available. Stakeholders are responsible for evaluating each asset's intern
+ et exposure and ensuring adherence to BOD 26-04 patching guidelines.\nhttp
+ s://cverdict.dev/cve/CVE-2026-160777
+URL:https://cverdict.dev/cve/CVE-2026-160777
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-160616-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:KEV due: CVE-2026-160616 · PaperCut PaperCut NG/MF
+DESCRIPTION:PaperCut NG/MF Insufficient Granularity of Access Control Vulne
+ rability\nAdded to CISA KEV 2026-12-30. Known ransomware use: Unknown.\nRe
+ quired action: Apply mitigations in accordance with vendor instructions\, 
+ ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates 
+ Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage
+  Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance 
+ for cloud services or discontinue use of the product if mitigations are un
+ available. Stakeholders are responsible for evaluating each asset's intern
+ et exposure and ensuring adherence to BOD 26-04 patching guidelines.\nhttp
+ s://cverdict.dev/cve/CVE-2026-160616
+URL:https://cverdict.dev/cve/CVE-2026-160616
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CVE-2026-160618-kev-due@cverdict
+DTSTAMP:20270102T184758Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:KEV due: CVE-2026-160618 · PaperCut NG/MF
+DESCRIPTION:PaperCut MF External Control of File Name or Path Vulnerability
+ \nAdded to CISA KEV 2026-12-30. Known ransomware use: Unknown.\nRequired a
+ ction: Apply mitigations in accordance with vendor instructions\, ensuring
+  compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on
+  Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Require
+ ments” (see URL in Notes). Follow applicable BOD 26-04 guidance for clou
+ d services or discontinue use of the product if mitigations are unavailabl
+ e. Stakeholders are responsible for evaluating each asset's internet expos
+ ure and ensuring adherence to BOD 26-04 patching guidelines.\nhttps://cver
+ dict.dev/cve/CVE-2026-160618
+URL:https://cverdict.dev/cve/CVE-2026-160618
+CATEGORIES:CISA KEV
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
